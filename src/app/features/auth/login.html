@@ -1,0 +1,78 @@
+<div class="page">
+  <header>
+    <app-logo />
+    <app-lang-toggle />
+  </header>
+
+  <main>
+    <section class="pitch">
+      <h1>{{ 'Invista em Moçambique com a APIEX' | t }}</h1>
+      <p>
+        {{
+          'Registe a sua entidade, submeta projectos e acompanhe cada decisão num só lugar.' | t
+        }}
+      </p>
+      <ul>
+        <li>{{ 'Exportar' | t }}</li>
+        <li>{{ 'Comprar' | t }}</li>
+        <li>{{ 'Investir' | t }}</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="login-title">
+      <h2 id="login-title">{{ 'Aceda à sua conta APIEX Moçambique' | t }}</h2>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <app-field [label]="'E-mail ou NUIT' | t" [control]="form.controls.identifier">
+          <input class="input" formControlName="identifier" autocomplete="username" />
+        </app-field>
+
+        <app-field [label]="'Palavra-passe' | t" [control]="form.controls.password">
+          <input
+            class="input"
+            formControlName="password"
+            autocomplete="current-password"
+            [type]="showPassword() ? 'text' : 'password'"
+          />
+        </app-field>
+
+        <div class="row">
+          <label class="check">
+            <input
+              type="checkbox"
+              [checked]="showPassword()"
+              (change)="showPassword.set(!showPassword())"
+            />
+            {{ 'Mostrar palavra-passe' | t }}
+          </label>
+          <a routerLink="/recuperar">{{ 'Problema em aceder à conta?' | t }}</a>
+        </div>
+
+        @if (error()) {
+          <p class="notice error" role="alert">{{ error() | t }}</p>
+        }
+
+        <button class="btn btn-primary" type="submit" [disabled]="busy()">
+          {{ (busy() ? 'A entrar…' : 'Entrar') | t }}
+        </button>
+      </form>
+
+      <p class="register">
+        {{ 'Não possui conta?' | t }}
+        <a class="btn btn-outline btn-sm" routerLink="/registo">{{ 'Registe-se' | t }}</a>
+      </p>
+
+      @if (demo) {
+        <div class="demo">
+          <strong>{{ 'Demonstração' | t }}</strong>
+          <button type="button" class="link-btn" (click)="fillDemo('investidor@demo.apiex.mz')">
+            {{ 'Preencher como investidor' | t }}
+          </button>
+          <button type="button" class="link-btn" (click)="fillDemo('tecnico@demo.apiex.mz')">
+            {{ 'Preencher como técnico APIEX' | t }}
+          </button>
+        </div>
+      }
+    </section>
+  </main>
+</div>

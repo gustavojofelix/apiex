@@ -1,0 +1,1407 @@
+{
+  "users": [
+    {
+      "id": "u-1",
+      "role": "investor",
+      "name": "Francisco Alencar",
+      "email": "investidor@demo.apiex.mz",
+      "phone": "+258 84 000 0001",
+      "entityId": "e-1",
+      "password": "demo1234"
+    },
+    {
+      "id": "u-2",
+      "role": "staff",
+      "name": "Amélia Macuácua",
+      "email": "tecnico@demo.apiex.mz",
+      "phone": "+258 21 000 0100",
+      "entityId": null,
+      "password": "demo1234"
+    },
+    {
+      "id": "u-3",
+      "role": "investor",
+      "name": "Rui Tembe",
+      "email": "geral@tdz.demo.mz",
+      "phone": "+258 84 000 0009",
+      "entityId": "e-9",
+      "password": "demo1234"
+    },
+    {
+      "id": "u-4",
+      "role": "investor",
+      "name": "Marta Soares",
+      "email": "geral@atp.demo.mz",
+      "phone": "+351 210 000 010",
+      "entityId": "e-10",
+      "password": "demo1234"
+    },
+    {
+      "id": "u-5",
+      "role": "investor",
+      "name": "Joana Mabote",
+      "email": "geral@mdi.demo.mz",
+      "phone": "+258 84 000 0002",
+      "entityId": "e-2",
+      "password": "demo1234"
+    }
+  ],
+  "entities": [
+    {
+      "id": "e-1",
+      "kind": "national",
+      "name": "Zambeze Agro-Indústria, Lda",
+      "acronym": "ZAI",
+      "email": "geral@zai.demo.mz",
+      "taxId": "400123456",
+      "website": "https://zai.demo.mz",
+      "phone": "+258 21 000 001",
+      "country": "MZ",
+      "province": "Maputo (Cidade)",
+      "city": "Maputo",
+      "address": "Av. 25 de Setembro, 112",
+      "sector": "Agricultura e agro-indústria",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "approved",
+      "statusNote": "",
+      "createdAt": "2021-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "e-2",
+      "kind": "national",
+      "name": "Madeiras do Índico, SA",
+      "acronym": "MDI",
+      "email": "geral@mdi.demo.mz",
+      "taxId": "400123457",
+      "website": "https://mdi.demo.mz",
+      "phone": "+258 21 000 002",
+      "country": "MZ",
+      "province": "Sofala",
+      "city": "Beira",
+      "address": "Av. 25 de Setembro, 124",
+      "sector": "Indústria transformadora",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "approved",
+      "statusNote": "",
+      "createdAt": "2021-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "e-3",
+      "kind": "national",
+      "name": "Caju Norte Exportações, Lda",
+      "acronym": "CNE",
+      "email": "geral@cne.demo.mz",
+      "taxId": "400123458",
+      "website": "https://cne.demo.mz",
+      "phone": "+258 21 000 003",
+      "country": "MZ",
+      "province": "Nampula",
+      "city": "Nacala",
+      "address": "Av. 25 de Setembro, 136",
+      "sector": "Agricultura e agro-indústria",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "approved",
+      "statusNote": "",
+      "createdAt": "2021-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "e-4",
+      "kind": "national",
+      "name": "Energia Solar do Limpopo, SA",
+      "acronym": "ESL",
+      "email": "geral@esl.demo.mz",
+      "taxId": "400123459",
+      "website": "https://esl.demo.mz",
+      "phone": "+258 21 000 004",
+      "country": "MZ",
+      "province": "Gaza",
+      "city": "Xai-Xai",
+      "address": "Av. 25 de Setembro, 148",
+      "sector": "Energia",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "approved",
+      "statusNote": "",
+      "createdAt": "2021-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "e-5",
+      "kind": "national",
+      "name": "Pescas Bazaruto, Lda",
+      "acronym": "PBZ",
+      "email": "geral@pbz.demo.mz",
+      "taxId": "400123460",
+      "website": "https://pbz.demo.mz",
+      "phone": "+258 21 000 005",
+      "country": "MZ",
+      "province": "Inhambane",
+      "city": "Vilankulo",
+      "address": "Av. 25 de Setembro, 160",
+      "sector": "Pescas e aquacultura",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "approved",
+      "statusNote": "",
+      "createdAt": "2021-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "e-6",
+      "kind": "national",
+      "name": "Construtora Monte Binga, Lda",
+      "acronym": "CMB",
+      "email": "geral@cmb.demo.mz",
+      "taxId": "400123461",
+      "website": "https://cmb.demo.mz",
+      "phone": "+258 21 000 006",
+      "country": "MZ",
+      "province": "Manica",
+      "city": "Chimoio",
+      "address": "Av. 25 de Setembro, 172",
+      "sector": "Construção e obras públicas",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "approved",
+      "statusNote": "",
+      "createdAt": "2021-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "e-7",
+      "kind": "national",
+      "name": "Turismo Lago Niassa, Lda",
+      "acronym": "TLN",
+      "email": "geral@tln.demo.mz",
+      "taxId": "400123462",
+      "website": "https://tln.demo.mz",
+      "phone": "+258 21 000 007",
+      "country": "MZ",
+      "province": "Niassa",
+      "city": "Lichinga",
+      "address": "Av. 25 de Setembro, 184",
+      "sector": "Turismo e hotelaria",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "approved",
+      "statusNote": "",
+      "createdAt": "2021-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "e-8",
+      "kind": "national",
+      "name": "Logística Corredor de Tete, SA",
+      "acronym": "LCT",
+      "email": "geral@lct.demo.mz",
+      "taxId": "400123463",
+      "website": "https://lct.demo.mz",
+      "phone": "+258 21 000 008",
+      "country": "MZ",
+      "province": "Tete",
+      "city": "Tete",
+      "address": "Av. 25 de Setembro, 196",
+      "sector": "Transportes e comunicações",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "approved",
+      "statusNote": "",
+      "createdAt": "2021-02-10T09:00:00.000Z"
+    },
+    {
+      "id": "e-9",
+      "kind": "national",
+      "name": "Têxteis da Zambézia, Lda",
+      "acronym": "TDZ",
+      "email": "geral@tdz.demo.mz",
+      "taxId": "400123464",
+      "website": "https://tdz.demo.mz",
+      "phone": "+258 21 000 009",
+      "country": "MZ",
+      "province": "Zambézia",
+      "city": "Quelimane",
+      "address": "Av. 25 de Setembro, 208",
+      "sector": "Indústria transformadora",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "pending",
+      "statusNote": "",
+      "createdAt": "2026-12-02T10:30:00.000Z"
+    },
+    {
+      "id": "e-10",
+      "kind": "foreign",
+      "name": "Atlantic Trade Partners",
+      "acronym": "ATP",
+      "email": "geral@atp.demo.mz",
+      "taxId": "PT509876543",
+      "website": "https://atp.demo.mz",
+      "phone": "+258 21 000 010",
+      "country": "PT",
+      "province": "",
+      "city": "Lisboa",
+      "address": "Rua do Comércio, 45",
+      "sector": "Comércio e serviços",
+      "proofDocument": {
+        "name": "certidao-registo.pdf",
+        "size": 362740,
+        "type": "application/pdf",
+        "uploadedAt": "2021-02-10T09:00:00.000Z"
+      },
+      "status": "pending",
+      "statusNote": "",
+      "createdAt": "2026-12-05T15:10:00.000Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p-1",
+      "code": "1001",
+      "entityId": "e-1",
+      "status": "approved",
+      "step": 3,
+      "representative": {
+        "fullName": "Francisco Alencar",
+        "profession": "Gestor de projectos",
+        "company": "Zambeze Agro-Indústria, Lda",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro",
+        "number": "112",
+        "neighbourhood": "Central",
+        "email": "investidor@demo.apiex.mz",
+        "phone": "+258 21 000 001",
+        "mobile": "+258 84 000 0001"
+      },
+      "company": {
+        "name": "Zambeze Agro-Indústria, Lda",
+        "taxId": "400123456",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100234567",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro, 112",
+        "email": "geral@zai.demo.mz",
+        "phone": "+258 21 000 001"
+      },
+      "details": {
+        "title": "Fábrica de processamento de castanha de caju",
+        "type": "investment",
+        "sector": "Agricultura e agro-indústria",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Nampula",
+        "city": "Nacala",
+        "latitude": -25.9,
+        "longitude": 32.6,
+        "landLegalStatus": "DUAT provisório",
+        "areaM2": 45000,
+        "mainActivity": "Processamento e comercialização",
+        "complementaryActivities": "Armazenagem e distribuição",
+        "investmentUsd": 4200000,
+        "jobs": 180,
+        "proponents": [
+          {
+            "name": "Zambeze Agro-Indústria, Lda",
+            "nationality": "MZ",
+            "sharePct": 70
+          },
+          {
+            "name": "Francisco Alencar",
+            "nationality": "MZ",
+            "sharePct": 30
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2021-03-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2021-03-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2021-03-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2021-03-04T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2021-03-04T08:00:00.000Z",
+          "status": "pending",
+          "actor": "Francisco Alencar",
+          "note": ""
+        },
+        {
+          "at": "2021-03-15T10:00:00.000Z",
+          "status": "in_review",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2021-04-20T14:00:00.000Z",
+          "status": "approved",
+          "actor": "Amélia Macuácua",
+          "note": "Projecto aprovado nos termos propostos."
+        }
+      ],
+      "createdAt": "2021-03-04T08:00:00.000Z",
+      "updatedAt": "2021-04-20T14:00:00.000Z"
+    },
+    {
+      "id": "p-2",
+      "code": "1002",
+      "entityId": "e-1",
+      "status": "approved",
+      "step": 3,
+      "representative": {
+        "fullName": "Francisco Alencar",
+        "profession": "Gestor de projectos",
+        "company": "Zambeze Agro-Indústria, Lda",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro",
+        "number": "112",
+        "neighbourhood": "Central",
+        "email": "investidor@demo.apiex.mz",
+        "phone": "+258 21 000 001",
+        "mobile": "+258 84 000 0001"
+      },
+      "company": {
+        "name": "Zambeze Agro-Indústria, Lda",
+        "taxId": "400123456",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100234567",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro, 112",
+        "email": "geral@zai.demo.mz",
+        "phone": "+258 21 000 001"
+      },
+      "details": {
+        "title": "Unidade de produção de óleo de girassol",
+        "type": "investment",
+        "sector": "Agricultura e agro-indústria",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "latitude": -25.9,
+        "longitude": 32.6,
+        "landLegalStatus": "DUAT provisório",
+        "areaM2": 45000,
+        "mainActivity": "Processamento e comercialização",
+        "complementaryActivities": "Armazenagem e distribuição",
+        "investmentUsd": 2750000,
+        "jobs": 95,
+        "proponents": [
+          {
+            "name": "Zambeze Agro-Indústria, Lda",
+            "nationality": "MZ",
+            "sharePct": 70
+          },
+          {
+            "name": "Francisco Alencar",
+            "nationality": "MZ",
+            "sharePct": 30
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2023-05-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2023-05-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2023-05-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2023-05-11T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2023-05-11T08:00:00.000Z",
+          "status": "pending",
+          "actor": "Francisco Alencar",
+          "note": ""
+        },
+        {
+          "at": "2023-05-29T10:00:00.000Z",
+          "status": "in_review",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2023-07-03T14:00:00.000Z",
+          "status": "approved",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado. Deve entregar a declaração anual até 31 de Março de cada ano."
+        }
+      ],
+      "createdAt": "2023-05-11T08:00:00.000Z",
+      "updatedAt": "2023-07-03T14:00:00.000Z"
+    },
+    {
+      "id": "p-3",
+      "code": "1003",
+      "entityId": "e-1",
+      "status": "approved",
+      "step": 3,
+      "representative": {
+        "fullName": "Francisco Alencar",
+        "profession": "Gestor de projectos",
+        "company": "Zambeze Agro-Indústria, Lda",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro",
+        "number": "112",
+        "neighbourhood": "Central",
+        "email": "investidor@demo.apiex.mz",
+        "phone": "+258 21 000 001",
+        "mobile": "+258 84 000 0001"
+      },
+      "company": {
+        "name": "Zambeze Agro-Indústria, Lda",
+        "taxId": "400123456",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100234567",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro, 112",
+        "email": "geral@zai.demo.mz",
+        "phone": "+258 21 000 001"
+      },
+      "details": {
+        "title": "Exportação de amêndoa de caju para a União Europeia",
+        "type": "export",
+        "sector": "Agricultura e agro-indústria",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Nampula",
+        "city": "Nacala",
+        "latitude": null,
+        "longitude": null,
+        "landLegalStatus": "",
+        "areaM2": null,
+        "mainActivity": "Processamento e comercialização",
+        "complementaryActivities": "Armazenagem e distribuição",
+        "investmentUsd": 900000,
+        "jobs": 20,
+        "proponents": [
+          {
+            "name": "Zambeze Agro-Indústria, Lda",
+            "nationality": "MZ",
+            "sharePct": 70
+          },
+          {
+            "name": "Francisco Alencar",
+            "nationality": "MZ",
+            "sharePct": 30
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2024-09-02T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2024-09-02T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2024-09-02T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2024-09-02T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2024-09-02T08:00:00.000Z",
+          "status": "pending",
+          "actor": "Francisco Alencar",
+          "note": ""
+        },
+        {
+          "at": "2024-09-20T14:00:00.000Z",
+          "status": "approved",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        }
+      ],
+      "createdAt": "2024-09-02T08:00:00.000Z",
+      "updatedAt": "2024-09-20T14:00:00.000Z"
+    },
+    {
+      "id": "p-4",
+      "code": "1004",
+      "entityId": "e-1",
+      "status": "rejected",
+      "step": 3,
+      "representative": {
+        "fullName": "Francisco Alencar",
+        "profession": "Gestor de projectos",
+        "company": "Zambeze Agro-Indústria, Lda",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro",
+        "number": "112",
+        "neighbourhood": "Central",
+        "email": "investidor@demo.apiex.mz",
+        "phone": "+258 21 000 001",
+        "mobile": "+258 84 000 0001"
+      },
+      "company": {
+        "name": "Zambeze Agro-Indústria, Lda",
+        "taxId": "400123456",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100234567",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro, 112",
+        "email": "geral@zai.demo.mz",
+        "phone": "+258 21 000 001"
+      },
+      "details": {
+        "title": "Aquisição de embalagens a fornecedores nacionais",
+        "type": "purchase",
+        "sector": "Indústria transformadora",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Maputo (Província)",
+        "city": "Matola",
+        "latitude": null,
+        "longitude": null,
+        "landLegalStatus": "",
+        "areaM2": null,
+        "mainActivity": "Processamento e comercialização",
+        "complementaryActivities": "Armazenagem e distribuição",
+        "investmentUsd": 150000,
+        "jobs": 0,
+        "proponents": [
+          {
+            "name": "Zambeze Agro-Indústria, Lda",
+            "nationality": "MZ",
+            "sharePct": 70
+          },
+          {
+            "name": "Francisco Alencar",
+            "nationality": "MZ",
+            "sharePct": 30
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2025-06-16T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2025-06-16T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2025-06-16T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2025-06-16T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2025-06-16T08:00:00.000Z",
+          "status": "pending",
+          "actor": "Francisco Alencar",
+          "note": ""
+        },
+        {
+          "at": "2025-07-01T14:00:00.000Z",
+          "status": "rejected",
+          "actor": "Amélia Macuácua",
+          "note": "Faltam as referências bancárias da empresa compradora. Pode submeter novamente com a documentação completa."
+        }
+      ],
+      "createdAt": "2025-06-16T08:00:00.000Z",
+      "updatedAt": "2025-07-01T14:00:00.000Z"
+    },
+    {
+      "id": "p-5",
+      "code": "1005",
+      "entityId": "e-1",
+      "status": "in_review",
+      "step": 3,
+      "representative": {
+        "fullName": "Francisco Alencar",
+        "profession": "Gestor de projectos",
+        "company": "Zambeze Agro-Indústria, Lda",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro",
+        "number": "112",
+        "neighbourhood": "Central",
+        "email": "investidor@demo.apiex.mz",
+        "phone": "+258 21 000 001",
+        "mobile": "+258 84 000 0001"
+      },
+      "company": {
+        "name": "Zambeze Agro-Indústria, Lda",
+        "taxId": "400123456",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100234567",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro, 112",
+        "email": "geral@zai.demo.mz",
+        "phone": "+258 21 000 001"
+      },
+      "details": {
+        "title": "Central de frio e armazenagem de hortícolas",
+        "type": "investment",
+        "sector": "Agricultura e agro-indústria",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Gaza",
+        "city": "Chókwè",
+        "latitude": -25.9,
+        "longitude": 32.6,
+        "landLegalStatus": "DUAT provisório",
+        "areaM2": 45000,
+        "mainActivity": "Processamento e comercialização",
+        "complementaryActivities": "Armazenagem e distribuição",
+        "investmentUsd": 1300000,
+        "jobs": 60,
+        "proponents": [
+          {
+            "name": "Zambeze Agro-Indústria, Lda",
+            "nationality": "MZ",
+            "sharePct": 70
+          },
+          {
+            "name": "Francisco Alencar",
+            "nationality": "MZ",
+            "sharePct": 30
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-20T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-20T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-20T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-20T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-10-20T08:00:00.000Z",
+          "status": "pending",
+          "actor": "Francisco Alencar",
+          "note": ""
+        },
+        {
+          "at": "2026-11-04T10:00:00.000Z",
+          "status": "in_review",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        }
+      ],
+      "createdAt": "2026-10-20T08:00:00.000Z",
+      "updatedAt": "2026-11-04T10:00:00.000Z"
+    },
+    {
+      "id": "p-6",
+      "code": "1006",
+      "entityId": "e-1",
+      "status": "pending",
+      "step": 3,
+      "representative": {
+        "fullName": "Francisco Alencar",
+        "profession": "Gestor de projectos",
+        "company": "Zambeze Agro-Indústria, Lda",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro",
+        "number": "112",
+        "neighbourhood": "Central",
+        "email": "investidor@demo.apiex.mz",
+        "phone": "+258 21 000 001",
+        "mobile": "+258 84 000 0001"
+      },
+      "company": {
+        "name": "Zambeze Agro-Indústria, Lda",
+        "taxId": "400123456",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100234567",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro, 112",
+        "email": "geral@zai.demo.mz",
+        "phone": "+258 21 000 001"
+      },
+      "details": {
+        "title": "Exportação de óleo de girassol para a África do Sul",
+        "type": "export",
+        "sector": "Agricultura e agro-indústria",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "latitude": null,
+        "longitude": null,
+        "landLegalStatus": "",
+        "areaM2": null,
+        "mainActivity": "Processamento e comercialização",
+        "complementaryActivities": "Armazenagem e distribuição",
+        "investmentUsd": 480000,
+        "jobs": 12,
+        "proponents": [
+          {
+            "name": "Zambeze Agro-Indústria, Lda",
+            "nationality": "MZ",
+            "sharePct": 70
+          },
+          {
+            "name": "Francisco Alencar",
+            "nationality": "MZ",
+            "sharePct": 30
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-28T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-28T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-28T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-28T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-11-28T08:00:00.000Z",
+          "status": "pending",
+          "actor": "Francisco Alencar",
+          "note": ""
+        }
+      ],
+      "createdAt": "2026-11-28T08:00:00.000Z",
+      "updatedAt": "2026-11-28T08:00:00.000Z"
+    },
+    {
+      "id": "p-7",
+      "code": "",
+      "entityId": "e-1",
+      "status": "draft",
+      "step": 2,
+      "representative": {
+        "fullName": "Francisco Alencar",
+        "profession": "Gestor de projectos",
+        "company": "Zambeze Agro-Indústria, Lda",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro",
+        "number": "112",
+        "neighbourhood": "Central",
+        "email": "investidor@demo.apiex.mz",
+        "phone": "+258 21 000 001",
+        "mobile": "+258 84 000 0001"
+      },
+      "company": {
+        "name": "Zambeze Agro-Indústria, Lda",
+        "taxId": "400123456",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100234567",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro, 112",
+        "email": "geral@zai.demo.mz",
+        "phone": "+258 21 000 001"
+      },
+      "details": {
+        "title": "Plantação de macadâmia",
+        "type": "investment",
+        "sector": "Agricultura e agro-indústria",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Niassa",
+        "city": "Lichinga",
+        "latitude": -25.9,
+        "longitude": 32.6,
+        "landLegalStatus": "DUAT provisório",
+        "areaM2": 45000,
+        "mainActivity": "Processamento e comercialização",
+        "complementaryActivities": "Armazenagem e distribuição",
+        "investmentUsd": 800000,
+        "jobs": null,
+        "proponents": [
+          {
+            "name": "Zambeze Agro-Indústria, Lda",
+            "nationality": "MZ",
+            "sharePct": 70
+          },
+          {
+            "name": "Francisco Alencar",
+            "nationality": "MZ",
+            "sharePct": 30
+          }
+        ]
+      },
+      "documents": [],
+      "history": [],
+      "createdAt": "2026-12-01T08:00:00.000Z",
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    }
+  ],
+  "declarations": [
+    {
+      "id": "d-1",
+      "entityId": "e-1",
+      "projectId": "p-1",
+      "year": 2021,
+      "stage": "Em implementação",
+      "realisedUsd": 1100000,
+      "jobsCreated": 40,
+      "notes": "",
+      "createdAt": "2022-03-10T09:00:00.000Z"
+    },
+    {
+      "id": "d-2",
+      "entityId": "e-1",
+      "projectId": "p-1",
+      "year": 2022,
+      "stage": "Em implementação",
+      "realisedUsd": 1900000,
+      "jobsCreated": 110,
+      "notes": "",
+      "createdAt": "2023-03-10T09:00:00.000Z"
+    },
+    {
+      "id": "d-3",
+      "entityId": "e-1",
+      "projectId": "p-1",
+      "year": 2023,
+      "stage": "Em operação",
+      "realisedUsd": 900000,
+      "jobsCreated": 170,
+      "notes": "",
+      "createdAt": "2024-03-10T09:00:00.000Z"
+    },
+    {
+      "id": "d-4",
+      "entityId": "e-1",
+      "projectId": "p-2",
+      "year": 2023,
+      "stage": "Em implementação",
+      "realisedUsd": 600000,
+      "jobsCreated": 20,
+      "notes": "",
+      "createdAt": "2024-03-10T09:00:00.000Z"
+    },
+    {
+      "id": "d-5",
+      "entityId": "e-1",
+      "projectId": "p-2",
+      "year": 2024,
+      "stage": "Em implementação",
+      "realisedUsd": 1400000,
+      "jobsCreated": 70,
+      "notes": "",
+      "createdAt": "2025-03-10T09:00:00.000Z"
+    },
+    {
+      "id": "d-6",
+      "entityId": "e-1",
+      "projectId": "p-2",
+      "year": 2025,
+      "stage": "Em operação",
+      "realisedUsd": 550000,
+      "jobsCreated": 92,
+      "notes": "",
+      "createdAt": "2026-03-10T09:00:00.000Z"
+    },
+    {
+      "id": "d-7",
+      "entityId": "e-1",
+      "projectId": "p-3",
+      "year": 2025,
+      "stage": "Em operação",
+      "realisedUsd": 620000,
+      "jobsCreated": 18,
+      "notes": "",
+      "createdAt": "2026-03-10T09:00:00.000Z"
+    }
+  ],
+  "news": [
+    {
+      "id": "n-1",
+      "date": "2026-11-24",
+      "title": {
+        "pt": "Portal do Investidor entra em fase de demonstração",
+        "en": "Investor Portal enters demonstration phase"
+      },
+      "body": {
+        "pt": "A APIEX disponibiliza uma plataforma electrónica para registo de entidades e submissão de projectos de investimento, exportação e compra.",
+        "en": "APIEX is making available an online platform for registering entities and submitting investment, export and purchase projects."
+      }
+    },
+    {
+      "id": "n-2",
+      "date": "2026-10-08",
+      "title": {
+        "pt": "Prazo da declaração anual de investimento",
+        "en": "Deadline for the annual investment declaration"
+      },
+      "body": {
+        "pt": "As entidades com projectos aprovados devem entregar a declaração anual através do portal, na área de Relatórios.",
+        "en": "Entities with approved projects must file the annual declaration through the portal, in the Reports area."
+      }
+    },
+    {
+      "id": "n-3",
+      "date": "2026-09-15",
+      "title": {
+        "pt": "Novos sectores prioritários para exportação",
+        "en": "New priority sectors for export"
+      },
+      "body": {
+        "pt": "Agro-indústria, pescas e indústria transformadora passam a ter acompanhamento dedicado na promoção de exportações.",
+        "en": "Agro-industry, fisheries and manufacturing now receive dedicated support in export promotion."
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-1",
+      "title": {
+        "pt": "Fórum de Investimento de Moçambique",
+        "en": "Mozambique Investment Forum"
+      },
+      "location": {
+        "pt": "Maputo, Moçambique",
+        "en": "Maputo, Mozambique"
+      },
+      "startDate": "2027-03-18",
+      "endDate": "2027-03-19"
+    },
+    {
+      "id": "ev-2",
+      "title": {
+        "pt": "Feira Internacional de Maputo (FACIM)",
+        "en": "Maputo International Trade Fair (FACIM)"
+      },
+      "location": {
+        "pt": "Marracuene, Moçambique",
+        "en": "Marracuene, Mozambique"
+      },
+      "startDate": "2027-08-30",
+      "endDate": "2027-09-05"
+    },
+    {
+      "id": "ev-3",
+      "title": {
+        "pt": "Missão empresarial à África do Sul",
+        "en": "Business mission to South Africa"
+      },
+      "location": {
+        "pt": "Joanesburgo, África do Sul",
+        "en": "Johannesburg, South Africa"
+      },
+      "startDate": "2027-02-09",
+      "endDate": "2027-02-11"
+    }
+  ],
+  "faqs": [
+    {
+      "id": "f-1",
+      "question": {
+        "pt": "Como submeto um projecto na APIEX?",
+        "en": "How do I submit a project to APIEX?"
+      },
+      "answer": {
+        "pt": "No menu Investimento, escolha \"Submeter projecto\" e preencha os quatro passos: representante, empresa, projecto e documentos. Pode interromper a qualquer momento; o rascunho fica guardado em \"Meus investimentos\".",
+        "en": "In the Investment menu choose \"Submit project\" and complete the four steps: representative, company, project and documents. You can stop at any time; the draft is kept under \"My investments\"."
+      }
+    },
+    {
+      "id": "f-2",
+      "question": {
+        "pt": "Que documentos tenho de enviar?",
+        "en": "Which documents do I need to send?"
+      },
+      "answer": {
+        "pt": "Identificação de cada sócio, prova de existência legal de cada empresa sócia, referências bancárias e as contas do último exercício. Aceitam-se ficheiros PDF ou Word até 30 MB.",
+        "en": "Identification for each shareholder, proof of legal existence for each shareholding company, bank references and the latest annual accounts. PDF or Word files up to 30 MB are accepted."
+      }
+    },
+    {
+      "id": "f-3",
+      "question": {
+        "pt": "Como acompanho o estado do meu projecto?",
+        "en": "How do I follow the status of my project?"
+      },
+      "answer": {
+        "pt": "Em \"Meus investimentos\" vê o estado de cada projecto. Ao abrir um projecto encontra o histórico de decisões e as notas da APIEX. Cada mudança de estado gera também uma notificação.",
+        "en": "Under \"My investments\" you can see the status of each project. Opening a project shows the decision history and any notes from APIEX. Every status change also creates a notification."
+      }
+    },
+    {
+      "id": "f-4",
+      "question": {
+        "pt": "Como entrego a declaração anual de investimento?",
+        "en": "How do I file the annual investment declaration?"
+      },
+      "answer": {
+        "pt": "Em Relatórios, escolha \"Declaração anual\", seleccione um projecto aprovado e indique o ano, o estágio do projecto e o investimento realizado.",
+        "en": "In Reports choose \"Annual declaration\", select an approved project and enter the year, the project stage and the investment made."
+      }
+    },
+    {
+      "id": "f-5",
+      "question": {
+        "pt": "Que taxas tenho de pagar ao submeter um projecto?",
+        "en": "Which fees do I pay when submitting a project?"
+      },
+      "answer": {
+        "pt": "A tabela de taxas está em Taxas, \"Informações\". O pagamento através do portal ainda não está disponível.",
+        "en": "The fee table is under Fees, \"Information\". Payment through the portal is not yet available."
+      }
+    },
+    {
+      "id": "f-6",
+      "question": {
+        "pt": "Porque não consigo submeter projectos?",
+        "en": "Why can I not submit projects?"
+      },
+      "answer": {
+        "pt": "O registo da entidade tem de ser aprovado pela APIEX antes da primeira submissão. Pode preparar rascunhos enquanto aguarda.",
+        "en": "The entity registration has to be approved by APIEX before the first submission. You can prepare drafts while you wait."
+      }
+    },
+    {
+      "id": "f-7",
+      "question": {
+        "pt": "Como actualizo os meus dados?",
+        "en": "How do I update my details?"
+      },
+      "answer": {
+        "pt": "Abra o menu com o seu nome, no canto superior direito, e escolha \"Perfil\".",
+        "en": "Open the menu with your name, in the top right corner, and choose \"Profile\"."
+      }
+    }
+  ],
+  "fees": [
+    {
+      "id": "fee-1",
+      "service": {
+        "pt": "Registo de entidade",
+        "en": "Entity registration"
+      },
+      "amount": {
+        "pt": "Gratuito",
+        "en": "Free"
+      },
+      "note": {
+        "pt": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "fee-2",
+      "service": {
+        "pt": "Apreciação de projecto de investimento",
+        "en": "Assessment of an investment project"
+      },
+      "amount": {
+        "pt": "Valor ilustrativo: 0,1% do investimento",
+        "en": "Illustrative value: 0.1% of the investment"
+      },
+      "note": {
+        "pt": "A confirmar com a tabela oficial da APIEX.",
+        "en": "To be confirmed against the official APIEX fee table."
+      }
+    },
+    {
+      "id": "fee-3",
+      "service": {
+        "pt": "Emissão de certidão",
+        "en": "Issue of a certificate"
+      },
+      "amount": {
+        "pt": "Valor ilustrativo: 2 500 MT",
+        "en": "Illustrative value: MZN 2,500"
+      },
+      "note": {
+        "pt": "A confirmar com a tabela oficial da APIEX.",
+        "en": "To be confirmed against the official APIEX fee table."
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt-1",
+      "userId": "u-1",
+      "title": {
+        "pt": "Projecto 1005: em análise",
+        "en": "Project 1005: under review"
+      },
+      "body": {
+        "pt": "Central de frio e armazenagem de hortícolas",
+        "en": "Central de frio e armazenagem de hortícolas"
+      },
+      "link": "/investimentos/p-5",
+      "read": false,
+      "createdAt": "2026-11-04T10:00:00.000Z"
+    },
+    {
+      "id": "nt-2",
+      "userId": "u-1",
+      "title": {
+        "pt": "Projecto 1004: rejeitado",
+        "en": "Project 1004: rejected"
+      },
+      "body": {
+        "pt": "Faltam as referências bancárias da empresa compradora.",
+        "en": "Bank references for the purchasing company are missing."
+      },
+      "link": "/investimentos/p-4",
+      "read": true,
+      "createdAt": "2025-07-01T14:00:00.000Z"
+    },
+    {
+      "id": "nt-3",
+      "userId": "u-2",
+      "title": {
+        "pt": "Novo projecto submetido",
+        "en": "New project submitted"
+      },
+      "body": {
+        "pt": "Exportação de óleo de girassol para a África do Sul (Zambeze Agro-Indústria, Lda)",
+        "en": "Exportação de óleo de girassol para a África do Sul (Zambeze Agro-Indústria, Lda)"
+      },
+      "link": "/admin/projectos/p-6",
+      "read": false,
+      "createdAt": "2026-11-28T08:00:00.000Z"
+    },
+    {
+      "id": "nt-4",
+      "userId": "u-2",
+      "title": {
+        "pt": "Novo registo de entidade",
+        "en": "New entity registration"
+      },
+      "body": {
+        "pt": "Atlantic Trade Partners aguarda aprovação.",
+        "en": "Atlantic Trade Partners is awaiting approval."
+      },
+      "link": "/admin/entidades",
+      "read": false,
+      "createdAt": "2026-12-05T15:10:00.000Z"
+    }
+  ]
+}

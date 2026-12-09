@@ -1,0 +1,137 @@
+<app-page-header icon="chart" [title]="'Projecto' | t" [back]="backLink()" />
+
+@let record = data.value();
+@if (record === undefined) {
+  <app-loading />
+} @else if (record === null) {
+  <p class="empty">{{ 'Projecto não encontrado.' | t }}</p>
+} @else {
+  @let project = record.project;
+  @let d = project.details;
+
+  <div class="head">
+    <h2>{{ d.title }}</h2>
+    <app-status [status]="project.status" />
+    @if (project.code) {
+      <span class="code">{{ project.code }}</span>
+    }
+  </div>
+  @if (staff) {
+    <p class="muted">{{ record.entity?.name }}</p>
+  }
+
+  <h3 class="section-title">{{ 'Informações do projecto' | t }}</h3>
+  <dl class="facts">
+    <div><dt>{{ 'Tipo de projecto' | t }}</dt><dd>{{ typeLabel[d.type] | t }}</dd></div>
+    <div><dt>{{ 'Sector de actividade' | t }}</dt><dd>{{ d.sector | t }}</dd></div>
+    <div><dt>{{ 'Regime' | t }}</dt><dd>{{ d.regime | t }}</dd></div>
+    <div><dt>{{ 'Valor do investimento (US$)' | t }}</dt><dd>{{ d.investmentUsd | usd }}</dd></div>
+    <div><dt>{{ 'Postos de trabalho previstos' | t }}</dt><dd>{{ d.jobs ?? '—' }}</dd></div>
+    <div>
+      <dt>{{ 'Localização' | t }}</dt>
+      <dd>{{ d.city }}, {{ d.province }}, {{ d.country | country }}</dd>
+    </div>
+    <div><dt>{{ 'Actividade principal' | t }}</dt><dd>{{ d.mainActivity }}</dd></div>
+    @if (d.complementaryActivities) {
+      <div><dt>{{ 'Actividades complementares' | t }}</dt><dd>{{ d.complementaryActivities }}</dd></div>
+    }
+    @if (d.type === 'investment') {
+      <div><dt>{{ 'Área do terreno (m²)' | t }}</dt><dd>{{ d.areaM2 ?? '—' }}</dd></div>
+      <div><dt>{{ 'Situação legal do terreno' | t }}</dt><dd>{{ d.landLegalStatus || '—' }}</dd></div>
+      @if (d.latitude !== null && d.longitude !== null) {
+        <div><dt>{{ 'Coordenadas' | t }}</dt><dd>{{ d.latitude }}, {{ d.longitude }}</dd></div>
+      }
+    }
+  </dl>
+
+  <h3 class="section-title">{{ 'Proponentes do projecto' | t }}</h3>
+  <ul>
+    @for (proponent of d.proponents; track $index) {
+      <li>
+        <span>
+          {{ proponent.name }}
+          <small>
+            {{ proponent.nationality | country }}
+            @if (proponent.sharePct !== null) {
+              · {{ proponent.sharePct }}%
+            }
+          </small>
+        </span>
+      </li>
+    }
+  </ul>
+
+  <h3 class="section-title">{{ 'Representante' | t }}</h3>
+  <dl class="facts">
+    <div><dt>{{ 'Nome' | t }}</dt><dd>{{ project.representative.fullName }}</dd></div>
+    <div><dt>{{ 'Profissão' | t }}</dt><dd>{{ project.representative.profession || '—' }}</dd></div>
+    <div><dt>{{ 'E-mail' | t }}</dt><dd>{{ project.representative.email }}</dd></div>
+    <div><dt>{{ 'Telemóvel' | t }}</dt><dd>{{ project.representative.mobile }}</dd></div>
+  </dl>
+
+  <h3 class="section-title">{{ 'Empresa' | t }}</h3>
+  <dl class="facts">
+    <div><dt>{{ 'Nome da empresa' | t }}</dt><dd>{{ project.company.name }}</dd></div>
+    <div><dt>{{ 'NUIT ou identificação fiscal' | t }}</dt><dd>{{ project.company.taxId }}</dd></div>
+    <div><dt>{{ 'Forma jurídica' | t }}</dt><dd>{{ project.company.legalForm | t }}</dd></div>
+    <div>
+      <dt>{{ 'Endereço' | t }}</dt>
+      <dd>{{ project.company.address }}, {{ project.company.city }}, {{ project.company.country | country }}</dd>
+    </div>
+    <div><dt>{{ 'E-mail' | t }}</dt><dd>{{ project.company.email }}</dd></div>
+    <div><dt>{{ 'Telefone' | t }}</dt><dd>{{ project.company.phone }}</dd></div>
+  </dl>
+
+  <h3 class="section-title">{{ 'Documentos' | t }}</h3>
+  <ul>
+    @for (document of project.documents; track document.category) {
+      <li>
+        <app-icon name="file" />
+        <span>{{ document.file.name }}<small>{{ document.category | t }}</small></span>
+      </li>
+    } @empty {
+      <li class="muted">{{ 'Sem documentos.' | t }}</li>
+    }
+  </ul>
+
+  <h3 class="section-title">{{ 'Histórico' | t }}</h3>
+  <ul>
+    @for (event of project.history; track event.at) {
+      <li>
+        <app-status [status]="event.status" />
+        <span>
+          {{ event.note }}
+          <small>{{ event.at | localDate }} · {{ event.actor }}</small>
+        </span>
+      </li>
+    } @empty {
+      <li class="muted">{{ 'Ainda não foi submetido.' | t }}</li>
+    }
+  </ul>
+
+  @if (staff && open()) {
+    <section class="card review">
+      <h2>{{ 'Decisão' | t }}</h2>
+      <label class="field">
+        <span class="field-label">{{ 'Nota para o investidor (obrigatória ao rejeitar)' | t }}</span>
+        <textarea #note class="input"></textarea>
+      </label>
+      @if (error()) {
+        <p class="notice error" role="alert">{{ error() | t }}</p>
+      }
+      <div class="buttons">
+        @if (project.status === 'pending') {
+          <button type="button" class="btn btn-outline" [disabled]="busy()" (click)="decide('in_review', note.value)">
+            {{ 'Colocar em análise' | t }}
+          </button>
+        }
+        <button type="button" class="btn btn-outline" [disabled]="busy()" (click)="decide('rejected', note.value)">
+          {{ 'Rejeitar' | t }}
+        </button>
+        <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="decide('approved', note.value)">
+          {{ 'Aprovar' | t }}
+        </button>
+      </div>
+    </section>
+  }
+}

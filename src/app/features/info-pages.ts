@@ -1,0 +1,177 @@
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Session } from '../core/auth/session';
+import { ContentRepository, ProjectRepository } from '../core/data/repositories';
+import { I18N_PIPES } from '../core/i18n/i18n';
+import { Icon } from '../shared/icon';
+import { load } from '../shared/load';
+import { Loading, PageHeader } from '../shared/ui';
+
+@Component({
+  selector: 'app-fees-info',
+  imports: [PageHeader, Loading, ...I18N_PIPES],
+  template: `
+    <app-page-header icon="money" [title]="'Informações sobre taxas' | t" back="/taxas" />
+    <p class="notice">
+      {{ 'Valores ilustrativos. O pagamento através do portal ainda não está disponível.' | t }}
+    </p>
+    @if (fees.value(); as list) {
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'Serviço' | t }}</th>
+              <th>{{ 'Valor' | t }}</th>
+              <th>{{ 'Observações' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (fee of list; track fee.id) {
+              <tr>
+                <td class="wrap">{{ fee.service | loc }}</td>
+                <td class="wrap">{{ fee.amount | loc }}</td>
+                <td class="wrap">{{ fee.note | loc }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <app-loading />
+    }
+  `,
+  styles: `
+    .notice {
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+  `,
+})
+export class FeesInfo {
+  private readonly content = inject(ContentRepository);
+  protected readonly fees = load(() => this.content.fees());
+}
+
+@Component({
+  selector: 'app-help',
+  imports: [PageHeader, Loading, ...I18N_PIPES],
+  template: `
+    <app-page-header icon="help" [title]="'Ajuda' | t" />
+    <h2 class="section-title">{{ 'Perguntas frequentes' | t }}</h2>
+    @if (faqs.value(); as list) {
+      @for (faq of list; track faq.id) {
+        <details>
+          <summary>{{ faq.question | loc }}</summary>
+          <p>{{ faq.answer | loc }}</p>
+        </details>
+      }
+    } @else {
+      <app-loading />
+    }
+  `,
+  styles: `
+    details {
+      max-width: 760px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    summary {
+      color: var(--red);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    p {
+      margin-top: 10px;
+    }
+  `,
+})
+export class Help {
+  private readonly content = inject(ContentRepository);
+  protected readonly faqs = load(() => this.content.faqs());
+}
+
+/** Every file the entity has sent: the registration proof and each project's documents. */
+@Component({
+  selector: 'app-documents',
+  imports: [RouterLink, PageHeader, Loading, Icon, ...I18N_PIPES],
+  template: `
+    <app-page-header icon="folder" [title]="'Documentos' | t" />
+    @if (documents.value(); as list) {
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'Ficheiro' | t }}</th>
+              <th>{{ 'Categoria' | t }}</th>
+              <th>{{ 'Origem' | t }}</th>
+              <th>{{ 'Enviado em' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (document of list; track $index) {
+              <tr>
+                <td><app-icon name="file" [size]="18" /> {{ document.name }}</td>
+                <td class="wrap">{{ document.category | t }}</td>
+                <td class="wrap">
+                  @if (document.projectId) {
+                    <a [routerLink]="document.link" [queryParams]="document.query">{{ document.origin }}</a>
+                  } @else {
+                    {{ document.origin | t }}
+                  }
+                </td>
+                <td>{{ document.uploadedAt | localDate: 'medium' }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="empty">{{ 'Sem documentos.' | t }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <app-loading />
+    }
+  `,
+  styles: `
+    app-icon {
+      vertical-align: middle;
+      color: var(--red);
+    }
+  `,
+})
+export class Documents {
+  private readonly projects = inject(ProjectRepository);
+  private readonly session = inject(Session);
+
+  protected readonly documents = load(async () => {
+    const entity = this.session.entity()!;
+    const projects = await this.projects.listByEntity(entity.id);
+    const fromProjects = projects.flatMap((project) =>
+      project.documents.map((document) => ({
+        name: document.file.name,
+        uploadedAt: document.file.uploadedAt,
+        category: document.category,
+        origin: project.details.title,
+        projectId: project.id,
+        // Drafts open in the wizard; submitted projects in the detail page.
+        link: project.status === 'draft' ? '/investimentos/submeter' : `/investimentos/${project.id}`,
+        query: project.status === 'draft' ? { id: project.id } : {},
+      })),
+    );
+    const proof = entity.proofDocument
+      ? [
+          {
+            name: entity.proofDocument.name,
+            uploadedAt: entity.proofDocument.uploadedAt,
+            category: 'Documento comprovativo da entidade',
+            origin: 'Registo de entidade',
+            projectId: '',
+            link: '',
+            query: {},
+          },
+        ]
+      : [];
+    return [...proof, ...fromProjects];
+  });
+}

@@ -1,0 +1,85 @@
+<a class="skip" href="#conteudo">{{ 'Saltar para o conteúdo' | t }}</a>
+
+<div class="shell" [class.menu-open]="menuOpen()">
+  <aside class="sidebar" [attr.aria-label]="'Menu principal' | t">
+    <a class="brand" [routerLink]="session.homeUrl()" (click)="menuOpen.set(false)">
+      <app-logo />
+    </a>
+
+    <nav>
+      @for (item of nav(); track item.link) {
+        <a
+          [routerLink]="item.link"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          (click)="menuOpen.set(false)"
+        >
+          <app-icon [name]="item.icon" [size]="30" />
+          <span>{{ item.label | t }}</span>
+        </a>
+      }
+    </nav>
+
+    <button type="button" class="logout" (click)="signOut()">
+      <app-icon name="logout" />
+      {{ 'Sair' | t }}
+    </button>
+  </aside>
+
+  <div class="backdrop" (click)="menuOpen.set(false)"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        [attr.aria-label]="'Abrir menu' | t"
+        (click)="menuOpen.set(true)"
+      >
+        <app-icon name="menu" />
+      </button>
+
+      <select
+        #lang
+        class="lang"
+        [attr.aria-label]="'Língua' | t"
+        [value]="i18n.lang()"
+        (change)="setLang(lang.value)"
+      >
+        <option value="pt">Português</option>
+        <option value="en">English</option>
+      </select>
+
+      @if (!session.isStaff()) {
+        <form class="search" role="search" (submit)="search($event, q.value)">
+          <app-icon name="search" [size]="20" />
+          <input
+            #q
+            type="search"
+            [placeholder]="'Pesquisar' | t"
+            [attr.aria-label]="'Pesquisar' | t"
+          />
+        </form>
+      } @else {
+        <span class="spacer"></span>
+      }
+
+      <a class="icon-btn" routerLink="/notificacoes" [attr.aria-label]="'Notificações' | t">
+        <app-icon name="bell" />
+        @if (session.unread(); as count) {
+          <span class="count">{{ count }}</span>
+        }
+      </a>
+
+      <a class="user" routerLink="/perfil">
+        <span class="user-name">{{ session.user()?.name }}</span>
+        <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+      </a>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>

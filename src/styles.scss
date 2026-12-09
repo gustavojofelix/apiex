@@ -1,0 +1,324 @@
+@use '@fontsource-variable/montserrat/index.css';
+
+:root {
+  --red: #d9042b;
+  --red-dark: #b30323;
+  --blue: #1e88e5;
+  --ink: #1d1d1f;
+  --muted: #5f6368;
+  --line: #dcdcdc;
+  --field: #ececec;
+  --surface: #f5f5f5;
+  --sidebar: #333333;
+  --white: #ffffff;
+  --ok: #2e7d32;
+  --warn: #b26a00;
+  --radius: 14px;
+  --shadow: 0 2px 6px rgb(0 0 0 / 18%);
+  --font: 'Montserrat Variable', 'Segoe UI', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--white);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--red);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--white);
+
+  &:hover:not(:disabled) {
+    background: var(--red-dark);
+  }
+}
+
+.btn-outline {
+  background: var(--white);
+  border-color: var(--ink);
+  color: var(--ink);
+
+  &:hover:not(:disabled) {
+    background: var(--surface);
+  }
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+
+.btn-wide {
+  min-width: 220px;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Forms */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.req {
+  color: var(--red);
+}
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--field);
+
+  &:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: var(--white);
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: var(--red);
+  }
+}
+
+textarea.input {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  max-width: 760px;
+
+  .span-2 {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  max-width: 760px;
+  margin-top: 24px;
+}
+
+/* Surfaces */
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(var(--white), #f7f7f7);
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  margin: 28px 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.notice {
+  padding: 12px 16px;
+  border-left: 4px solid var(--warn);
+  border-radius: 8px;
+  background: #fff6e5;
+
+  &.error {
+    border-color: var(--red);
+    background: #fdecef;
+  }
+
+  &.ok {
+    border-color: var(--ok);
+    background: #e9f5ea;
+  }
+}
+
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Tables: scroll sideways on narrow screens instead of breaking the layout. */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  th,
+  td {
+    padding: 12px 14px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    font-weight: 600;
+  }
+
+  td {
+    border-top: 1px solid var(--line);
+  }
+
+  td.wrap {
+    white-space: normal;
+    min-width: 220px;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.code {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Definition lists used on detail pages */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px 24px;
+  margin: 0;
+
+  dt {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    overflow-wrap: anywhere;
+  }
+}

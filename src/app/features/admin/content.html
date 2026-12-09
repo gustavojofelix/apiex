@@ -1,0 +1,99 @@
+<app-page-header icon="file" [title]="'Conteúdos' | t" />
+
+<h2 class="section-title">{{ 'Notícias' | t }}</h2>
+@if (news.value(); as list) {
+  <ul class="list">
+    @for (item of list; track item.id) {
+      <li>
+        <span>{{ item.title | loc }}<small>{{ item.date | localDate }}</small></span>
+        <button type="button" class="link-btn" (click)="editNews(item)">{{ 'Editar' | t }}</button>
+        <button type="button" class="link-btn" (click)="removeNews(item)">{{ 'Eliminar' | t }}</button>
+      </li>
+    } @empty {
+      <li class="muted">{{ 'Sem notícias.' | t }}</li>
+    }
+  </ul>
+} @else {
+  <app-loading />
+}
+
+@if (editing() === 'news') {
+  <form class="card" [formGroup]="newsForm" (ngSubmit)="saveNews()" novalidate>
+    <div class="form-grid">
+      <app-field class="span-2" [label]="'Data' | t" [control]="newsForm.controls.date">
+        <input class="input" type="date" formControlName="date" />
+      </app-field>
+      <app-field [label]="'Título (português)' | t" [control]="newsForm.controls.titlePt">
+        <input class="input" formControlName="titlePt" lang="pt" />
+      </app-field>
+      <app-field [label]="'Título (inglês)' | t" [control]="newsForm.controls.titleEn">
+        <input class="input" formControlName="titleEn" lang="en" />
+      </app-field>
+      <app-field [label]="'Texto (português)' | t" [control]="newsForm.controls.bodyPt">
+        <textarea class="input" formControlName="bodyPt" lang="pt"></textarea>
+      </app-field>
+      <app-field [label]="'Texto (inglês)' | t" [control]="newsForm.controls.bodyEn">
+        <textarea class="input" formControlName="bodyEn" lang="en"></textarea>
+      </app-field>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn btn-outline" (click)="editing.set(null)">{{ 'Cancelar' | t }}</button>
+      <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ 'Guardar' | t }}</button>
+    </div>
+  </form>
+} @else {
+  <button type="button" class="btn btn-outline btn-sm" (click)="editNews()">{{ 'Nova notícia' | t }}</button>
+}
+
+<h2 class="section-title">{{ 'Eventos' | t }}</h2>
+@if (events.value(); as list) {
+  <ul class="list">
+    @for (item of list; track item.id) {
+      <li>
+        <span>
+          {{ item.title | loc }}
+          <small>
+            {{ item.startDate | localDate }} – {{ item.endDate | localDate }} · {{ item.location | loc }}
+          </small>
+        </span>
+        <button type="button" class="link-btn" (click)="editEvent(item)">{{ 'Editar' | t }}</button>
+        <button type="button" class="link-btn" (click)="removeEvent(item)">{{ 'Eliminar' | t }}</button>
+      </li>
+    } @empty {
+      <li class="muted">{{ 'Sem eventos.' | t }}</li>
+    }
+  </ul>
+} @else {
+  <app-loading />
+}
+
+@if (editing() === 'event') {
+  <form class="card" [formGroup]="eventForm" (ngSubmit)="saveEvent()" novalidate>
+    <div class="form-grid">
+      <app-field [label]="'Data de início' | t" [control]="eventForm.controls.startDate">
+        <input class="input" type="date" formControlName="startDate" />
+      </app-field>
+      <app-field [label]="'Data de fim' | t" [control]="eventForm.controls.endDate">
+        <input class="input" type="date" formControlName="endDate" />
+      </app-field>
+      <app-field [label]="'Título (português)' | t" [control]="eventForm.controls.titlePt">
+        <input class="input" formControlName="titlePt" lang="pt" />
+      </app-field>
+      <app-field [label]="'Título (inglês)' | t" [control]="eventForm.controls.titleEn">
+        <input class="input" formControlName="titleEn" lang="en" />
+      </app-field>
+      <app-field [label]="'Local (português)' | t" [control]="eventForm.controls.locationPt">
+        <input class="input" formControlName="locationPt" lang="pt" />
+      </app-field>
+      <app-field [label]="'Local (inglês)' | t" [control]="eventForm.controls.locationEn">
+        <input class="input" formControlName="locationEn" lang="en" />
+      </app-field>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn btn-outline" (click)="editing.set(null)">{{ 'Cancelar' | t }}</button>
+      <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ 'Guardar' | t }}</button>
+    </div>
+  </form>
+} @else {
+  <button type="button" class="btn btn-outline btn-sm" (click)="editEvent()">{{ 'Novo evento' | t }}</button>
+}

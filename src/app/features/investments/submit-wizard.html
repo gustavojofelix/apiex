@@ -1,0 +1,315 @@
+<app-page-header icon="folder-add" [title]="'Submeter projecto' | t" back="/investimentos" />
+
+@if (loading()) {
+  <app-loading />
+} @else {
+  @if (!session.canSubmit()) {
+    <p class="notice">
+      {{
+        'O registo da sua entidade ainda não foi aprovado. Pode preencher e guardar o rascunho; o envio fica disponível depois da aprovação.'
+          | t
+      }}
+    </p>
+  }
+
+  <ol class="stepper">
+    @for (label of steps; track label; let i = $index) {
+      <li
+        [class.done]="i < step()"
+        [class.current]="i === step()"
+        [attr.aria-current]="i === step() ? 'step' : null"
+      >
+        <span class="dot">
+          @if (i < step()) {
+            <app-icon name="check" [size]="18" />
+          } @else {
+            {{ i + 1 }}
+          }
+        </span>
+        <span class="label">{{ label | t }}</span>
+      </li>
+    }
+  </ol>
+
+  <form [formGroup]="form" novalidate (ngSubmit)="step() < 3 ? next() : submit()">
+    @switch (step()) {
+      @case (0) {
+        <h2 class="section-title">1 · {{ 'Informações do representante' | t }}</h2>
+        @let rep = form.controls.representative;
+        <div class="form-grid" formGroupName="representative">
+          <app-field [label]="'Nome completo do representante' | t" [control]="rep.controls.fullName">
+            <input class="input" formControlName="fullName" autocomplete="name" />
+          </app-field>
+          <app-field [label]="'Profissão' | t" [control]="rep.controls.profession">
+            <input class="input" formControlName="profession" />
+          </app-field>
+          <app-field [label]="'Empresa que representa' | t" [control]="rep.controls.company">
+            <input class="input" formControlName="company" />
+          </app-field>
+          <app-field [label]="'País' | t" [control]="rep.controls.country">
+            <select class="input" formControlName="country">
+              @for (code of countries; track code) {
+                <option [value]="code">{{ code | country }}</option>
+              }
+            </select>
+          </app-field>
+          <app-field [label]="'Província ou estado' | t" [control]="rep.controls.province">
+            @if (repCountry() === 'MZ') {
+              <select class="input" formControlName="province">
+                <option value="">{{ 'Seleccione' | t }}</option>
+                @for (province of provinces; track province) {
+                  <option [value]="province">{{ province }}</option>
+                }
+              </select>
+            } @else {
+              <input class="input" formControlName="province" />
+            }
+          </app-field>
+          <app-field [label]="'Cidade' | t" [control]="rep.controls.city">
+            <input class="input" formControlName="city" />
+          </app-field>
+          <app-field [label]="'Endereço' | t" [control]="rep.controls.address">
+            <input class="input" formControlName="address" autocomplete="street-address" />
+          </app-field>
+          <div class="pair">
+            <app-field [label]="'Número' | t" [control]="rep.controls.number">
+              <input class="input" formControlName="number" />
+            </app-field>
+            <app-field [label]="'Bairro' | t" [control]="rep.controls.neighbourhood">
+              <input class="input" formControlName="neighbourhood" />
+            </app-field>
+          </div>
+          <app-field [label]="'E-mail' | t" [control]="rep.controls.email">
+            <input class="input" type="email" formControlName="email" autocomplete="email" />
+          </app-field>
+          <app-field [label]="'Telefone' | t" [control]="rep.controls.phone">
+            <input class="input" type="tel" formControlName="phone" />
+          </app-field>
+          <app-field [label]="'Telemóvel' | t" [control]="rep.controls.mobile">
+            <input class="input" type="tel" formControlName="mobile" autocomplete="tel" />
+          </app-field>
+        </div>
+      }
+
+      @case (1) {
+        <h2 class="section-title">2 · {{ 'Informações da empresa' | t }}</h2>
+        @let company = form.controls.company;
+        <div class="form-grid" formGroupName="company">
+          <app-field [label]="'Nome da empresa' | t" [control]="company.controls.name">
+            <input class="input" formControlName="name" />
+          </app-field>
+          <app-field [label]="'NUIT ou identificação fiscal' | t" [control]="company.controls.taxId">
+            <input class="input" formControlName="taxId" />
+          </app-field>
+          <app-field [label]="'Forma jurídica' | t" [control]="company.controls.legalForm">
+            <select class="input" formControlName="legalForm">
+              <option value="">{{ 'Seleccione' | t }}</option>
+              @for (legalForm of legalForms; track legalForm) {
+                <option [value]="legalForm">{{ legalForm | t }}</option>
+              }
+            </select>
+          </app-field>
+          <app-field [label]="'Número de registo comercial' | t" [control]="company.controls.registrationNumber">
+            <input class="input" formControlName="registrationNumber" />
+          </app-field>
+          <app-field [label]="'País' | t" [control]="company.controls.country">
+            <select class="input" formControlName="country">
+              @for (code of countries; track code) {
+                <option [value]="code">{{ code | country }}</option>
+              }
+            </select>
+          </app-field>
+          <app-field [label]="'Província ou estado' | t" [control]="company.controls.province">
+            @if (companyCountry() === 'MZ') {
+              <select class="input" formControlName="province">
+                <option value="">{{ 'Seleccione' | t }}</option>
+                @for (province of provinces; track province) {
+                  <option [value]="province">{{ province }}</option>
+                }
+              </select>
+            } @else {
+              <input class="input" formControlName="province" />
+            }
+          </app-field>
+          <app-field [label]="'Cidade' | t" [control]="company.controls.city">
+            <input class="input" formControlName="city" />
+          </app-field>
+          <app-field [label]="'Endereço' | t" [control]="company.controls.address">
+            <input class="input" formControlName="address" />
+          </app-field>
+          <app-field [label]="'E-mail' | t" [control]="company.controls.email">
+            <input class="input" type="email" formControlName="email" />
+          </app-field>
+          <app-field [label]="'Telefone' | t" [control]="company.controls.phone">
+            <input class="input" type="tel" formControlName="phone" />
+          </app-field>
+        </div>
+      }
+
+      @case (2) {
+        <h2 class="section-title">3 · {{ 'Informações do projecto' | t }}</h2>
+        @let details = form.controls.details;
+        <div formGroupName="details">
+          <div class="form-grid">
+            <app-field [label]="'Título do projecto' | t" [control]="details.controls.title">
+              <input class="input" formControlName="title" />
+            </app-field>
+            <app-field [label]="'Tipo de projecto' | t" [control]="details.controls.type">
+              <select class="input" formControlName="type">
+                @for (type of projectTypes; track type.value) {
+                  <option [value]="type.value">{{ type.label | t }}</option>
+                }
+              </select>
+            </app-field>
+            <app-field [label]="'Sector de actividade' | t" [control]="details.controls.sector">
+              <select class="input" formControlName="sector">
+                <option value="">{{ 'Seleccione' | t }}</option>
+                @for (sector of sectors; track sector) {
+                  <option [value]="sector">{{ sector | t }}</option>
+                }
+              </select>
+            </app-field>
+            <app-field [label]="'Regime' | t" [control]="details.controls.regime">
+              <select class="input" formControlName="regime">
+                <option value="">{{ 'Seleccione' | t }}</option>
+                @for (regime of regimes; track regime) {
+                  <option [value]="regime">{{ regime | t }}</option>
+                }
+              </select>
+            </app-field>
+            <app-field [label]="'País da localização do projecto' | t" [control]="details.controls.country">
+              <select class="input" formControlName="country">
+                @for (code of countries; track code) {
+                  <option [value]="code">{{ code | country }}</option>
+                }
+              </select>
+            </app-field>
+            <app-field [label]="'Província ou estado' | t" [control]="details.controls.province">
+              @if (projectCountry() === 'MZ') {
+                <select class="input" formControlName="province">
+                  <option value="">{{ 'Seleccione' | t }}</option>
+                  @for (province of provinces; track province) {
+                    <option [value]="province">{{ province }}</option>
+                  }
+                </select>
+              } @else {
+                <input class="input" formControlName="province" />
+              }
+            </app-field>
+            <app-field [label]="'Cidade ou distrito' | t" [control]="details.controls.city">
+              <input class="input" formControlName="city" />
+            </app-field>
+            <app-field [label]="'Valor do investimento (US$)' | t" [control]="details.controls.investmentUsd">
+              <input class="input" type="number" min="1" formControlName="investmentUsd" />
+            </app-field>
+            <app-field [label]="'Actividade principal' | t" [control]="details.controls.mainActivity">
+              <input class="input" formControlName="mainActivity" />
+            </app-field>
+            <app-field [label]="'Actividades complementares' | t" [control]="details.controls.complementaryActivities">
+              <input class="input" formControlName="complementaryActivities" />
+            </app-field>
+            <app-field [label]="'Postos de trabalho previstos' | t" [control]="details.controls.jobs">
+              <input class="input" type="number" min="0" formControlName="jobs" />
+            </app-field>
+
+            @if (projectType() === 'investment') {
+              <app-field [label]="'Área do terreno (m²)' | t" [control]="details.controls.areaM2">
+                <input class="input" type="number" min="0" formControlName="areaM2" />
+              </app-field>
+              <app-field
+                class="span-2"
+                [label]="'Situação legal do terreno' | t"
+                [control]="details.controls.landLegalStatus"
+              >
+                <input class="input" formControlName="landLegalStatus" />
+              </app-field>
+              <app-field [label]="'Latitude (graus decimais)' | t" [control]="details.controls.latitude">
+                <input class="input" type="number" step="any" formControlName="latitude" />
+              </app-field>
+              <app-field [label]="'Longitude (graus decimais)' | t" [control]="details.controls.longitude">
+                <input class="input" type="number" step="any" formControlName="longitude" />
+              </app-field>
+            }
+          </div>
+
+          <h3 class="section-title">{{ 'Proponentes do projecto' | t }}</h3>
+          <div formArrayName="proponents">
+            @for (proponent of proponents.controls; track proponent; let i = $index) {
+              <div class="proponent" [formGroupName]="i">
+                <app-field [label]="'Nome' | t" [control]="proponent.controls.name">
+                  <input class="input" formControlName="name" />
+                </app-field>
+                <app-field [label]="'Nacionalidade' | t" [control]="proponent.controls.nationality">
+                  <select class="input" formControlName="nationality">
+                    @for (code of countries; track code) {
+                      <option [value]="code">{{ code | country }}</option>
+                    }
+                  </select>
+                </app-field>
+                <app-field [label]="'Participação (%)' | t" [control]="proponent.controls.sharePct">
+                  <input class="input" type="number" min="0" max="100" formControlName="sharePct" />
+                </app-field>
+                @if (proponents.length > 1) {
+                  <button type="button" class="link-btn" (click)="removeProponent(i)">
+                    {{ 'Remover' | t }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" (click)="addProponent()">
+            <app-icon name="add" [size]="16" />{{ 'Adicionar proponente' | t }}
+          </button>
+        </div>
+      }
+
+      @case (3) {
+        <h2 class="section-title">4 · {{ 'Documentos' | t }}</h2>
+        <p class="muted hint">
+          {{ 'Carregue um ficheiro por cada categoria. Aceitam-se PDF ou Word até 30 MB.' | t }}
+        </p>
+        <ul class="documents">
+          @for (category of requiredDocuments; track category) {
+            <li>
+              <span class="field-label">
+                {{ category | t }} <span class="req" aria-hidden="true">*</span>
+              </span>
+              <app-file-input
+                [label]="category | t"
+                [fileName]="fileNameFor(category)"
+                (picked)="addDocument(category, $event)"
+              />
+            </li>
+          }
+        </ul>
+      }
+    }
+
+    @if (error()) {
+      <p class="notice error" role="alert">{{ error() | t }}</p>
+    }
+    @if (saved()) {
+      <p class="notice ok" role="status">
+        {{ 'Rascunho guardado. Pode continuar mais tarde em "Meus investimentos".' | t }}
+      </p>
+    }
+
+    <div class="form-actions">
+      <button type="button" class="link-btn save" [disabled]="busy()" (click)="saveDraft()">
+        {{ 'Guardar rascunho' | t }}
+      </button>
+      @if (step() > 0) {
+        <button type="button" class="btn btn-outline" (click)="back()">{{ 'Voltar' | t }}</button>
+      }
+      @if (step() < 3) {
+        <button type="submit" class="btn btn-primary btn-wide" [disabled]="busy()">
+          {{ 'Seguinte' | t }}
+        </button>
+      } @else {
+        <button type="submit" class="btn btn-primary btn-wide" [disabled]="busy() || !session.canSubmit()">
+          {{ 'Enviar' | t }}
+        </button>
+      }
+    </div>
+  </form>
+}
