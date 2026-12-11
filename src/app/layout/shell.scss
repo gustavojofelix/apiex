@@ -276,9 +276,20 @@ main {
   }
 }
 
+/* Phones: the search box moves to its own row so nothing is truncated. */
 @media (max-width: 520px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
   .lang {
-    max-width: 64px;
+    margin-right: auto;
+  }
+
+  .search {
+    order: 5;
+    flex-basis: 100%;
+    max-width: none;
   }
 }
 
