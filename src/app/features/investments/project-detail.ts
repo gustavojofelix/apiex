@@ -24,12 +24,20 @@ import {
 import { CommentThread } from '../../shared/comment-thread';
 import { Icon, IconName } from '../../shared/icon';
 import { load } from '../../shared/load';
+import { Overlay } from '../../shared/overlay';
 import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
 import { fieldValue } from './field-value';
 
 const threadKey = (anchor: MessageAnchor) => `${anchor.kind}:${anchor.key}`;
 
 type TabId = SectionId | 'documents' | 'history';
+
+const DECISION_DONE: Record<ReviewDecision, string> = {
+  in_review: 'Análise iniciada.',
+  changes_requested: 'Correcções pedidas ao investidor.',
+  approved: 'Projecto aprovado.',
+  rejected: 'Projecto rejeitado.',
+};
 
 const SECTION_ICON: Record<string, IconName> = { representative: 'person', company: 'business', details: 'chart' };
 
@@ -64,6 +72,7 @@ export class ProjectDetail {
   private readonly messageRepo = inject(MessageRepository);
   private readonly auth = inject(AuthRepository);
   private readonly i18n = inject(I18n);
+  protected readonly overlay = inject(Overlay);
   protected readonly session = inject(Session);
 
   private readonly route = inject(ActivatedRoute).snapshot;
@@ -206,7 +215,7 @@ export class ProjectDetail {
   }
 
   protected comment(anchor: MessageAnchor, body: string): Promise<void> {
-    return this.run(() => this.messageRepo.send(this.id, this.session.user()!, body, anchor));
+    return this.run(() => this.messageRepo.send(this.id, this.session.user()!, body, anchor), 'Comentário enviado.');
   }
 
   protected resolve(anchor: MessageAnchor, resolved: boolean): Promise<void> {
@@ -215,23 +224,24 @@ export class ProjectDetail {
 
   protected assign(assigneeId: string): Promise<void> {
     if (!assigneeId) return Promise.resolve();
-    return this.run(() => this.projects.assign(this.id, assigneeId, this.session.user()!));
+    return this.run(() => this.projects.assign(this.id, assigneeId, this.session.user()!), 'Projecto atribuído.');
   }
 
   protected decide(decision: ReviewDecision, note: HTMLTextAreaElement): Promise<void> {
     return this.run(async () => {
       await this.projects.review(this.id, decision, note.value.trim(), this.session.user()!);
       note.value = '';
-    });
+    }, DECISION_DONE[decision]);
   }
 
-  private async run(action: () => Promise<unknown>): Promise<void> {
+  private async run(action: () => Promise<unknown>, done?: string): Promise<void> {
     if (this.busy()) return;
     this.busy.set(true);
     this.error.set('');
     try {
       await action();
       await this.data.reload();
+      if (done) this.overlay.toast(done);
     } catch (error) {
       this.error.set(error instanceof DataError ? error.message : 'Não foi possível guardar. Tente novamente.');
     } finally {

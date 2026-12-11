@@ -56,10 +56,15 @@ Como os dados vivem no navegador, investidor e técnico não conversam em tempo 
 - Desempenho (só supervisor): tempos por projecto e por técnico, calculados a partir do registo de auditoria. O tempo de análise conta desde a atribuição e exclui os períodos em que o projecto esteve com o investidor. Dias de calendário.
 - Gestão de notícias, eventos e biblioteca em duas línguas, e dos câmbios de referência (só supervisor).
 
+### Apoio à demonstração
+
+- **Ver como.** Com `DEMO_MODE` activo, o botão «Ver como» na barra superior troca entre as contas de demonstração sem sair; num projecto, mantém o mesmo projecto aberto do outro lado.
+- **Pré-visualização de documentos.** O conteúdo dos ficheiros não é guardado; a pré-visualização mostra `public/mock/documento-exemplo.pdf`, com aviso. Um PDF carregado na sessão em curso abre com o conteúdo real até a página ser recarregada.
+
 ### Fora do âmbito desta fase
 
 - **Pagamento de taxas.** O ecrã de taxas mostra apenas informação; o cartão "Pagar taxa" está desactivado.
-- **Assistente com inteligência artificial.** Precisa de um servidor para guardar a chave do serviço e consultar a biblioteca; fica para a Fase 2.
+- **Assistente com inteligência artificial.** Precisa de um servidor para guardar a chave do serviço e consultar a biblioteca; fica para a Fase 2. O botão «Assistente» do portal é uma pré-visualização: responde a um conjunto fixo de perguntas com textos preparados em `features/assistant.ts`, preenchidos com os dados do portal, e está identificado como tal no ecrã.
 - **Mensagens em tempo real.** As conversas ficam no navegador; a entrega imediata entre duas pessoas depende do servidor.
 - **Armazenamento real de ficheiros.** Os carregamentos registam apenas nome, tipo e tamanho; o conteúdo não é guardado. Por isso o técnico não pode abrir os documentos que comenta, nem o investidor descarregar os da biblioteca.
 - **Envio de e-mails** (verificação de conta, recuperação de palavra-passe).

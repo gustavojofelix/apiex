@@ -254,6 +254,99 @@ nav {
   flex: 1;
 }
 
+.switch {
+  position: relative;
+}
+
+.switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px dashed #e9a3b0;
+  border-radius: 12px;
+  background: var(--red-tint);
+  color: var(--red-dark);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--red-soft);
+  }
+}
+
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 7;
+  display: grid;
+  gap: 2px;
+  width: 280px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+  animation: rise 0.18s ease-out;
+
+  > small {
+    padding: 6px 10px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--canvas);
+    }
+
+    &.current {
+      background: var(--red-tint);
+    }
+
+    > app-icon {
+      color: var(--red);
+    }
+  }
+
+  .icon-tile {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .who-text {
+    flex: 1;
+
+    small {
+      color: var(--muted);
+    }
+  }
+}
+
 .icon-btn {
   position: relative;
   display: inline-flex;
@@ -396,8 +489,13 @@ main {
     background: none;
   }
 
-  .user-name {
+  .user-name,
+  .switch-btn span {
     display: none;
+  }
+
+  .switch-btn {
+    padding: 0 11px;
   }
 
   main {

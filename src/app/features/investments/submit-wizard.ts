@@ -38,6 +38,7 @@ import {
 import { CommentThread } from '../../shared/comment-thread';
 import { Icon } from '../../shared/icon';
 import { GeoPoint, MzMap } from '../../shared/mz-map';
+import { Overlay } from '../../shared/overlay';
 import { Field, FileInput, Loading, PageHeader } from '../../shared/ui';
 import { fieldValue } from './field-value';
 
@@ -88,6 +89,7 @@ export class SubmitWizard {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18n);
+  private readonly overlay = inject(Overlay);
   protected readonly session = inject(Session);
 
   protected readonly steps = STEPS;
@@ -303,6 +305,7 @@ export class SubmitWizard {
       const project = await this.projects.submit(this.draftId!, this.session.user()!);
       await this.session.refresh();
       await this.router.navigate(['/investimentos', project.id]);
+      this.overlay.toast(this.correcting() ? 'Correcções reenviadas à APIEX.' : 'Projecto enviado à APIEX.');
     });
   }
 

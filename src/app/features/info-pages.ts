@@ -5,6 +5,7 @@ import { ContentRepository, ProjectRepository } from '../core/data/repositories'
 import { I18N_PIPES } from '../core/i18n/i18n';
 import { Icon } from '../shared/icon';
 import { load } from '../shared/load';
+import { Overlay } from '../shared/overlay';
 import { Loading, PageHeader } from '../shared/ui';
 
 @Component({
@@ -124,12 +125,17 @@ export class Help {
               <th>{{ 'Categoria' | t }}</th>
               <th>{{ 'Origem' | t }}</th>
               <th>{{ 'Enviado em' | t }}</th>
+              <th><span class="sr-only">{{ 'Acções' | t }}</span></th>
             </tr>
           </thead>
           <tbody>
             @for (document of list; track $index) {
               <tr>
-                <td><app-icon name="file" [size]="18" /> {{ document.name }}</td>
+                <td>
+                  <button type="button" class="file" (click)="overlay.preview(document.file)">
+                    <app-icon name="file" [size]="18" />{{ document.name }}
+                  </button>
+                </td>
                 <td class="wrap">{{ document.category | t }}</td>
                 <td class="wrap">
                   @if (document.projectId) {
@@ -139,10 +145,17 @@ export class Help {
                   }
                 </td>
                 <td>{{ document.uploadedAt | localDate: 'medium' }}</td>
+                <td>
+                  <div class="actions-cell">
+                    <button type="button" class="btn btn-soft btn-sm" (click)="overlay.preview(document.file)">
+                      <app-icon name="eye" [size]="16" />{{ 'Visualizar' | t }}
+                    </button>
+                  </div>
+                </td>
               </tr>
             } @empty {
               <tr>
-                <td colspan="4" class="empty">{{ 'Sem documentos.' | t }}</td>
+                <td colspan="5" class="empty">{{ 'Sem documentos.' | t }}</td>
               </tr>
             }
           </tbody>
@@ -153,14 +166,27 @@ export class Help {
     }
   `,
   styles: `
-    app-icon {
-      vertical-align: middle;
+    .file {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .file:hover {
+      color: var(--red);
+    }
+    .file app-icon {
       color: var(--red);
     }
   `,
 })
 export class Documents {
   private readonly projects = inject(ProjectRepository);
+  protected readonly overlay = inject(Overlay);
   private readonly session = inject(Session);
 
   protected readonly documents = load(async () => {
@@ -168,6 +194,7 @@ export class Documents {
     const projects = await this.projects.listByEntity(entity.id);
     const fromProjects = projects.flatMap((project) =>
       project.documents.map((document) => ({
+        file: document.file,
         name: document.file.name,
         uploadedAt: document.file.uploadedAt,
         category: document.category,
@@ -181,6 +208,7 @@ export class Documents {
     const proof = entity.proofDocument
       ? [
           {
+            file: entity.proofDocument,
             name: entity.proofDocument.name,
             uploadedAt: entity.proofDocument.uploadedAt,
             category: 'Documento comprovativo da entidade',

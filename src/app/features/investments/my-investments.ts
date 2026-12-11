@@ -7,6 +7,7 @@ import { I18n, MoneyPipe, TranslatePipe } from '../../core/i18n/i18n';
 import { Project } from '../../core/models';
 import { Icon } from '../../shared/icon';
 import { load } from '../../shared/load';
+import { Overlay } from '../../shared/overlay';
 import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
 
 @Component({
@@ -117,13 +118,21 @@ export class MyInvestments {
   private readonly repo = inject(ProjectRepository);
   private readonly session = inject(Session);
   private readonly i18n = inject(I18n);
+  private readonly overlay = inject(Overlay);
   protected readonly typeLabel = PROJECT_TYPE_LABEL;
   protected readonly projects = load(() => this.repo.listByEntity(this.session.entity()!.id));
 
   protected async remove(project: Project): Promise<void> {
     const title = project.details.title || this.i18n.t('Sem título');
-    if (!confirm(this.i18n.t('Eliminar o rascunho "{title}"?', { title }))) return;
+    const sure = await this.overlay.confirm({
+      title: this.i18n.t('Eliminar o rascunho "{title}"?', { title }),
+      message: 'Esta acção não pode ser desfeita.',
+      confirmLabel: 'Eliminar',
+      danger: true,
+    });
+    if (!sure) return;
     await this.repo.deleteDraft(project.id);
     await this.projects.reload();
+    this.overlay.toast('Rascunho eliminado.');
   }
 }

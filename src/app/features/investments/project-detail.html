@@ -178,7 +178,9 @@
         <div class="line">
           <span class="name">{{ document.category | t }}</span>
           <span class="value">
-            <span class="file"><app-icon name="file" [size]="16" />{{ document.file.name }}</span>
+            <button type="button" class="file" (click)="overlay.preview(document.file)">
+              <app-icon name="file" [size]="16" />{{ document.file.name }}
+            </button>
             <small>{{ 'Enviado em' | t }} {{ document.file.uploadedAt | localDate: 'medium' }}</small>
             @for (old of document.previous ?? []; track $index) {
               <small>
@@ -186,11 +188,16 @@
               </small>
             }
           </span>
+          <span class="row-actions">
+          <button type="button" class="comment-btn" (click)="overlay.preview(document.file)">
+            <app-icon name="eye" [size]="16" />{{ 'Visualizar' | t }}
+          </button>
           @if (canComment()) {
             <button type="button" class="comment-btn" (click)="toggle('document', document.category)">
               <app-icon name="comment" [size]="16" />{{ 'Comentar' | t }}
             </button>
           }
+          </span>
         </div>
         @if (shows('document', document.category)) {
           <app-comment-thread

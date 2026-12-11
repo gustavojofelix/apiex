@@ -6,14 +6,48 @@ import { ContentRepository } from '../../core/data/repositories';
 import { I18N_PIPES } from '../../core/i18n/i18n';
 import { load } from '../../shared/load';
 import { Icon, IconName } from '../../shared/icon';
-import { Loading } from '../../shared/ui';
+import { Loading, StatusBadge } from '../../shared/ui';
 import { OPEN_STATUSES } from '../../core/catalog';
-import { ProjectRepository } from '../../core/data/repositories';
-import { ProjectType } from '../../core/models';
+import { MessageRepository, ProjectRepository } from '../../core/data/repositories';
+import { Project, ProjectStatus, ProjectType } from '../../core/models';
+
+interface StepInfo {
+  /** Lower comes first: what the investor must act on leads the list. */
+  order: number;
+  step: string;
+  action: string;
+  icon: IconName;
+  tone: string;
+}
+
+const NEXT_STEP: Record<ProjectStatus, StepInfo> = {
+  changes_requested: { order: 0, step: 'Comentários da APIEX por responder: {n}', action: 'Corrigir', icon: 'edit', tone: 'purple' },
+  draft: { order: 1, step: 'Rascunho por concluir e enviar', action: 'Continuar', icon: 'folder-add', tone: 'grey' },
+  in_review: { order: 2, step: 'Em análise pela APIEX', action: 'Abrir', icon: 'search', tone: 'blue' },
+  pending: { order: 2, step: 'A aguardar atribuição a um técnico', action: 'Abrir', icon: 'clock', tone: 'amber' },
+  approved: { order: 3, step: 'Aprovado: entregue a declaração anual quando for devida', action: 'Abrir', icon: 'check-circle', tone: 'green' },
+  rejected: { order: 3, step: 'Rejeitado: veja a nota da APIEX', action: 'Abrir', icon: 'close', tone: '' },
+};
+
+function nextStep(project: Project, comments: number) {
+  const info = NEXT_STEP[project.status];
+  const edits = project.status === 'draft' || project.status === 'changes_requested';
+  return {
+    ...info,
+    id: project.id,
+    title: project.details.title,
+    status: project.status,
+    comments,
+    urgent: edits,
+    step: project.status === 'pending' && project.assigneeId ? 'Atribuído: a aguardar o início da análise' : info.step,
+    link: edits ? '/investimentos/submeter' : `/investimentos/${project.id}`,
+    query: edits ? { id: project.id } : {},
+  };
+}
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, Icon, Loading, ...I18N_PIPES],
+  imports: [RouterLink, Icon, Loading, StatusBadge, ...I18N_PIPES],
   template: `
     <section class="hero">
       <div class="hero-text">
@@ -118,6 +152,32 @@ import { ProjectType } from '../../core/models';
     </div>
     }
 
+    @if (summary.value()?.next; as next) {
+      @if (next.length) {
+        <h2 class="section-title">{{ 'Os seus projectos: próximos passos' | t }}</h2>
+        <ul class="next card">
+          @for (item of next; track item.id) {
+            <li>
+              <span class="icon-tile" [class]="item.tone"><app-icon [name]="item.icon" [size]="20" /></span>
+              <span class="next-text">
+                <strong>{{ item.title || ('Sem título' | t) }}</strong>
+                <small>{{ item.step | t: { n: item.comments } }}</small>
+              </span>
+              <app-status [status]="item.status" />
+              <a
+                class="btn btn-sm"
+                [class]="item.urgent ? 'btn-primary' : 'btn-soft'"
+                [routerLink]="item.link"
+                [queryParams]="item.query"
+              >
+                {{ item.action | t }}<app-icon name="arrow" [size]="15" />
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    }
+
     <h2 class="section-title">{{ 'O que pretende fazer?' | t }}</h2>
     <div class="types">
       @for (type of types; track type.value) {
@@ -218,6 +278,36 @@ import { ProjectType } from '../../core/models';
     .notice {
       margin-bottom: 20px;
     }
+    .next {
+      margin: 0;
+      padding: 6px 18px;
+      list-style: none;
+    }
+    .next li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      padding: 13px 0;
+    }
+    .next li + li {
+      border-top: 1px solid var(--line);
+    }
+    .next .icon-tile {
+      width: 40px;
+      height: 40px;
+    }
+    .next-text {
+      display: flex;
+      flex: 1 1 240px;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.35;
+    }
+    .next-text small {
+      font-size: 13px;
+      color: var(--muted);
+    }
     .feeds,
     .types {
       display: grid;
@@ -277,6 +367,7 @@ export class Dashboard {
   protected readonly session = inject(Session);
   protected readonly types = PROJECT_TYPES;
   private readonly projects = inject(ProjectRepository);
+  private readonly messages = inject(MessageRepository);
   protected readonly typeIcon: Record<ProjectType, IconName> = {
     export: 'truck',
     purchase: 'cart',
@@ -288,7 +379,25 @@ export class Dashboard {
   protected readonly summary = load(async () => {
     const entity = this.session.entity();
     const list = entity ? await this.projects.listByEntity(entity.id) : [];
+    // Open review comments are what the investor has to answer when changes were requested.
+    const comments = new Map(
+      await Promise.all(
+        list
+          .filter((p) => p.status === 'changes_requested')
+          .map(async (p) => {
+            const messages = await this.messages.listByProject(p.id);
+            return [p.id, messages.filter((m) => m.anchor && !m.resolved).length] as const;
+          }),
+      ),
+    );
+    const next = [...list]
+      .sort(
+        (a, b) => NEXT_STEP[a.status].order - NEXT_STEP[b.status].order || b.updatedAt.localeCompare(a.updatedAt),
+      )
+      .slice(0, 5)
+      .map((p) => nextStep(p, comments.get(p.id) ?? 0));
     return {
+      next,
       total: list.length,
       open: list.filter((p) => OPEN_STATUSES.includes(p.status) && p.status !== 'changes_requested').length,
       changes: list.filter((p) => p.status === 'changes_requested').length,

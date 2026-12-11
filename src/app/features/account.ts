@@ -11,6 +11,7 @@ import { I18N_PIPES, I18n } from '../core/i18n/i18n';
 import { AppNotification } from '../core/models';
 import { Icon } from '../shared/icon';
 import { load } from '../shared/load';
+import { Overlay } from '../shared/overlay';
 import { Field, Loading, PageHeader, StatusBadge } from '../shared/ui';
 
 @Component({
@@ -180,6 +181,7 @@ export class Profile {
   private readonly i18n = inject(I18n);
   private readonly router = inject(Router);
   private readonly mockDb = inject(MockDb);
+  private readonly overlay = inject(Overlay);
 
   protected readonly demo = DEMO_MODE;
   protected readonly busy = signal(false);
@@ -196,13 +198,20 @@ export class Profile {
     try {
       await this.session.updateProfile(this.form.getRawValue());
       this.saved.set(true);
+      this.overlay.toast('Dados guardados.');
     } finally {
       this.busy.set(false);
     }
   }
 
   protected async resetDemo(): Promise<void> {
-    if (!confirm(this.i18n.t('Repor os dados de demonstração? Vai ter de entrar novamente.'))) return;
+    const sure = await this.overlay.confirm({
+      title: 'Repor os dados de demonstração?',
+      message: 'Apaga todas as alterações feitas neste navegador. Vai ter de entrar novamente.',
+      confirmLabel: 'Repor dados',
+      danger: true,
+    });
+    if (!sure) return;
     this.mockDb.reset();
     await this.session.signOut();
     await this.router.navigateByUrl('/entrar');

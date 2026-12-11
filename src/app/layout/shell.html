@@ -74,6 +74,44 @@
         <span class="spacer"></span>
       }
 
+      @if (demo) {
+        <div class="switch">
+          <button
+            type="button"
+            class="switch-btn"
+            aria-haspopup="menu"
+            [attr.aria-expanded]="switching()"
+            (click)="switching.set(!switching())"
+          >
+            <app-icon name="swap" [size]="18" />
+            <span>{{ 'Ver como' | t }}</span>
+          </button>
+          @if (switching()) {
+            <div class="veil" (click)="switching.set(false)"></div>
+            <div class="menu" role="menu">
+              <small>{{ 'Demonstração: mudar de conta' | t }}</small>
+              @for (account of accounts; track account.email) {
+                <button
+                  type="button"
+                  role="menuitem"
+                  [class.current]="account.email === session.user()?.email"
+                  (click)="viewAs(account)"
+                >
+                  <span class="icon-tile" [class.dark]="account.staff"><app-icon [name]="account.icon" [size]="18" /></span>
+                  <span class="who-text">
+                    <strong>{{ account.name }}</strong>
+                    <small>{{ account.role | t }}</small>
+                  </span>
+                  @if (account.email === session.user()?.email) {
+                    <app-icon name="check" [size]="18" />
+                  }
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
+
       <a class="icon-btn" routerLink="/mensagens" [attr.aria-label]="'Mensagens' | t">
         <app-icon name="mail" [size]="20" />
         @if (session.unreadMessages(); as count) {
@@ -99,3 +137,5 @@
     </main>
   </div>
 </div>
+
+<app-assistant />

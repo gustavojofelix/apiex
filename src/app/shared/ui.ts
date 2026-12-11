@@ -1,9 +1,10 @@
-import { Component, computed, effect, input, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { AbstractControl, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ACCEPTED_FILE_TYPES, ENTITY_STATUS_LABEL, MAX_FILE_BYTES, PROJECT_STATUS_LABEL } from '../core/catalog';
 import { TranslatePipe } from '../core/i18n/i18n';
 import { Icon, IconName } from './icon';
+import { Overlay } from './overlay';
 
 /**
  * Placeholder wordmark. Replace with the official APIEX logo file when the
@@ -279,6 +280,7 @@ export class FileInput {
   readonly label = input.required<string>();
   readonly fileName = input('');
   readonly picked = output<File>();
+  private readonly overlay = inject(Overlay);
 
   protected readonly accept = ACCEPTED_FILE_TYPES;
   protected readonly error = signal('');
@@ -307,6 +309,7 @@ export class FileInput {
       this.error.set('O ficheiro excede o limite de 30 MB.');
     } else {
       this.error.set('');
+      this.overlay.remember(file);
       this.picked.emit(file);
     }
   }

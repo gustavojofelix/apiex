@@ -5,6 +5,7 @@ import { ContentRepository } from '../core/data/repositories';
 import { I18N_PIPES, I18n } from '../core/i18n/i18n';
 import { Icon } from '../shared/icon';
 import { load } from '../shared/load';
+import { Overlay } from '../shared/overlay';
 import { Loading, PageHeader } from '../shared/ui';
 
 /** Reference documents published by APIEX: laws, regulations, guides and forms. */
@@ -52,6 +53,11 @@ import { Loading, PageHeader } from '../shared/ui';
                   }
                 </small>
               </div>
+              @if (document.file; as file) {
+                <button type="button" class="btn btn-soft btn-sm" (click)="overlay.preview(file)">
+                  <app-icon name="eye" [size]="15" />{{ 'Visualizar' | t }}
+                </button>
+              }
               @if (document.url) {
                 <a class="btn btn-soft btn-sm" [href]="document.url" target="_blank" rel="noopener">
                   <app-icon name="open" [size]="15" />{{ 'Abrir' | t }}
@@ -100,6 +106,7 @@ import { Loading, PageHeader } from '../shared/ui';
 export class Library {
   private readonly content = inject(ContentRepository);
   private readonly i18n = inject(I18n);
+  protected readonly overlay = inject(Overlay);
 
   protected readonly demo = DEMO_MODE;
   protected readonly categories = LIBRARY_CATEGORIES;

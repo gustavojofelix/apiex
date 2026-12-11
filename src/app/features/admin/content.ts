@@ -8,6 +8,7 @@ import { I18N_PIPES, I18n } from '../../core/i18n/i18n';
 import { Currency, EventItem, FileRef, LibraryCategory, LibraryDocument, NewsItem } from '../../core/models';
 import { Icon } from '../../shared/icon';
 import { load } from '../../shared/load';
+import { Overlay } from '../../shared/overlay';
 import { Field, FileInput, Loading, PageHeader } from '../../shared/ui';
 
 /** Managed content: news and events of the dashboard, the document library and the exchange rates. */
@@ -65,6 +66,7 @@ import { Field, FileInput, Loading, PageHeader } from '../../shared/ui';
 export class AdminContent {
   private readonly repo = inject(ContentRepository);
   private readonly i18n = inject(I18n);
+  private readonly overlay = inject(Overlay);
   private readonly fb = inject(FormBuilder).nonNullable;
 
   protected readonly showNewsAndEvents = SHOW_NEWS_AND_EVENTS;
@@ -168,14 +170,16 @@ export class AdminContent {
   }
 
   protected async removeNews(item: NewsItem): Promise<void> {
-    if (!this.confirmDelete(item.title.pt)) return;
+    if (!(await this.confirmDelete(item.title.pt))) return;
     await this.repo.deleteNews(item.id);
+    this.overlay.toast('Eliminado.');
     await this.news.reload();
   }
 
   protected async removeEvent(item: EventItem): Promise<void> {
-    if (!this.confirmDelete(item.title.pt)) return;
+    if (!(await this.confirmDelete(item.title.pt))) return;
     await this.repo.deleteEvent(item.id);
+    this.overlay.toast('Eliminado.');
     await this.events.reload();
   }
 
@@ -223,8 +227,9 @@ export class AdminContent {
   }
 
   protected async removeLibrary(item: LibraryDocument): Promise<void> {
-    if (!this.confirmDelete(item.title.pt)) return;
+    if (!(await this.confirmDelete(item.title.pt))) return;
     await this.repo.deleteLibraryDocument(item.id);
+    this.overlay.toast('Eliminado.');
     await this.library.reload();
   }
 
@@ -233,16 +238,22 @@ export class AdminContent {
     try {
       await this.repo.saveRate(currency, Number(value));
       await this.rates.reload();
+      this.overlay.toast('Câmbio actualizado.');
     } catch (error) {
       if (!(error instanceof DataError)) throw error;
-      alert(this.i18n.t(error.message));
+      this.overlay.toast(error.message, 'error');
     } finally {
       this.busy.set(false);
     }
   }
 
-  private confirmDelete(title: string): boolean {
-    return confirm(this.i18n.t('Eliminar “{title}”?', { title }));
+  private confirmDelete(title: string): Promise<boolean> {
+    return this.overlay.confirm({
+      title: this.i18n.t('Eliminar “{title}”?', { title }),
+      message: 'Esta acção não pode ser desfeita.',
+      confirmLabel: 'Eliminar',
+      danger: true,
+    });
   }
 
   private async run(action: () => Promise<void>): Promise<void> {
@@ -250,6 +261,7 @@ export class AdminContent {
     try {
       await action();
       this.editing.set(null);
+      this.overlay.toast('Guardado.');
     } finally {
       this.busy.set(false);
     }
