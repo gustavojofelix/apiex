@@ -3,12 +3,22 @@
 @if (showNewsAndEvents) {
 <h2 class="section-title">{{ 'Notícias' | t }}</h2>
 @if (news.value(); as list) {
-  <ul class="list">
+  <ul class="list card">
     @for (item of list; track item.id) {
       <li>
         <span>{{ item.title | loc }}<small>{{ item.date | localDate }}</small></span>
-        <button type="button" class="link-btn" (click)="editNews(item)">{{ 'Editar' | t }}</button>
-        <button type="button" class="link-btn" (click)="removeNews(item)">{{ 'Eliminar' | t }}</button>
+        <button type="button" class="btn btn-soft btn-sm" (click)="editNews(item)">
+          <app-icon name="edit" [size]="15" />{{ 'Editar' | t }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-soft danger btn-sm btn-icon"
+          [attr.aria-label]="'Eliminar' | t"
+          [title]="'Eliminar' | t"
+          (click)="removeNews(item)"
+        >
+          <app-icon name="delete" [size]="17" />
+        </button>
       </li>
     } @empty {
       <li class="muted">{{ 'Sem notícias.' | t }}</li>
@@ -43,12 +53,14 @@
     </div>
   </form>
 } @else {
-  <button type="button" class="btn btn-outline btn-sm" (click)="editNews()">{{ 'Nova notícia' | t }}</button>
+  <button type="button" class="btn btn-primary btn-sm" (click)="editNews()">
+    <app-icon name="add" [size]="16" />{{ 'Nova notícia' | t }}
+  </button>
 }
 
 <h2 class="section-title">{{ 'Eventos' | t }}</h2>
 @if (events.value(); as list) {
-  <ul class="list">
+  <ul class="list card">
     @for (item of list; track item.id) {
       <li>
         <span>
@@ -57,8 +69,18 @@
             {{ item.startDate | localDate }} – {{ item.endDate | localDate }} · {{ item.location | loc }}
           </small>
         </span>
-        <button type="button" class="link-btn" (click)="editEvent(item)">{{ 'Editar' | t }}</button>
-        <button type="button" class="link-btn" (click)="removeEvent(item)">{{ 'Eliminar' | t }}</button>
+        <button type="button" class="btn btn-soft btn-sm" (click)="editEvent(item)">
+          <app-icon name="edit" [size]="15" />{{ 'Editar' | t }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-soft danger btn-sm btn-icon"
+          [attr.aria-label]="'Eliminar' | t"
+          [title]="'Eliminar' | t"
+          (click)="removeEvent(item)"
+        >
+          <app-icon name="delete" [size]="17" />
+        </button>
       </li>
     } @empty {
       <li class="muted">{{ 'Sem eventos.' | t }}</li>
@@ -96,22 +118,35 @@
     </div>
   </form>
 } @else {
-  <button type="button" class="btn btn-outline btn-sm" (click)="editEvent()">{{ 'Novo evento' | t }}</button>
+  <button type="button" class="btn btn-primary btn-sm" (click)="editEvent()">
+    <app-icon name="add" [size]="16" />{{ 'Novo evento' | t }}
+  </button>
 }
 
 }
 
 <h2 class="section-title">{{ 'Biblioteca de documentos' | t }}</h2>
 @if (library.value(); as list) {
-  <ul class="list">
+  <ul class="list card">
     @for (item of list; track item.id) {
       <li>
+        <span class="icon-tile"><app-icon name="file" [size]="20" /></span>
         <span>
           {{ item.title | loc }}
           <small>{{ categoryLabel[item.category] | t }} · {{ item.year }} · {{ item.file?.name || item.url }}</small>
         </span>
-        <button type="button" class="link-btn" (click)="editLibrary(item)">{{ 'Editar' | t }}</button>
-        <button type="button" class="link-btn" (click)="removeLibrary(item)">{{ 'Eliminar' | t }}</button>
+        <button type="button" class="btn btn-soft btn-sm" (click)="editLibrary(item)">
+          <app-icon name="edit" [size]="15" />{{ 'Editar' | t }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-soft danger btn-sm btn-icon"
+          [attr.aria-label]="'Eliminar' | t"
+          [title]="'Eliminar' | t"
+          (click)="removeLibrary(item)"
+        >
+          <app-icon name="delete" [size]="17" />
+        </button>
       </li>
     } @empty {
       <li class="muted">{{ 'Sem documentos.' | t }}</li>
@@ -167,7 +202,9 @@
     </div>
   </form>
 } @else {
-  <button type="button" class="btn btn-outline btn-sm" (click)="editLibrary()">{{ 'Novo documento' | t }}</button>
+  <button type="button" class="btn btn-primary btn-sm" (click)="editLibrary()">
+    <app-icon name="add" [size]="16" />{{ 'Novo documento' | t }}
+  </button>
 }
 
 <h2 class="section-title">{{ 'Câmbios de referência' | t }}</h2>
@@ -178,10 +215,11 @@
   }}
 </p>
 @if (rates.value(); as list) {
-  <ul class="list">
+  <ul class="list card">
     @for (rate of list; track rate.currency) {
       @if (rate.currency !== 'USD') {
         <li>
+          <span class="icon-tile green"><app-icon name="money" [size]="20" /></span>
           <span>
             1 USD = {{ rate.perUsd }} {{ rate.currency }}
             <small>{{ 'Actualizado em' | t }} {{ rate.updatedAt | localDate: 'medium' }}</small>
@@ -196,8 +234,8 @@
               [value]="rate.perUsd"
               [attr.aria-label]="rate.currency"
             />
-            <button type="button" class="link-btn" [disabled]="busy()" (click)="saveRate(rate.currency, value.value)">
-              {{ 'Guardar' | t }}
+            <button type="button" class="btn btn-soft btn-sm" [disabled]="busy()" (click)="saveRate(rate.currency, value.value)">
+              <app-icon name="save" [size]="15" />{{ 'Guardar' | t }}
             </button>
           }
         </li>

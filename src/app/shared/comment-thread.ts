@@ -1,6 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { DateTimePipe, TranslatePipe } from '../core/i18n/i18n';
 import { Message } from '../core/models';
+import { Icon } from './icon';
 
 /**
  * The comments on one field or document: APIEX asks, the investor answers,
@@ -8,11 +9,11 @@ import { Message } from '../core/models';
  */
 @Component({
   selector: 'app-comment-thread',
-  imports: [TranslatePipe, DateTimePipe],
+  imports: [Icon, TranslatePipe, DateTimePipe],
   template: `
     <div class="thread" [class.resolved]="resolved()">
       @if (resolved()) {
-        <p class="state">{{ 'Resolvido' | t }}</p>
+        <p class="state"><app-icon name="check-circle" [size]="16" />{{ 'Resolvido' | t }}</p>
       }
       @for (message of messages(); track message.id) {
         <div class="message" [class.staff]="message.authorRole === 'staff'">
@@ -37,12 +38,19 @@ import { Message } from '../core/models';
           ></textarea>
           <div class="actions">
             @if (canResolve() && messages().length) {
-              <button type="button" class="link-btn" [disabled]="busy()" (click)="resolve.emit(!resolved())">
+              <button
+                type="button"
+                class="btn btn-sm"
+                [class]="resolved() ? 'btn-ghost' : 'btn-soft ok'"
+                [disabled]="busy()"
+                (click)="resolve.emit(!resolved())"
+              >
+                <app-icon [name]="resolved() ? 'undo' : 'check'" [size]="16" />
                 {{ (resolved() ? 'Reabrir' : 'Marcar como resolvido') | t }}
               </button>
             }
-            <button type="submit" class="btn btn-outline btn-sm" [disabled]="busy()">
-              {{ (messages().length ? 'Responder' : 'Comentar') | t }}
+            <button type="submit" class="btn btn-dark btn-sm" [disabled]="busy()">
+              <app-icon name="send" [size]="15" />{{ (messages().length ? 'Responder' : 'Comentar') | t }}
             </button>
           </div>
         </form>
@@ -52,25 +60,34 @@ import { Message } from '../core/models';
   styles: `
     .thread {
       display: grid;
-      gap: 10px;
-      padding: 12px 14px;
-      border-left: 4px solid #8e24aa;
-      border-radius: 8px;
-      background: #faf3fc;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid #e6cdf1;
+      border-radius: 14px;
+      background: var(--note-soft);
     }
     .resolved {
-      border-left-color: var(--ok);
-      background: #f1f8f1;
+      border-color: #bfe5ca;
+      background: var(--ok-soft);
     }
     .state {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
       font-weight: 700;
       color: var(--ok);
     }
+    .message {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
     .meta {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       font-size: 13px;
     }
@@ -78,27 +95,28 @@ import { Message } from '../core/models';
       color: var(--muted);
     }
     .tag {
-      padding: 0 6px;
-      border-radius: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
       background: var(--ink);
       color: var(--white);
       font-size: 10px;
       font-weight: 700;
+      letter-spacing: 0.04em;
     }
     .body {
+      margin-top: 2px;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
     textarea.input {
       min-height: 60px;
-      background: var(--white);
     }
     .actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: 14px;
+      gap: 8px;
       margin-top: 8px;
     }
   `,

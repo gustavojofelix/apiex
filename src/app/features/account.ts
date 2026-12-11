@@ -9,28 +9,32 @@ import { DEMO_MODE } from '../core/data/provide-data';
 import { ContentRepository, EntityRepository, ProjectRepository } from '../core/data/repositories';
 import { I18N_PIPES, I18n } from '../core/i18n/i18n';
 import { AppNotification } from '../core/models';
+import { Icon } from '../shared/icon';
 import { load } from '../shared/load';
 import { Field, Loading, PageHeader, StatusBadge } from '../shared/ui';
 
 @Component({
   selector: 'app-notifications',
-  imports: [PageHeader, ...I18N_PIPES],
+  imports: [Icon, PageHeader, ...I18N_PIPES],
   template: `
-    <app-page-header icon="bell" [title]="'Notificações' | t" />
-    @if (session.unread()) {
-      <p>
-        <button type="button" class="link-btn" (click)="session.markAllRead()">
-          {{ 'Marcar todas como lidas' | t }}
+    <app-page-header icon="bell" [title]="'Notificações' | t">
+      @if (session.unread()) {
+        <button type="button" class="btn btn-soft" (click)="session.markAllRead()">
+          <app-icon name="check" [size]="18" />{{ 'Marcar todas como lidas' | t }}
         </button>
-      </p>
-    }
-    <ul>
+      }
+    </app-page-header>
+    <ul class="card">
       @for (notification of session.notifications(); track notification.id) {
         <li [class.unread]="!notification.read">
           <button type="button" (click)="open(notification)">
+            <span class="icon-tile" [class.grey]="notification.read"><app-icon name="bell" [size]="20" /></span>
+            <span class="text">
             <strong>{{ notification.title | loc }}</strong>
             <span>{{ notification.body | loc }}</span>
             <small class="muted">{{ notification.createdAt | localDate: 'medium' }}</small>
+            </span>
+            <app-icon class="go" name="chevron" [size]="20" />
           </button>
         </li>
       } @empty {
@@ -40,30 +44,47 @@ import { Field, Loading, PageHeader, StatusBadge } from '../shared/ui';
   `,
   styles: `
     ul {
-      max-width: 760px;
-      margin: 12px 0 0;
-      padding: 0;
+      max-width: 800px;
+      margin: 0;
+      padding: 6px;
       list-style: none;
     }
     li button {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      align-items: center;
+      gap: 14px;
       width: 100%;
-      padding: 14px 16px;
+      padding: 12px;
       border: 0;
-      border-left: 4px solid transparent;
-      border-bottom: 1px solid var(--line);
+      border-radius: 12px;
       background: none;
       text-align: left;
       cursor: pointer;
+      transition: background-color 0.15s;
     }
     li button:hover {
-      background: var(--surface);
+      background: var(--canvas);
     }
-    .unread button {
-      border-left-color: var(--red);
-      background: #fdf3f5;
+    .text {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      font-size: 14px;
+    }
+    .text strong {
+      font-weight: 500;
+    }
+    .unread .text strong {
+      font-weight: 700;
+    }
+    .icon-tile {
+      width: 40px;
+      height: 40px;
+    }
+    .go {
+      color: #b0b6c3;
     }
   `,
 })
@@ -84,11 +105,11 @@ export class Notifications {
 
 @Component({
   selector: 'app-profile',
-  imports: [ReactiveFormsModule, Field, PageHeader, StatusBadge, ...I18N_PIPES],
+  imports: [ReactiveFormsModule, Icon, Field, PageHeader, StatusBadge, ...I18N_PIPES],
   template: `
     <app-page-header icon="person" [title]="'Perfil' | t" />
 
-    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <form class="card box" [formGroup]="form" (ngSubmit)="save()" novalidate>
       <div class="form-grid">
         <app-field [label]="'Nome' | t" [control]="form.controls.name">
           <input class="input" formControlName="name" autocomplete="name" />
@@ -102,7 +123,9 @@ export class Notifications {
         <p class="notice ok" role="status">{{ 'Dados guardados.' | t }}</p>
       }
       <div class="form-actions">
-        <button class="btn btn-primary" type="submit" [disabled]="busy()">{{ 'Guardar' | t }}</button>
+        <button class="btn btn-primary" type="submit" [disabled]="busy()">
+          <app-icon name="save" [size]="18" />{{ 'Guardar' | t }}
+        </button>
       </div>
     </form>
 
@@ -113,7 +136,7 @@ export class Notifications {
       @if (entity.status === 'rejected' && entity.statusNote) {
         <p class="notice error">{{ entity.statusNote }}</p>
       }
-      <dl class="facts">
+      <dl class="facts card box">
         <div><dt>{{ 'Nome da entidade' | t }}</dt><dd>{{ entity.name }}</dd></div>
         <div><dt>{{ 'Identificação fiscal' | t }}</dt><dd>{{ entity.taxId }}</dd></div>
         <div><dt>{{ 'Sector de actividade' | t }}</dt><dd>{{ entity.sector | t }}</dd></div>
@@ -133,12 +156,15 @@ export class Notifications {
       </p>
       <p>
         <button type="button" class="btn btn-outline btn-sm" (click)="resetDemo()">
-          {{ 'Repor dados de demonstração' | t }}
+          <app-icon name="undo" [size]="16" />{{ 'Repor dados de demonstração' | t }}
         </button>
       </p>
     }
   `,
   styles: `
+    .box {
+      max-width: 820px;
+    }
     .email,
     .notice {
       max-width: 760px;
@@ -232,11 +258,27 @@ export class Profile {
   `,
   styles: `
     ul {
+      max-width: 800px;
       margin: 0;
-      padding-left: 20px;
+      padding: 6px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      list-style: none;
     }
     li {
-      padding: 4px 0;
+      padding: 11px 0;
+    }
+    li + li {
+      border-top: 1px solid var(--line);
+    }
+    a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--red);
     }
   `,
 })

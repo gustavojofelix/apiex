@@ -66,6 +66,11 @@ export class Shell {
       .join(''),
   );
 
+  protected readonly roleLabel = computed(() => {
+    if (this.session.isSupervisor()) return 'Supervisor APIEX';
+    return this.session.isStaff() ? 'Técnico APIEX' : (this.session.entity()?.name ?? 'Investidor');
+  });
+
   protected setLang(value: string): void {
     this.i18n.lang.set(value as Lang);
   }

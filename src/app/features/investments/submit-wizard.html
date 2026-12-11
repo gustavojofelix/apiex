@@ -55,11 +55,11 @@
     }
   </ol>
 
-  <form [formGroup]="form" novalidate (ngSubmit)="step() < reviewStep ? next() : submit()">
+  <form class="card sheet" [formGroup]="form" novalidate (ngSubmit)="step() < reviewStep ? next() : submit()">
     @for (section of sections; track section.id; let index = $index) {
       @if (step() === index) {
         @let group = form.controls[section.id];
-        <h2 class="section-title">{{ index + 1 }} · {{ section.title | t }}</h2>
+        <h2 class="step-title"><span>{{ index + 1 }}</span>{{ section.title | t }}</h2>
         <div class="form-grid" [formGroupName]="section.id">
           @for (field of fieldsOf(section); track field.name) {
             @let anchor = key(section, field);
@@ -79,8 +79,8 @@
                       <input class="input" type="number" step="any" formControlName="longitude" />
                     </app-field>
                     @if (marker()) {
-                      <button type="button" class="link-btn" (click)="setCoords(null)">
-                        {{ 'Limpar localização' | t }}
+                      <button type="button" class="btn btn-soft btn-sm clear" (click)="setCoords(null)">
+                        <app-icon name="close" [size]="16" />{{ 'Limpar localização' | t }}
                       </button>
                     }
                   </div>
@@ -184,8 +184,14 @@
                       <input class="input" type="number" min="0" max="100" formControlName="sharePct" />
                     </app-field>
                     @if (proponents.length > 1) {
-                      <button type="button" class="link-btn" (click)="removeProponent(i)">
-                        {{ 'Remover' | t }}
+                      <button
+                        type="button"
+                        class="btn btn-soft danger btn-icon remove"
+                        [attr.aria-label]="'Remover' | t"
+                        [title]="'Remover' | t"
+                        (click)="removeProponent(i)"
+                      >
+                        <app-icon name="delete" [size]="18" />
                       </button>
                     }
                   </div>
@@ -195,7 +201,7 @@
             @if (proponents.hasError('shares')) {
               <p class="field-error" role="alert">{{ 'A soma das participações deve ser 100%.' | t }}</p>
             }
-            <button type="button" class="btn btn-outline btn-sm" (click)="addProponent()">
+            <button type="button" class="btn btn-soft btn-sm" (click)="addProponent()">
               <app-icon name="add" [size]="16" />{{ 'Adicionar proponente' | t }}
             </button>
             @if (thread('field', proponentsKey); as messages) {
@@ -211,7 +217,7 @@
     }
 
     @if (step() === documentsStep) {
-      <h2 class="section-title">{{ documentsStep + 1 }} · {{ 'Documentos' | t }}</h2>
+      <h2 class="step-title"><span>{{ documentsStep + 1 }}</span>{{ 'Documentos' | t }}</h2>
       <p class="muted hint">
         {{ 'Carregue um ficheiro por cada categoria. Aceitam-se PDF ou Word até 30 MB.' | t }}
       </p>
@@ -239,13 +245,15 @@
     }
 
     @if (step() === reviewStep) {
-      <h2 class="section-title">{{ reviewStep + 1 }} · {{ 'Revisão' | t }}</h2>
+      <h2 class="step-title"><span>{{ reviewStep + 1 }}</span>{{ 'Revisão' | t }}</h2>
       <p class="muted hint">{{ 'Confirme os dados antes de enviar. Pode voltar a qualquer passo para os alterar.' | t }}</p>
       @for (section of sections; track section.id; let index = $index) {
         <section class="summary">
           <header>
             <h3>{{ section.title | t }}</h3>
-            <button type="button" class="link-btn" (click)="goTo(index)">{{ 'Editar' | t }}</button>
+            <button type="button" class="btn btn-soft btn-sm" (click)="goTo(index)">
+              <app-icon name="edit" [size]="15" />{{ 'Editar' | t }}
+            </button>
           </header>
           @if (form.controls[section.id].invalid) {
             <p class="notice error">{{ 'Há campos por preencher ou inválidos neste passo.' | t }}</p>
@@ -265,7 +273,9 @@
       <section class="summary">
         <header>
           <h3>{{ 'Proponentes do projecto' | t }}</h3>
-          <button type="button" class="link-btn" (click)="goTo(2)">{{ 'Editar' | t }}</button>
+          <button type="button" class="btn btn-soft btn-sm" (click)="goTo(2)">
+              <app-icon name="edit" [size]="15" />{{ 'Editar' | t }}
+            </button>
         </header>
         <ul class="plain">
           @for (proponent of proponents.getRawValue(); track $index) {
@@ -281,7 +291,9 @@
       <section class="summary">
         <header>
           <h3>{{ 'Documentos' | t }}</h3>
-          <button type="button" class="link-btn" (click)="goTo(documentsStep)">{{ 'Editar' | t }}</button>
+          <button type="button" class="btn btn-soft btn-sm" (click)="goTo(documentsStep)">
+              <app-icon name="edit" [size]="15" />{{ 'Editar' | t }}
+            </button>
         </header>
         <ul class="plain">
           @for (category of requiredDocuments(); track category) {
@@ -306,26 +318,28 @@
     <div class="form-actions">
       <span class="save" role="status">
         @if (savedAt(); as at) {
-          <span class="muted">{{ 'Guardado automaticamente · {at}' | t: { at: at | dateTime } }}</span>
+          <span class="saved"><app-icon name="check-circle" [size]="16" />{{ 'Guardado automaticamente · {at}' | t: { at: at | dateTime } }}</span>
         } @else {
-          <button type="button" class="link-btn" [disabled]="busy()" (click)="saveNow()">
-            {{ (correcting() ? 'Guardar' : 'Guardar rascunho') | t }}
+          <button type="button" class="btn btn-ghost" [disabled]="busy()" (click)="saveNow()">
+            <app-icon name="save" [size]="18" />{{ (correcting() ? 'Guardar' : 'Guardar rascunho') | t }}
           </button>
         }
       </span>
       @if (correcting(); as project) {
-        <a class="link-btn" [routerLink]="['/investimentos', project.id]">{{ 'Sair sem reenviar' | t }}</a>
+        <a class="btn btn-ghost" [routerLink]="['/investimentos', project.id]">{{ 'Sair sem reenviar' | t }}</a>
       }
       @if (step() > 0) {
-        <button type="button" class="btn btn-outline" (click)="back()">{{ 'Voltar' | t }}</button>
+        <button type="button" class="btn btn-outline" (click)="back()">
+          <app-icon name="back" [size]="18" />{{ 'Voltar' | t }}
+        </button>
       }
       @if (step() < reviewStep) {
         <button type="submit" class="btn btn-primary btn-wide" [disabled]="busy()">
-          {{ 'Seguinte' | t }}
+          {{ 'Seguinte' | t }}<app-icon name="arrow" [size]="18" />
         </button>
       } @else {
         <button type="submit" class="btn btn-primary btn-wide" [disabled]="busy() || !session.canSubmit()">
-          {{ (correcting() ? 'Reenviar correcções' : 'Enviar') | t }}
+          <app-icon name="send" [size]="17" />{{ (correcting() ? 'Reenviar correcções' : 'Enviar') | t }}
         </button>
       }
     </div>

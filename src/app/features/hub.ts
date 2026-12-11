@@ -22,13 +22,14 @@ export interface HubTile {
         <li>
           @if (tile.link) {
             <a class="card tile" [routerLink]="tile.link">
-              <span>{{ tile.label | t }}</span>
-              <app-icon [name]="tile.icon" [size]="48" />
+              <span class="icon-tile"><app-icon [name]="tile.icon" [size]="26" /></span>
+              <span class="label">{{ tile.label | t }}</span>
+              <app-icon class="go" name="arrow" [size]="20" />
             </a>
           } @else {
             <div class="card tile off">
-              <span>{{ tile.label | t }}</span>
-              <app-icon [name]="tile.icon" [size]="48" />
+              <span class="icon-tile grey"><app-icon [name]="tile.icon" [size]="26" /></span>
+              <span class="label">{{ tile.label | t }}</span>
               <small>{{ 'Brevemente' | t }}</small>
             </div>
           }
@@ -38,45 +39,61 @@ export interface HubTile {
   `,
   styles: `
     ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      max-width: 900px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
     .tile {
+      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 180px;
-      min-height: 150px;
+      align-items: flex-start;
+      gap: 28px;
+      height: 100%;
+      min-height: 160px;
+      padding: 22px;
       color: var(--ink);
-      font-weight: 500;
-      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
       text-decoration: none;
     }
-    a.tile:hover {
-      border-color: var(--red);
+    .icon-tile {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
     }
-    app-icon {
+    .go {
+      position: absolute;
+      top: 24px;
+      right: 22px;
+      color: #b0b6c3;
+      transition:
+        color 0.15s,
+        transform 0.15s;
+    }
+    a.tile:hover .go {
       color: var(--red);
+      transform: translateX(4px);
     }
     .off {
-      opacity: 0.6;
-    }
-    .off app-icon {
+      background: transparent;
+      border-style: dashed;
+      box-shadow: none;
       color: var(--muted);
     }
-    @media (max-width: 480px) {
-      li {
-        flex: 1 1 140px;
-      }
-      .tile {
-        width: auto;
-      }
+    small {
+      position: absolute;
+      top: 22px;
+      right: 18px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 11px;
+      font-weight: 600;
     }
   `,
 })

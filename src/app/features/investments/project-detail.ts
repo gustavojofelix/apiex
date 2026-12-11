@@ -22,7 +22,7 @@ import {
   fieldKey,
 } from '../../core/project-schema';
 import { CommentThread } from '../../shared/comment-thread';
-import { Icon } from '../../shared/icon';
+import { Icon, IconName } from '../../shared/icon';
 import { load } from '../../shared/load';
 import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
 import { fieldValue } from './field-value';
@@ -31,10 +31,16 @@ const threadKey = (anchor: MessageAnchor) => `${anchor.kind}:${anchor.key}`;
 
 type TabId = SectionId | 'documents' | 'history';
 
-const TABS: { id: TabId; label: string }[] = [
-  ...PROJECT_SECTIONS.map((section) => ({ id: section.id, label: section.title })),
-  { id: 'documents', label: 'Documentos' },
-  { id: 'history', label: 'Histórico' },
+const SECTION_ICON: Record<string, IconName> = { representative: 'person', company: 'business', details: 'chart' };
+
+const TABS: { id: TabId; label: string; icon: IconName }[] = [
+  ...PROJECT_SECTIONS.map((section) => ({
+    id: section.id,
+    label: section.title,
+    icon: SECTION_ICON[section.id] ?? 'info',
+  })),
+  { id: 'documents', label: 'Documentos', icon: 'folder' },
+  { id: 'history', label: 'Histórico', icon: 'history' },
 ];
 
 /** Tab on which the field or document of a comment is shown. */

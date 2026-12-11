@@ -19,7 +19,7 @@ import { Loading, PageHeader } from '../shared/ui';
       </p>
     }
 
-    <div class="filters">
+    <div class="filter-bar">
       <label class="field">
         <span class="field-label">{{ 'Pesquisar' | t }}</span>
         <input #q class="input" type="search" (input)="query.set(q.value)" />
@@ -40,8 +40,8 @@ import { Loading, PageHeader } from '../shared/ui';
         <h2 class="section-title">{{ categoryLabel[group.category] | t }}</h2>
         <ul>
           @for (document of group.items; track document.id) {
-            <li>
-              <app-icon name="file" />
+            <li class="card lift">
+              <span class="icon-tile"><app-icon name="file" /></span>
               <div>
                 <strong>{{ document.title | loc }}</strong>
                 <p>{{ document.description | loc }}</p>
@@ -53,8 +53,8 @@ import { Loading, PageHeader } from '../shared/ui';
                 </small>
               </div>
               @if (document.url) {
-                <a class="btn btn-outline btn-sm" [href]="document.url" target="_blank" rel="noopener">
-                  {{ 'Abrir' | t }}
+                <a class="btn btn-soft btn-sm" [href]="document.url" target="_blank" rel="noopener">
+                  <app-icon name="open" [size]="15" />{{ 'Abrir' | t }}
                 </a>
               }
             </li>
@@ -72,38 +72,28 @@ import { Loading, PageHeader } from '../shared/ui';
       max-width: 860px;
       margin-bottom: 16px;
     }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .filters .field {
-      flex: 1 1 220px;
-      max-width: 320px;
-    }
     ul {
-      max-width: 860px;
+      display: grid;
+      gap: 10px;
+      max-width: 900px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
     li {
       display: flex;
-      align-items: start;
-      gap: 12px;
-      padding: 14px 0;
-      border-top: 1px solid var(--line);
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
     }
     li div {
       flex: 1;
       min-width: 0;
     }
-    li app-icon {
-      color: var(--red);
-    }
     li p {
       margin: 2px 0;
       font-size: 14px;
+      color: var(--ink-2);
     }
   `,
 })

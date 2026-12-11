@@ -58,17 +58,18 @@ export class Logo {
   readonly compact = input(false);
 }
 
-/** Grey title bar at the top of every page, as in the original design. */
+/** Page title with its icon, an optional way back and room for the page's main actions. */
 @Component({
   selector: 'app-page-header',
   imports: [Icon, RouterLink, TranslatePipe],
   template: `
     @if (back(); as link) {
-      <a class="back" [routerLink]="link"><app-icon name="back" [size]="18" />{{ 'Voltar' | t }}</a>
+      <a class="back" [routerLink]="link"><app-icon name="back" [size]="16" />{{ 'Voltar' | t }}</a>
     }
     <header>
-      <app-icon [name]="icon()" />
+      <span class="icon-tile"><app-icon [name]="icon()" /></span>
       <h1>{{ title() }}</h1>
+      <div class="actions"><ng-content /></div>
     </header>
   `,
   styles: `
@@ -78,24 +79,46 @@ export class Logo {
     }
     header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      padding: 12px 18px;
-      border-radius: 8px;
-      background: var(--surface);
+      gap: 12px 14px;
     }
     h1 {
-      font-size: 20px;
-      font-weight: 500;
+      flex: 1 1 240px;
+      min-width: 0;
+      font-size: clamp(21px, 2.4vw, 26px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .actions:empty {
+      display: none;
     }
     .back {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+      padding: 5px 12px 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
       font-size: 13px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--ink-2);
+      text-decoration: none;
+      transition:
+        border-color 0.15s,
+        color 0.15s;
+    }
+    .back:hover {
+      border-color: var(--line-strong);
+      color: var(--red);
     }
   `,
 })
@@ -176,14 +199,16 @@ export class Field {
     <div
       class="box"
       [class.over]="over()"
+      [class.filled]="!!fileName()"
       (dragover)="$event.preventDefault(); over.set(true)"
       (dragleave)="over.set(false)"
       (drop)="onDrop($event)"
     >
+      <app-icon class="doc" [name]="fileName() ? 'check-circle' : 'file'" [size]="20" />
       <span class="name" [class.muted]="!fileName()">
         {{ fileName() || ('Arraste o ficheiro ou carregue: PDF ou Word, até 30 MB' | t) }}
       </span>
-      <label class="btn btn-blue btn-sm">
+      <label class="btn btn-sm" [class]="fileName() ? 'btn-outline' : 'btn-dark'">
         <app-icon name="upload" [size]="16" />
         {{ (fileName() ? 'Substituir' : 'Carregar') | t }}
         <input
@@ -208,15 +233,32 @@ export class Field {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-height: 44px;
-      padding: 4px 5px 4px 14px;
-      border: 2px dashed transparent;
+      min-height: 52px;
+      padding: 8px 8px 8px 14px;
+      border: 1.5px dashed var(--line-strong);
       border-radius: 12px;
-      background: var(--field);
+      background: var(--white);
+      transition:
+        border-color 0.15s,
+        background-color 0.15s;
+    }
+    .box:hover {
+      border-color: #b9bfcc;
     }
     .box.over {
       border-color: var(--blue);
-      background: var(--white);
+      background: var(--info-soft);
+    }
+    .box.filled {
+      border-style: solid;
+      border-color: #bfe5ca;
+      background: #f6fcf8;
+    }
+    .doc {
+      color: var(--muted);
+    }
+    .filled .doc {
+      color: var(--ok);
     }
     .name {
       flex: 1;
@@ -227,7 +269,7 @@ export class Field {
       font-size: 14px;
     }
     label:focus-within {
-      outline: 3px solid var(--ink);
+      outline: 3px solid var(--blue);
       outline-offset: 2px;
     }
   `,
@@ -278,29 +320,44 @@ const STATUS_LABEL: Record<string, string> = { ...ENTITY_STATUS_LABEL, ...PROJEC
   template: `<span class="badge" [class]="status()">{{ label() | t }}</span>`,
   styles: `
     .badge {
-      display: inline-block;
-      padding: 2px 12px;
-      border: 1.5px solid currentColor;
-      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px 3px 8px;
+      border-radius: 999px;
+      background: var(--surface);
       font-size: 12px;
       font-weight: 600;
+      line-height: 1.5;
       white-space: nowrap;
-      color: var(--muted);
+      color: #4d5464;
+    }
+    .badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
     }
     .approved {
+      background: var(--ok-soft);
       color: var(--ok);
     }
     .pending {
+      background: var(--warn-soft);
       color: var(--warn);
     }
     .in_review {
-      color: #1565c0;
+      background: var(--info-soft);
+      color: var(--info);
     }
     .rejected {
-      color: var(--red);
+      background: var(--red-soft);
+      color: var(--red-dark);
     }
     .changes_requested {
-      color: #8e24aa;
+      background: var(--note-soft);
+      color: var(--note);
     }
   `,
 })
@@ -312,6 +369,27 @@ export class StatusBadge {
 @Component({
   selector: 'app-loading',
   imports: [TranslatePipe],
-  template: `<p class="empty" role="status">{{ 'A carregar…' | t }}</p>`,
+  template: `<p class="empty" role="status"><span class="spinner" aria-hidden="true"></span>{{ 'A carregar…' | t }}</p>`,
+  styles: `
+    p {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid var(--line-strong);
+      border-top-color: var(--red);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  `,
 })
 export class Loading {}

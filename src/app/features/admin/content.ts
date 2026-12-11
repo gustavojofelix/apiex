@@ -6,38 +6,48 @@ import { toFileRef } from '../../core/data/mock/mock-repositories';
 import { ContentRepository, DataError } from '../../core/data/repositories';
 import { I18N_PIPES, I18n } from '../../core/i18n/i18n';
 import { Currency, EventItem, FileRef, LibraryCategory, LibraryDocument, NewsItem } from '../../core/models';
+import { Icon } from '../../shared/icon';
 import { load } from '../../shared/load';
 import { Field, FileInput, Loading, PageHeader } from '../../shared/ui';
 
 /** Managed content: news and events of the dashboard, the document library and the exchange rates. */
 @Component({
   selector: 'app-admin-content',
-  imports: [ReactiveFormsModule, Field, FileInput, Loading, PageHeader, ...I18N_PIPES],
+  imports: [ReactiveFormsModule, Icon, Field, FileInput, Loading, PageHeader, ...I18N_PIPES],
   templateUrl: './content.html',
   styles: `
     .list {
-      max-width: 760px;
-      margin: 0 0 16px;
-      padding: 0;
+      max-width: 860px;
+      margin: 0 0 14px;
+      padding: 4px 18px;
       list-style: none;
     }
     .list li {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 14px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
+      gap: 8px 12px;
+      padding: 12px 0;
     }
-    .list span {
-      flex: 1 1 260px;
+    .list li + li {
+      border-top: 1px solid var(--line);
+    }
+    .list li > span:not(.icon-tile) {
+      flex: 1 1 240px;
+      font-weight: 600;
+    }
+    .list .icon-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
     }
     .list small {
       display: block;
+      font-weight: 400;
       color: var(--muted);
     }
     form {
-      max-width: 800px;
+      max-width: 860px;
       margin: 8px 0 24px;
     }
     .rate {

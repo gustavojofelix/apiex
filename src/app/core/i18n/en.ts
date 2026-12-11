@@ -466,4 +466,33 @@ export const EN: Record<string, string> = {
   'Realizado': 'Realised',
   'Valores em dólares, convertidos ao câmbio de referência do dia em que foram registados.': 'Amounts in dollars, converted at the reference rate of the day they were recorded.',
   'Detalhes do projecto': 'Project details',
+
+  // Visual refresh
+  'Portal do investidor': 'Investor portal',
+  'Backoffice': 'Back office',
+  'Supervisor APIEX': 'APIEX supervisor',
+  'Técnico APIEX': 'APIEX officer',
+  'Investidor': 'Investor',
+  'Olá, {name}': 'Hello, {name}',
+  'Submeta projectos, acompanhe cada decisão e fale com a APIEX num só lugar.':
+    'Submit projects, follow every decision and talk to APIEX in one place.',
+  'Em apreciação': 'Under assessment',
+  'O que pretende fazer?': 'What would you like to do?',
+  'Destaques do portal': 'Portal highlights',
+  'Mapa de Moçambique': 'Map of Mozambique',
+  'Anterior': 'Previous',
+  'Bem-vindo de volta.': 'Welcome back.',
+  'Submeta projectos em poucos passos': 'Submit projects in a few steps',
+  'Formulário guiado, gravação automática e todos os documentos num só sítio.':
+    'A guided form, automatic saving and every document in one place.',
+  'Fale directamente com a APIEX': 'Talk directly to APIEX',
+  'Comentários em cada campo e uma caixa de mensagens por projecto, sem perder o fio à conversa.':
+    'Comments on each field and one inbox per project, so the conversation never gets lost.',
+  'Acompanhe cada decisão': 'Follow every decision',
+  'Do envio à aprovação: veja em que fase está o projecto e quem o está a analisar.':
+    'From submission to approval: see where the project stands and who is reviewing it.',
+  'Pode enviar a licença actualizada?': 'Could you send the updated licence?',
+  'Enviada. Obrigado!': 'Sent. Thank you!',
+  'Recebida. O projecto segue para decisão.': 'Received. The project moves on to a decision.',
+  'Técnico atribuído': 'Officer assigned',
 };

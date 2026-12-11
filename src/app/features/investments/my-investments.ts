@@ -5,14 +5,19 @@ import { PROJECT_TYPE_LABEL } from '../../core/catalog';
 import { ProjectRepository } from '../../core/data/repositories';
 import { I18n, MoneyPipe, TranslatePipe } from '../../core/i18n/i18n';
 import { Project } from '../../core/models';
+import { Icon } from '../../shared/icon';
 import { load } from '../../shared/load';
 import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
 
 @Component({
   selector: 'app-my-investments',
-  imports: [RouterLink, PageHeader, Loading, StatusBadge, TranslatePipe, MoneyPipe],
+  imports: [RouterLink, Icon, PageHeader, Loading, StatusBadge, TranslatePipe, MoneyPipe],
   template: `
-    <app-page-header icon="chart" [title]="'Meus investimentos' | t" back="/investimentos" />
+    <app-page-header icon="chart" [title]="'Meus investimentos' | t" back="/investimentos">
+      <a class="btn btn-primary" routerLink="/investimentos/submeter">
+        <app-icon name="add" [size]="18" />{{ 'Submeter projecto' | t }}
+      </a>
+    </app-page-header>
 
     @if (projects.value(); as list) {
       @if (list.length) {
@@ -45,23 +50,39 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
                     {{ project.details.investmentAmount | money: project.details.investmentCurrency }}
                   </td>
                   <td>
-                    @if (project.status === 'draft') {
-                      <a routerLink="/investimentos/submeter" [queryParams]="{ id: project.id }">
-                        {{ 'Continuar' | t }}
-                      </a>
-                      ·
-                      <button type="button" class="link-btn" (click)="remove(project)">
-                        {{ 'Eliminar' | t }}
-                      </button>
-                    } @else {
-                      <a [routerLink]="['/investimentos', project.id]">{{ 'Abrir' | t }}</a>
-                      @if (project.status === 'changes_requested') {
-                        ·
-                        <a routerLink="/investimentos/submeter" [queryParams]="{ id: project.id }">
-                          {{ 'Corrigir' | t }}
+                    <div class="actions-cell">
+                      @if (project.status === 'draft') {
+                        <a
+                          class="btn btn-soft accent btn-sm"
+                          routerLink="/investimentos/submeter"
+                          [queryParams]="{ id: project.id }"
+                        >
+                          <app-icon name="edit" [size]="16" />{{ 'Continuar' | t }}
+                        </a>
+                        <button
+                          type="button"
+                          class="btn btn-soft danger btn-sm btn-icon"
+                          [attr.aria-label]="'Eliminar' | t"
+                          [title]="'Eliminar' | t"
+                          (click)="remove(project)"
+                        >
+                          <app-icon name="delete" [size]="17" />
+                        </button>
+                      } @else {
+                        @if (project.status === 'changes_requested') {
+                          <a
+                            class="btn btn-soft accent btn-sm"
+                            routerLink="/investimentos/submeter"
+                            [queryParams]="{ id: project.id }"
+                          >
+                            <app-icon name="edit" [size]="16" />{{ 'Corrigir' | t }}
+                          </a>
+                        }
+                        <a class="btn btn-soft btn-sm" [routerLink]="['/investimentos', project.id]">
+                          <app-icon name="eye" [size]="16" />{{ 'Abrir' | t }}
                         </a>
                       }
-                    }
+                    </div>
                   </td>
                 </tr>
               }
@@ -69,18 +90,26 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
           </table>
         </div>
       } @else {
-        <p class="empty">{{ 'Ainda não tem projectos.' | t }}</p>
+        <div class="card blank">
+          <span class="icon-tile grey"><app-icon name="folder-add" /></span>
+          <p>{{ 'Ainda não tem projectos.' | t }}</p>
+        </div>
       }
-      <p class="actions">
-        <a class="btn btn-primary" routerLink="/investimentos/submeter">{{ 'Submeter projecto' | t }}</a>
-      </p>
     } @else {
       <app-loading />
     }
   `,
   styles: `
-    .actions {
-      margin-top: 24px;
+    .blank {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+    td.wrap {
+      font-weight: 600;
     }
   `,
 })

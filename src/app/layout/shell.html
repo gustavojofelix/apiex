@@ -7,6 +7,7 @@
     </a>
 
     <nav>
+      <span class="caption">{{ (session.isStaff() ? 'Backoffice' : 'Portal do investidor') | t }}</span>
       @for (item of nav(); track item.link) {
         <a
           [routerLink]="item.link"
@@ -15,16 +16,24 @@
           [routerLinkActiveOptions]="{ exact: !!item.exact }"
           (click)="menuOpen.set(false)"
         >
-          <app-icon [name]="item.icon" [size]="26" />
+          <app-icon [name]="item.icon" [size]="20" />
           <span>{{ item.label | t }}</span>
         </a>
       }
     </nav>
 
-    <button type="button" class="logout" (click)="signOut()">
-      <app-icon name="logout" />
-      {{ 'Sair' | t }}
-    </button>
+    <div class="account">
+      <a class="who" routerLink="/perfil" (click)="menuOpen.set(false)">
+        <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+        <span class="who-text">
+          <strong>{{ session.user()?.name }}</strong>
+          <small>{{ roleLabel() | t }}</small>
+        </span>
+      </a>
+      <button type="button" class="logout" [attr.aria-label]="'Sair' | t" [title]="'Sair' | t" (click)="signOut()">
+        <app-icon name="logout" [size]="20" />
+      </button>
+    </div>
   </aside>
 
   <div class="backdrop" (click)="menuOpen.set(false)"></div>
@@ -53,7 +62,7 @@
 
       @if (!session.isStaff()) {
         <form class="search" role="search" (submit)="search($event, q.value)">
-          <app-icon name="search" [size]="20" />
+          <app-icon name="search" [size]="18" />
           <input
             #q
             type="search"
@@ -66,14 +75,14 @@
       }
 
       <a class="icon-btn" routerLink="/mensagens" [attr.aria-label]="'Mensagens' | t">
-        <app-icon name="mail" />
+        <app-icon name="mail" [size]="20" />
         @if (session.unreadMessages(); as count) {
           <span class="count">{{ count }}</span>
         }
       </a>
 
       <a class="icon-btn" routerLink="/notificacoes" [attr.aria-label]="'Notificações' | t">
-        <app-icon name="bell" />
+        <app-icon name="bell" [size]="20" />
         @if (session.unread(); as count) {
           <span class="count">{{ count }}</span>
         }

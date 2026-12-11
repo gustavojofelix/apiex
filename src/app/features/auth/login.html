@@ -1,26 +1,119 @@
 <div class="page">
+  <div class="bg" aria-hidden="true">
+    <span class="orb a"></span>
+    <span class="orb b"></span>
+    <span class="orb c"></span>
+    <span class="grid"></span>
+  </div>
+
   <header>
     <app-logo />
     <app-lang-toggle />
   </header>
 
   <main>
-    <section class="pitch">
-      <h1>{{ 'Invista em Moçambique com a APIEX' | t }}</h1>
-      <p>
-        {{
-          'Registe a sua entidade, submeta projectos e acompanhe cada decisão num só lugar.' | t
-        }}
-      </p>
-      <ul>
-        <li>{{ 'Exportar' | t }}</li>
-        <li>{{ 'Comprar' | t }}</li>
-        <li>{{ 'Investir' | t }}</li>
-      </ul>
+    <section
+      class="carousel"
+      aria-roledescription="carousel"
+      [attr.aria-label]="'Destaques do portal' | t"
+      (mouseenter)="paused.set(true)"
+      (mouseleave)="paused.set(false)"
+      (focusin)="paused.set(true)"
+      (focusout)="paused.set(false)"
+    >
+      <div class="slides">
+        @for (item of slides; track item.title; let i = $index) {
+          <article
+            class="slide"
+            [class.active]="i === slide()"
+            [attr.aria-hidden]="i !== slide()"
+            aria-roledescription="slide"
+          >
+            <div class="visual">
+              @switch (item.visual) {
+                @case ('map') {
+                  <svg class="country" viewBox="0 0 400 644" role="img" [attr.aria-label]="'Mapa de Moçambique' | t">
+                    @for (path of provincePaths; track $index) {
+                      <path [attr.d]="path" />
+                    }
+                    @for (city of cities; track $index) {
+                      <g [attr.transform]="'translate(' + city.x + ' ' + city.y + ')'">
+                        <circle class="pulse" r="5" [style.animation-delay.s]="$index * 0.45" />
+                        <circle class="pin" r="5" />
+                      </g>
+                    }
+                  </svg>
+                }
+                @case ('steps') {
+                  <div class="glass mock">
+                    @for (label of stepLabels; track label; let n = $index) {
+                      <div class="mock-step" [class.done]="n < 3" [class.now]="n === 3">
+                        <span class="num">
+                          @if (n < 3) {
+                            <app-icon name="check" [size]="15" />
+                          } @else {
+                            {{ n + 1 }}
+                          }
+                        </span>
+                        <span>{{ label | t }}</span>
+                        <span class="bar"><i></i></span>
+                      </div>
+                    }
+                  </div>
+                }
+                @case ('chat') {
+                  <div class="mock chat">
+                    <p class="glass bubble">
+                      <small>APIEX</small>{{ 'Pode enviar a licença actualizada?' | t }}
+                    </p>
+                    <p class="glass bubble mine">{{ 'Enviada. Obrigado!' | t }}</p>
+                    <p class="glass bubble">
+                      <small>APIEX</small>{{ 'Recebida. O projecto segue para decisão.' | t }}
+                    </p>
+                  </div>
+                }
+                @case ('track') {
+                  <div class="glass mock track">
+                    <div class="t-row done"><app-icon name="send" [size]="18" /><span>{{ 'Submetido' | t }}</span></div>
+                    <div class="t-row done"><app-icon name="person" [size]="18" /><span>{{ 'Técnico atribuído' | t }}</span></div>
+                    <div class="t-row done"><app-icon name="search" [size]="18" /><span>{{ 'Em análise' | t }}</span></div>
+                    <div class="t-row ok"><app-icon name="check-circle" [size]="18" /><span>{{ 'Aprovado' | t }}</span></div>
+                  </div>
+                }
+              }
+            </div>
+            <h2>{{ item.title | t }}</h2>
+            <p>{{ item.text | t }}</p>
+          </article>
+        }
+      </div>
+
+      <div class="controls">
+        <button type="button" class="nav" [attr.aria-label]="'Anterior' | t" (click)="move(-1)">
+          <app-icon name="back" [size]="18" />
+        </button>
+        <div class="dots">
+          @for (item of slides; track item.title; let i = $index) {
+            <button
+              type="button"
+              [class.active]="i === slide()"
+              [attr.aria-label]="item.title | t"
+              [attr.aria-current]="i === slide()"
+              (click)="slide.set(i)"
+            >
+              <i [class.run]="i === slide() && !paused()"></i>
+            </button>
+          }
+        </div>
+        <button type="button" class="nav" [attr.aria-label]="'Seguinte' | t" (click)="move(1)">
+          <app-icon name="arrow" [size]="18" />
+        </button>
+      </div>
     </section>
 
     <section class="panel" aria-labelledby="login-title">
-      <h2 id="login-title">{{ 'Aceda à sua conta APIEX Moçambique' | t }}</h2>
+      <h1 id="login-title">{{ 'Aceda à sua conta APIEX Moçambique' | t }}</h1>
+      <p class="sub">{{ 'Bem-vindo de volta.' | t }}</p>
 
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <app-field [label]="'E-mail ou NUIT' | t" [control]="form.controls.identifier">
@@ -52,27 +145,28 @@
           <p class="notice error" role="alert">{{ error() | t }}</p>
         }
 
-        <button class="btn btn-primary" type="submit" [disabled]="busy()">
+        <button class="btn btn-primary enter" type="submit" [disabled]="busy()">
           {{ (busy() ? 'A entrar…' : 'Entrar') | t }}
+          <app-icon name="arrow" [size]="18" />
         </button>
       </form>
 
       <p class="register">
         {{ 'Não possui conta?' | t }}
-        <a class="btn btn-outline btn-sm" routerLink="/registo">{{ 'Registe-se' | t }}</a>
+        <a routerLink="/registo">{{ 'Registe-se' | t }}</a>
       </p>
 
       @if (demo) {
         <div class="demo">
           <strong>{{ 'Demonstração' | t }}</strong>
-          <button type="button" class="link-btn" (click)="fillDemo('investidor@demo.apiex.mz')">
-            {{ 'Preencher como investidor' | t }}
+          <button type="button" (click)="fillDemo('investidor@demo.apiex.mz')">
+            <app-icon name="business" [size]="17" />{{ 'Preencher como investidor' | t }}
           </button>
-          <button type="button" class="link-btn" (click)="fillDemo('tecnico@demo.apiex.mz')">
-            {{ 'Preencher como técnico APIEX' | t }}
+          <button type="button" (click)="fillDemo('tecnico@demo.apiex.mz')">
+            <app-icon name="person" [size]="17" />{{ 'Preencher como técnico APIEX' | t }}
           </button>
-          <button type="button" class="link-btn" (click)="fillDemo('supervisor@demo.apiex.mz')">
-            {{ 'Preencher como supervisor APIEX' | t }}
+          <button type="button" (click)="fillDemo('supervisor@demo.apiex.mz')">
+            <app-icon name="group" [size]="17" />{{ 'Preencher como supervisor APIEX' | t }}
           </button>
         </div>
       }

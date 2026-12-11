@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { AuthRepository, ProjectRepository } from '../../core/data/repositories';
 import { I18N_PIPES } from '../../core/i18n/i18n';
 import { ProjectTiming, averageOf, projectTiming, technicianStats } from '../../core/performance';
+import { Icon } from '../../shared/icon';
 import { load } from '../../shared/load';
 import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
 
@@ -12,7 +13,7 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
  */
 @Component({
   selector: 'app-admin-performance',
-  imports: [RouterLink, PageHeader, Loading, StatusBadge, ...I18N_PIPES],
+  imports: [RouterLink, Icon, PageHeader, Loading, StatusBadge, ...I18N_PIPES],
   template: `
     <app-page-header icon="timer" [title]="'Desempenho' | t" />
 
@@ -28,22 +29,30 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
       </label>
 
       @let s = summary();
-      <ul class="tiles">
-        <li class="card">
-          <span>{{ 'Projectos decididos' | t }}</span>
-          <strong>{{ s.decided }}</strong>
+      <ul class="stats">
+        <li>
+          <div class="stat">
+            <span class="icon-tile green"><app-icon name="check-circle" /></span>
+            <span class="stat-text"><strong>{{ s.decided }}</strong><span class="stat-label">{{ 'Projectos decididos' | t }}</span></span>
+          </div>
         </li>
-        <li class="card">
-          <span>{{ 'Tempo médio até à atribuição' | t }}</span>
-          <strong>{{ s.toAssign | num: 1 }} <small>{{ 'dias' | t }}</small></strong>
+        <li>
+          <div class="stat">
+            <span class="icon-tile amber"><app-icon name="person-add" /></span>
+            <span class="stat-text"><strong>{{ s.toAssign | num: 1 }} <small>{{ 'dias' | t }}</small></strong><span class="stat-label">{{ 'Tempo médio até à atribuição' | t }}</span></span>
+          </div>
         </li>
-        <li class="card">
-          <span>{{ 'Tempo médio de análise' | t }}</span>
-          <strong>{{ s.review | num: 1 }} <small>{{ 'dias' | t }}</small></strong>
+        <li>
+          <div class="stat">
+            <span class="icon-tile blue"><app-icon name="timer" /></span>
+            <span class="stat-text"><strong>{{ s.review | num: 1 }} <small>{{ 'dias' | t }}</small></strong><span class="stat-label">{{ 'Tempo médio de análise' | t }}</span></span>
+          </div>
         </li>
-        <li class="card">
-          <span>{{ 'Tempo médio à espera do investidor' | t }}</span>
-          <strong>{{ s.investor | num: 1 }} <small>{{ 'dias' | t }}</small></strong>
+        <li>
+          <div class="stat">
+            <span class="icon-tile purple"><app-icon name="undo" /></span>
+            <span class="stat-text"><strong>{{ s.investor | num: 1 }} <small>{{ 'dias' | t }}</small></strong><span class="stat-label">{{ 'Tempo médio à espera do investidor' | t }}</span></span>
+          </div>
         </li>
       </ul>
       <p class="muted note">
@@ -147,27 +156,6 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
       max-width: 240px;
       margin-bottom: 20px;
     }
-    .tiles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 20px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .tiles span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .tiles strong {
-      display: block;
-      font-size: 30px;
-    }
-    .tiles small {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-    }
     .note {
       max-width: 760px;
       margin-top: 14px;
@@ -181,7 +169,7 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
       display: block;
       height: 10px;
       min-width: 2px;
-      border-radius: 0 4px 4px 0;
+      border-radius: 4px;
       background: #2370cd;
     }
   `,

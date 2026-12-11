@@ -18,7 +18,7 @@ const THIS_YEAR = new Date().getFullYear();
 
     @if (data.value(); as d) {
       @if (d.projects.length) {
-        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <form class="card box" [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="form-grid">
             <app-field class="span-2" [label]="'Projecto aprovado' | t" [control]="form.controls.projectId">
               <select class="input" formControlName="projectId">
@@ -112,6 +112,9 @@ const THIS_YEAR = new Date().getFullYear();
     }
   `,
   styles: `
+    .box {
+      max-width: 820px;
+    }
     .notice {
       max-width: 760px;
       margin-top: 16px;

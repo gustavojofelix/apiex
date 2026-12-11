@@ -18,13 +18,13 @@ const NUIT = /^\d{9}$/;
   styles: `
     h1 {
       margin-bottom: 20px;
-      font-size: 22px;
+      font-size: 24px;
     }
     fieldset {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 32px;
-      margin: 0 0 20px;
+      gap: 10px;
+      margin: 0 0 24px;
       padding: 0;
       border: 0;
     }
@@ -33,6 +33,24 @@ const NUIT = /^\d{9}$/;
       align-items: center;
       gap: 8px;
       min-height: 32px;
+    }
+    fieldset .choice {
+      padding: 10px 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        border-color 0.15s,
+        background-color 0.15s;
+    }
+    fieldset .choice:has(:checked) {
+      border-color: var(--red);
+      background: var(--red-tint);
+    }
+    .form-grid,
+    .form-actions {
+      max-width: none;
     }
     input[type='radio'],
     input[type='checkbox'] {

@@ -100,7 +100,8 @@ function byYear(entries: YearTotal[]): YearTotal[] {
       width: min(28px, 70%);
       min-height: 1px;
       border-radius: 4px 4px 0 0;
-      background: #55595f;
+      background: #3a4050;
+      transition: background-color 0.15s;
     }
     li:hover .bar,
     li:focus .bar {
@@ -173,8 +174,8 @@ export class YearChart {
     }
     .charts {
       display: grid;
-      gap: 24px;
-      max-width: 640px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
     }
   `,
 })

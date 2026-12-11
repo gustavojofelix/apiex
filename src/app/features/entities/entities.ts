@@ -12,7 +12,7 @@ import { Loading, PageHeader } from '../../shared/ui';
   template: `
     <app-page-header icon="business" [title]="'Entidades' | t" />
 
-    <div class="filters">
+    <div class="filter-bar">
       <label class="field">
         <span class="field-label">{{ 'Procurar por nome' | t }}</span>
         <input #name class="input" type="search" (input)="query.set(name.value)" />
@@ -31,9 +31,10 @@ import { Loading, PageHeader } from '../../shared/ui';
     @if (entities.value()) {
       <ul>
         @for (entity of filtered(); track entity.id) {
-          <li>
+          <li class="card lift">
+            <span class="icon-tile dark" aria-hidden="true">{{ entity.name.slice(0, 1) }}</span>
             <strong>{{ entity.name }}</strong>
-            <span>{{ entity.sector | t }}</span>
+            <span class="sector">{{ entity.sector | t }}</span>
             <span class="muted">
               {{ entity.city }}@if (entity.province) {, {{ entity.province }}} · {{ entity.country | country }}
             </span>
@@ -53,32 +54,43 @@ import { Loading, PageHeader } from '../../shared/ui';
     }
   `,
   styles: `
-    .filters {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      max-width: 640px;
-      margin-bottom: 20px;
-    }
     ul {
-      max-width: 760px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
-    li {
+    li.card {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding: 14px 16px;
-      border-radius: 8px;
-      font-size: 14px;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 18px;
+      font-size: 13.5px;
     }
-    li:nth-child(odd) {
-      background: var(--surface);
+    .icon-tile {
+      margin-bottom: 8px;
+      font-size: 18px;
+      font-weight: 700;
     }
     strong {
-      font-size: 15px;
+      font-size: 15.5px;
+    }
+    .sector {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .contact {
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+    .empty {
+      grid-column: 1 / -1;
     }
   `,
 })

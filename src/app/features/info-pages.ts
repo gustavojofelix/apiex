@@ -54,14 +54,14 @@ export class FeesInfo {
 
 @Component({
   selector: 'app-help',
-  imports: [PageHeader, Loading, ...I18N_PIPES],
+  imports: [Icon, PageHeader, Loading, ...I18N_PIPES],
   template: `
     <app-page-header icon="help" [title]="'Ajuda' | t" />
     <h2 class="section-title">{{ 'Perguntas frequentes' | t }}</h2>
     @if (faqs.value(); as list) {
       @for (faq of list; track faq.id) {
-        <details>
-          <summary>{{ faq.question | loc }}</summary>
+        <details class="card">
+          <summary>{{ faq.question | loc }}<app-icon name="expand" [size]="20" /></summary>
           <p>{{ faq.answer | loc }}</p>
         </details>
       }
@@ -71,17 +71,36 @@ export class FeesInfo {
   `,
   styles: `
     details {
-      max-width: 760px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
+      max-width: 800px;
+      margin-bottom: 10px;
+      padding: 0;
     }
     summary {
-      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
       font-weight: 600;
+      list-style: none;
       cursor: pointer;
     }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary app-icon {
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    details[open] summary {
+      color: var(--red);
+    }
+    details[open] summary app-icon {
+      transform: rotate(180deg);
+    }
     p {
-      margin-top: 10px;
+      padding: 0 18px 18px;
+      color: var(--ink-2);
     }
   `,
 })

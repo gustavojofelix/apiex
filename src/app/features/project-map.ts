@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { PROJECT_TYPES, PROVINCES, SECTORS } from '../core/catalog';
 import { ProjectRepository } from '../core/data/repositories';
 import { I18N_PIPES, I18n } from '../core/i18n/i18n';
+import { Icon } from '../shared/icon';
 import { load } from '../shared/load';
 import { GeoPoint, MzMap } from '../shared/mz-map';
 import { Loading, PageHeader } from '../shared/ui';
@@ -17,12 +18,12 @@ const METRICS: { value: Metric; label: string }[] = [
 /** Approved projects on the map of Mozambique, by province and period. */
 @Component({
   selector: 'app-project-map',
-  imports: [PageHeader, Loading, MzMap, ...I18N_PIPES],
+  imports: [Icon, PageHeader, Loading, MzMap, ...I18N_PIPES],
   template: `
     <app-page-header icon="map" [title]="'Mapa de projectos aprovados' | t" />
 
     @if (data.value(); as d) {
-      <div class="filters">
+      <div class="filter-bar">
         <label class="field">
           <span class="field-label">{{ 'De' | t }}</span>
           <select #from class="input" [value]="fromYear()" (change)="fromYear.set(+from.value)">
@@ -68,20 +69,29 @@ const METRICS: { value: Metric; label: string }[] = [
       </div>
 
       @let total = totals();
-      <ul class="tiles">
-        <li class="card">
-          <span>{{ 'Projectos aprovados' | t }}</span><strong>{{ total.count | num }}</strong>
+      <ul class="stats">
+        <li>
+          <div class="stat">
+            <span class="icon-tile green"><app-icon name="check-circle" /></span>
+            <span class="stat-text"><strong>{{ total.count | num }}</strong><span class="stat-label">{{ 'Projectos aprovados' | t }}</span></span>
+          </div>
         </li>
-        <li class="card">
-          <span>{{ 'Investimento aprovado' | t }}</span><strong>{{ total.investmentUsd | usd }}</strong>
+        <li>
+          <div class="stat">
+            <span class="icon-tile "><app-icon name="money" /></span>
+            <span class="stat-text"><strong>{{ total.investmentUsd | usd }}</strong><span class="stat-label">{{ 'Investimento aprovado' | t }}</span></span>
+          </div>
         </li>
-        <li class="card">
-          <span>{{ 'Postos de trabalho previstos' | t }}</span><strong>{{ total.jobs | num }}</strong>
+        <li>
+          <div class="stat">
+            <span class="icon-tile blue"><app-icon name="group" /></span>
+            <span class="stat-text"><strong>{{ total.jobs | num }}</strong><span class="stat-label">{{ 'Postos de trabalho previstos' | t }}</span></span>
+          </div>
         </li>
       </ul>
 
       <div class="layout">
-        <section class="map">
+        <section class="map card">
           <h2>{{ metricLabel() | t }} · {{ fromYear() }}–{{ toYear() }}</h2>
           <app-mz-map
             [values]="values()"
@@ -111,7 +121,7 @@ const METRICS: { value: Metric; label: string }[] = [
                 @for (row of rows(); track row.province) {
                   <tr [class.selected]="row.province === selected()">
                     <td>
-                      <button type="button" class="link-btn" (click)="toggle(row.province)">
+                      <button type="button" class="prov" (click)="toggle(row.province)">
                         {{ row.province }}
                       </button>
                     </td>
@@ -158,36 +168,13 @@ const METRICS: { value: Metric; label: string }[] = [
     }
   `,
   styles: `
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px 16px;
+    .stats {
       margin-bottom: 20px;
-    }
-    .filters .field {
-      flex: 1 1 150px;
-      max-width: 240px;
-    }
-    .tiles {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      margin: 0 0 24px;
-      padding: 0;
-      list-style: none;
-    }
-    .tiles span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .tiles strong {
-      display: block;
-      font-size: 26px;
     }
     .layout {
       display: grid;
       grid-template-columns: minmax(260px, 400px) minmax(0, 1fr);
-      gap: 32px;
+      gap: 20px;
       align-items: start;
     }
     h2 {
@@ -203,11 +190,18 @@ const METRICS: { value: Metric; label: string }[] = [
       font-size: 12px;
     }
     tr.selected td {
-      background: var(--surface);
+      background: var(--red-tint) !important;
       font-weight: 600;
     }
-    .link-btn {
-      color: var(--ink);
+    .prov {
+      padding: 0;
+      border: 0;
+      background: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .prov:hover {
+      color: var(--red);
     }
     @media (max-width: 900px) {
       .layout {

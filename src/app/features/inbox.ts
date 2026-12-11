@@ -43,7 +43,13 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
                 [class.unread]="conversation.unread > 0"
               >
                 <span class="top">
-                  <strong>{{ conversation.code }} · {{ conversation.title }}</strong>
+                  <span class="code">{{ conversation.code }}</span>
+                  @if (conversation.last; as last) {
+                    <small class="muted when">{{ last.createdAt | dateTime }}</small>
+                  }
+                </span>
+                <span class="top">
+                  <strong>{{ conversation.title }}</strong>
                   @if (conversation.unread) {
                     <span class="count">{{ conversation.unread }}</span>
                   }
@@ -53,7 +59,6 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
                 }
                 @if (conversation.last; as last) {
                   <span class="preview">{{ last.authorName }}: {{ last.body }}</span>
-                  <small class="muted">{{ last.createdAt | dateTime }}</small>
                 } @else {
                   <span class="preview muted">{{ 'Sem mensagens.' | t }}</span>
                 }
@@ -70,7 +75,9 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
               <a class="back" routerLink="/mensagens"><app-icon name="back" [size]="18" />{{ 'Conversas' | t }}</a>
               <h2>{{ conversation.code }} · {{ conversation.title }}</h2>
               <app-status [status]="conversation.status" />
-              <a [routerLink]="projectLink(conversation.projectId)">{{ 'Abrir projecto' | t }}</a>
+              <a class="btn btn-soft btn-sm" [routerLink]="projectLink(conversation.projectId)">
+                <app-icon name="open" [size]="15" />{{ 'Abrir projecto' | t }}
+              </a>
             </header>
 
             @if (messages(); as thread) {
@@ -121,7 +128,10 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
               </button>
             </form>
           } @else {
-            <p class="empty">{{ 'Escolha uma conversa.' | t }}</p>
+            <div class="pick">
+              <span class="icon-tile grey"><app-icon name="mail" /></span>
+              <p>{{ 'Escolha uma conversa.' | t }}</p>
+            </div>
           }
         </section>
       </div>
@@ -139,42 +149,53 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
       grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
       border: 1px solid var(--line);
       border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
     .list {
-      max-height: 70vh;
+      max-height: 72vh;
       margin: 0;
-      padding: 0;
+      padding: 8px;
       overflow-y: auto;
       border-right: 1px solid var(--line);
+      background: #fafbfc;
       list-style: none;
     }
     .list a {
       display: grid;
-      gap: 2px;
-      padding: 12px 14px;
-      border-left: 4px solid transparent;
-      border-bottom: 1px solid var(--line);
+      gap: 3px;
+      margin-bottom: 4px;
+      padding: 12px;
+      border: 1px solid transparent;
+      border-radius: 12px;
       color: var(--ink);
       font-size: 13px;
       text-decoration: none;
+      transition: background-color 0.15s;
     }
     .list a:hover {
       background: var(--surface);
     }
-    .list a.unread {
-      border-left-color: var(--red);
-      background: #fdf3f5;
+    .list a.unread strong {
+      font-weight: 700;
     }
     .list a.active {
-      border-left-color: var(--ink);
-      background: var(--surface);
+      border-color: var(--line);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
     }
     .top {
       display: flex;
-      align-items: start;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+    .top strong {
+      font-weight: 600;
+    }
+    .when {
+      font-size: 11.5px;
     }
     .count {
       flex: none;
@@ -191,19 +212,29 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      color: var(--muted);
     }
     .thread {
       display: flex;
       flex-direction: column;
-      min-height: 420px;
-      max-height: 70vh;
+      min-height: 460px;
+      max-height: 72vh;
+    }
+    .pick {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--muted);
     }
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 14px;
-      padding: 12px 16px;
+      gap: 8px 12px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--line);
       font-size: 13px;
     }
@@ -217,6 +248,7 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
       gap: 4px;
       color: var(--ink);
       font-weight: 600;
+      text-decoration: none;
     }
     .messages {
       display: flex;
@@ -224,7 +256,7 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
       flex-direction: column;
       gap: 12px;
       margin: 0;
-      padding: 16px;
+      padding: 20px 18px;
       overflow-y: auto;
       list-style: none;
     }
@@ -232,40 +264,46 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
       align-self: flex-start;
       max-width: min(560px, 88%);
       padding: 10px 14px;
-      border-radius: 14px 14px 14px 4px;
+      border-radius: 16px 16px 16px 4px;
       background: var(--surface);
+      animation: rise 0.2s ease-out;
     }
     .messages li.mine {
       align-self: flex-end;
-      border-radius: 14px 14px 4px 14px;
-      background: #e7f0fb;
+      border-radius: 16px 16px 4px 16px;
+      background: var(--ink);
+      color: var(--white);
     }
     .meta {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       font-size: 12px;
     }
     .meta small {
-      color: var(--muted);
+      opacity: 0.65;
     }
     .tag {
-      padding: 0 6px;
-      border-radius: 4px;
-      background: var(--ink);
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--red);
       color: var(--white);
       font-size: 10px;
       font-weight: 700;
+      letter-spacing: 0.04em;
     }
     .about {
-      margin-top: 4px;
-      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--note-soft);
+      font-size: 11.5px;
       font-weight: 600;
-      color: #8e24aa;
-    }
-    .about app-icon {
-      vertical-align: middle;
+      color: var(--note);
     }
     .body {
       margin-top: 4px;
@@ -275,12 +313,13 @@ import { Loading, PageHeader, StatusBadge } from '../shared/ui';
     .composer {
       display: flex;
       align-items: end;
-      gap: 12px;
-      padding: 12px 16px;
+      gap: 10px;
+      padding: 14px 18px;
       border-top: 1px solid var(--line);
+      background: #fafbfc;
     }
     .composer textarea.input {
-      min-height: 48px;
+      min-height: 46px;
     }
     .thread > .notice {
       margin: 0 16px 8px;

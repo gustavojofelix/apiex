@@ -1,5 +1,5 @@
-$sidebar-width: 116px;
-$drawer-width: 240px;
+$sidebar-width: 228px;
+$drawer-width: 264px;
 $mobile: 900px;
 
 .skip {
@@ -7,7 +7,9 @@ $mobile: 900px;
   left: -9999px;
   z-index: 100;
   padding: 10px 16px;
+  border-radius: 10px;
   background: var(--white);
+  box-shadow: var(--shadow-lg);
 
   &:focus {
     left: 8px;
@@ -29,14 +31,19 @@ $mobile: 900px;
   width: $sidebar-width;
   height: 100vh;
   overflow-y: auto;
-  background: var(--sidebar);
+  background:
+    radial-gradient(130% 45% at 0% 0%, rgb(217 4 43 / 26%), transparent 70%),
+    radial-gradient(90% 35% at 100% 100%, rgb(37 99 235 / 12%), transparent 70%),
+    var(--sidebar);
   color: var(--white);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 20%) transparent;
 }
 
 .brand {
   display: flex;
-  justify-content: center;
-  padding: 20px 4px 24px;
+  justify-content: flex-start;
+  padding: 26px 22px 22px;
   text-decoration: none;
 }
 
@@ -44,50 +51,126 @@ nav {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+  padding: 0 14px;
+
+  .caption {
+    padding: 8px 12px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 40%);
+  }
 
   a {
+    position: relative;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 3px;
-    padding: 9px 4px;
-    border-right: 4px solid transparent;
-    color: var(--white);
-    font-size: 12px;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: rgb(255 255 255 / 72%);
+    font-size: 14px;
     font-weight: 500;
     text-decoration: none;
-    opacity: 0.85;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
 
     &:hover {
-      opacity: 1;
-      background: rgb(255 255 255 / 6%);
+      background: rgb(255 255 255 / 7%);
+      color: var(--white);
     }
 
     &.active {
-      opacity: 1;
-      border-right-color: var(--red);
-      background: rgb(255 255 255 / 10%);
+      background: rgb(255 255 255 / 11%);
+      color: var(--white);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
+
+      app-icon {
+        color: #ff5c78;
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: -14px;
+        top: 9px;
+        bottom: 9px;
+        width: 4px;
+        border-radius: 0 4px 4px 0;
+        background: var(--red);
+      }
     }
   }
 }
 
-.logout {
+.account {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 12px 4px 10px;
-  padding: 10px 4px;
-  border: 0;
-  background: #555;
+  gap: 6px;
+  margin: 14px;
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 6%);
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
   color: var(--white);
-  font-size: 12px;
-  font-weight: 600;
+  text-decoration: none;
+}
+
+.who-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+
+  strong,
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  strong {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 11.5px;
+    color: rgb(255 255 255 / 55%);
+  }
+}
+
+.logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgb(255 255 255 / 65%);
   cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 
   &:hover {
-    background: #666;
+    background: rgb(255 255 255 / 12%);
+    color: var(--white);
   }
 }
 
@@ -101,21 +184,34 @@ nav {
 }
 
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 20px 32px;
+  gap: 12px;
+  padding: 14px 28px;
+  border-bottom: 1px solid rgb(20 23 31 / 6%);
+  background: rgb(245 246 250 / 82%);
+  backdrop-filter: saturate(1.4) blur(12px);
 }
 
 .lang {
   min-height: 40px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 8px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: transparent;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
+
+  &:hover {
+    background: var(--white);
+    border-color: var(--line);
+    color: var(--ink);
+  }
 }
 
 .search {
@@ -123,13 +219,17 @@ nav {
   flex: 1;
   align-items: center;
   gap: 8px;
-  max-width: 360px;
+  max-width: 400px;
   min-width: 0;
   margin-right: auto;
   padding: 0 14px;
-  border-radius: 12px;
-  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
   color: var(--muted);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 
   input {
     flex: 1;
@@ -145,7 +245,8 @@ nav {
   }
 
   &:focus-within {
-    outline: 3px solid var(--blue);
+    border-color: var(--blue);
+    box-shadow: var(--ring);
   }
 }
 
@@ -159,14 +260,23 @@ nav {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 42px;
-  height: 42px;
-  border: 0;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background: var(--white);
-  box-shadow: var(--shadow);
-  color: var(--ink);
+  color: var(--ink-2);
   cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    border-color: var(--line-strong);
+    color: var(--red);
+    box-shadow: var(--shadow);
+  }
 }
 
 .menu-btn {
@@ -177,14 +287,15 @@ nav {
   position: absolute;
   top: -6px;
   right: -6px;
-  min-width: 18px;
-  padding: 0 4px;
-  border-radius: 9px;
+  min-width: 19px;
+  padding: 0 5px;
+  border: 2px solid var(--canvas);
+  border-radius: 10px;
   background: var(--red);
   color: var(--white);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 15px;
   text-align: center;
 }
 
@@ -193,9 +304,23 @@ nav {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  margin-left: 4px;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
   color: var(--ink);
-  font-weight: 500;
+  font-size: 13.5px;
+  font-weight: 600;
   text-decoration: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+  }
 }
 
 .user-name {
@@ -209,17 +334,20 @@ nav {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: var(--sidebar);
+  background: linear-gradient(135deg, #f0355a, var(--red-dark));
   color: var(--white);
+  font-size: 12.5px;
   font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 main {
-  max-width: 1100px;
-  padding: 8px 32px 48px;
+  max-width: 1240px;
+  padding: 28px 28px 56px;
+  animation: rise 0.3s ease-out;
 
   &:focus {
     outline: none;
@@ -232,15 +360,9 @@ main {
     z-index: 20;
     width: $drawer-width;
     transform: translateX(-100%);
-    transition: transform 0.2s;
+    transition: transform 0.22s ease-out;
     visibility: hidden;
-  }
-
-  nav a {
-    flex-direction: row;
-    gap: 14px;
-    padding: 12px 20px;
-    font-size: 14px;
+    box-shadow: var(--shadow-lg);
   }
 
   .menu-open {
@@ -254,7 +376,8 @@ main {
       position: fixed;
       inset: 0;
       z-index: 10;
-      background: rgb(0 0 0 / 45%);
+      background: rgb(10 12 18 / 50%);
+      backdrop-filter: blur(2px);
     }
   }
 
@@ -263,8 +386,14 @@ main {
   }
 
   .topbar {
-    gap: 10px;
-    padding: 12px 16px;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+
+  .user {
+    padding: 3px;
+    border: 0;
+    background: none;
   }
 
   .user-name {
@@ -272,7 +401,7 @@ main {
   }
 
   main {
-    padding: 8px 16px 40px;
+    padding: 20px 16px 40px;
   }
 }
 
@@ -290,11 +419,5 @@ main {
     order: 5;
     flex-basis: 100%;
     max-width: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sidebar {
-    transition: none;
   }
 }
