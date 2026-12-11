@@ -1,7 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { PROJECT_STATUS_LABEL, PROJECT_TYPE_LABEL } from '../../core/catalog';
-import { DataError, EntityRepository, ProjectRepository } from '../../core/data/repositories';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { OPEN_STATUSES, PROJECT_STATUS_LABEL, PROJECT_TYPE_LABEL } from '../../core/catalog';
+import { Session } from '../../core/auth/session';
+import {
+  AuthRepository,
+  DataError,
+  EntityRepository,
+  ProjectRepository,
+} from '../../core/data/repositories';
 import { I18N_PIPES, I18n } from '../../core/i18n/i18n';
 import { Entity, EntityStatus, ProjectStatus } from '../../core/models';
 import { load } from '../../shared/load';
@@ -21,15 +27,27 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
           </a>
         </li>
         <li class="card">
-          <a routerLink="/admin/projectos">
-            <strong>{{ c.pendingProjects }}</strong>
-            {{ 'Projectos pendentes' | t }}
+          <a routerLink="/admin/projectos" [queryParams]="{ ver: 'por-atribuir' }">
+            <strong>{{ c.unassigned }}</strong>
+            {{ 'Projectos por atribuir' | t }}
+          </a>
+        </li>
+        <li class="card">
+          <a routerLink="/admin/projectos" [queryParams]="{ ver: 'meus' }">
+            <strong>{{ c.mine }}</strong>
+            {{ 'Projectos a meu cargo, em aberto' | t }}
           </a>
         </li>
         <li class="card">
           <a routerLink="/admin/projectos">
             <strong>{{ c.inReview }}</strong>
             {{ 'Projectos em análise' | t }}
+          </a>
+        </li>
+        <li class="card">
+          <a routerLink="/admin/projectos">
+            <strong>{{ c.waiting }}</strong>
+            {{ 'À espera de correcções do investidor' | t }}
           </a>
         </li>
         <li class="card">
@@ -66,14 +84,19 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
 export class AdminOverview {
   private readonly entities = inject(EntityRepository);
   private readonly projects = inject(ProjectRepository);
+  private readonly session = inject(Session);
 
   protected readonly counts = load(async () => {
     const [entities, projects] = await Promise.all([this.entities.listAll(), this.projects.listSubmitted()]);
     const withStatus = (status: ProjectStatus) => projects.filter((p) => p.status === status);
+    const open = projects.filter((p) => OPEN_STATUSES.includes(p.status));
+    const me = this.session.user()?.id;
     return {
       pendingEntities: entities.filter((e) => e.status === 'pending').length,
-      pendingProjects: withStatus('pending').length,
+      unassigned: open.filter((p) => !p.assigneeId).length,
+      mine: open.filter((p) => p.assigneeId === me).length,
       inReview: withStatus('in_review').length,
+      waiting: withStatus('changes_requested').length,
       approvedUsd: withStatus('approved').reduce((sum, p) => sum + (p.details.investmentUsd ?? 0), 0),
     };
   });
@@ -168,22 +191,35 @@ export class AdminEntities {
   }
 }
 
-const FILTERS: ProjectStatus[] = ['pending', 'in_review', 'approved', 'rejected'];
+const FILTERS: ProjectStatus[] = ['pending', 'in_review', 'changes_requested', 'approved', 'rejected'];
+
+/** Whose projects to list. The values appear in the URL (`?ver=`). */
+type Scope = 'todos' | 'meus' | 'por-atribuir';
 
 @Component({
   selector: 'app-admin-projects',
   imports: [RouterLink, PageHeader, Loading, StatusBadge, ...I18N_PIPES],
   template: `
     <app-page-header icon="chart" [title]="'Projectos' | t" />
-    <label class="field filter">
-      <span class="field-label">{{ 'Estado' | t }}</span>
-      <select #status class="input" (change)="filter.set(status.value)">
-        <option value="">{{ 'Todos' | t }}</option>
-        @for (option of filters; track option) {
-          <option [value]="option">{{ statusLabel[option] | t }}</option>
-        }
-      </select>
-    </label>
+    <div class="filters">
+      <label class="field">
+        <span class="field-label">{{ 'Ver' | t }}</span>
+        <select #view class="input" [value]="scope()" (change)="scope.set($any(view.value))">
+          <option value="todos">{{ 'Todos os projectos' | t }}</option>
+          <option value="meus">{{ 'A meu cargo' | t }}</option>
+          <option value="por-atribuir">{{ 'Por atribuir' | t }}</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">{{ 'Estado' | t }}</span>
+        <select #status class="input" (change)="filter.set(status.value)">
+          <option value="">{{ 'Todos' | t }}</option>
+          @for (option of filters; track option) {
+            <option [value]="option">{{ statusLabel[option] | t }}</option>
+          }
+        </select>
+      </label>
+    </div>
 
     @if (data.value(); as d) {
       <div class="table-wrap">
@@ -195,7 +231,8 @@ const FILTERS: ProjectStatus[] = ['pending', 'in_review', 'approved', 'rejected'
               <th>{{ 'Entidade' | t }}</th>
               <th>{{ 'Tipo' | t }}</th>
               <th>{{ 'Estado' | t }}</th>
-              <th class="num">{{ 'Investimento US$' | t }}</th>
+              <th>{{ 'Técnico responsável' | t }}</th>
+              <th class="num">{{ 'Investimento' | t }}</th>
               <th>{{ 'Actualizado em' | t }}</th>
             </tr>
           </thead>
@@ -209,12 +246,21 @@ const FILTERS: ProjectStatus[] = ['pending', 'in_review', 'approved', 'rejected'
                 <td class="wrap">{{ d.entityNames.get(project.entityId) }}</td>
                 <td>{{ typeLabel[project.details.type] | t }}</td>
                 <td><app-status [status]="project.status" /></td>
-                <td class="num">{{ project.details.investmentUsd | usd }}</td>
+                <td>
+                  @if (project.assigneeId) {
+                    {{ d.staffNames.get(project.assigneeId) }}
+                  } @else {
+                    <span class="muted">{{ 'Por atribuir' | t }}</span>
+                  }
+                </td>
+                <td class="num">
+                  {{ project.details.investmentAmount | money: project.details.investmentCurrency }}
+                </td>
                 <td>{{ project.updatedAt | localDate: 'medium' }}</td>
               </tr>
             } @empty {
               <tr>
-                <td colspan="7" class="empty">{{ 'Nenhum projecto encontrado.' | t }}</td>
+                <td colspan="8" class="empty">{{ 'Nenhum projecto encontrado.' | t }}</td>
               </tr>
             }
           </tbody>
@@ -225,28 +271,53 @@ const FILTERS: ProjectStatus[] = ['pending', 'in_review', 'approved', 'rejected'
     }
   `,
   styles: `
-    .filter {
-      max-width: 240px;
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
       margin-bottom: 16px;
+    }
+    .filters .field {
+      flex: 0 1 240px;
     }
   `,
 })
 export class AdminProjects {
   private readonly projects = inject(ProjectRepository);
   private readonly entities = inject(EntityRepository);
+  private readonly auth = inject(AuthRepository);
+  private readonly session = inject(Session);
 
   protected readonly filters = FILTERS;
   protected readonly statusLabel = PROJECT_STATUS_LABEL;
   protected readonly typeLabel = PROJECT_TYPE_LABEL;
   protected readonly filter = signal('');
+  protected readonly scope = signal<Scope>(
+    (inject(ActivatedRoute).snapshot.queryParamMap.get('ver') as Scope | null) ?? 'todos',
+  );
 
   protected readonly data = load(async () => {
-    const [projects, entities] = await Promise.all([this.projects.listSubmitted(), this.entities.listAll()]);
-    return { projects, entityNames: new Map(entities.map((e) => [e.id, e.name])) };
+    const [projects, entities, staff] = await Promise.all([
+      this.projects.listSubmitted(),
+      this.entities.listAll(),
+      this.auth.listStaff(),
+    ]);
+    return {
+      projects,
+      entityNames: new Map(entities.map((e) => [e.id, e.name])),
+      staffNames: new Map(staff.map((u) => [u.id, u.name])),
+    };
   });
 
   protected readonly filtered = computed(() => {
     const status = this.filter();
-    return (this.data.value()?.projects ?? []).filter((p) => !status || p.status === status);
+    const scope = this.scope();
+    const me = this.session.user()?.id;
+    return (this.data.value()?.projects ?? []).filter(
+      (p) =>
+        (!status || p.status === status) &&
+        (scope !== 'meus' || p.assigneeId === me) &&
+        (scope !== 'por-atribuir' || (!p.assigneeId && OPEN_STATUSES.includes(p.status))),
+    );
   });
 }

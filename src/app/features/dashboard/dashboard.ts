@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Session } from '../../core/auth/session';
-import { PROJECT_TYPES } from '../../core/catalog';
+import { PROJECT_TYPES, SHOW_NEWS_AND_EVENTS } from '../../core/catalog';
 import { ContentRepository } from '../../core/data/repositories';
 import { I18N_PIPES } from '../../core/i18n/i18n';
 import { load } from '../../shared/load';
@@ -23,6 +23,7 @@ import { Loading, PageHeader } from '../../shared/ui';
       </p>
     }
 
+    @if (showFeeds) {
     <div class="feeds">
       <section class="card">
         <h2>{{ 'Últimas notícias' | t }}</h2>
@@ -62,6 +63,7 @@ import { Loading, PageHeader } from '../../shared/ui';
         }
       </section>
     </div>
+    }
 
     <div class="types">
       @for (type of types; track type.value) {
@@ -89,8 +91,8 @@ import { Loading, PageHeader } from '../../shared/ui';
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
-    .types {
-      margin-top: 28px;
+    .feeds {
+      margin-bottom: 28px;
     }
     h2 {
       margin-bottom: 12px;
@@ -133,6 +135,7 @@ export class Dashboard {
   private readonly content = inject(ContentRepository);
   protected readonly session = inject(Session);
   protected readonly types = PROJECT_TYPES;
-  protected readonly news = load(() => this.content.news());
-  protected readonly events = load(() => this.content.events());
+  protected readonly showFeeds = SHOW_NEWS_AND_EVENTS;
+  protected readonly news = load(() => (this.showFeeds ? this.content.news() : Promise.resolve([])));
+  protected readonly events = load(() => (this.showFeeds ? this.content.events() : Promise.resolve([])));
 }

@@ -3,14 +3,14 @@ import { RouterLink } from '@angular/router';
 import { Session } from '../../core/auth/session';
 import { PROJECT_TYPE_LABEL } from '../../core/catalog';
 import { ProjectRepository } from '../../core/data/repositories';
-import { I18n, TranslatePipe, UsdPipe } from '../../core/i18n/i18n';
+import { I18n, MoneyPipe, TranslatePipe } from '../../core/i18n/i18n';
 import { Project } from '../../core/models';
 import { load } from '../../shared/load';
 import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
 
 @Component({
   selector: 'app-my-investments',
-  imports: [RouterLink, PageHeader, Loading, StatusBadge, TranslatePipe, UsdPipe],
+  imports: [RouterLink, PageHeader, Loading, StatusBadge, TranslatePipe, MoneyPipe],
   template: `
     <app-page-header icon="chart" [title]="'Meus investimentos' | t" back="/investimentos" />
 
@@ -24,7 +24,7 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
                 <th>{{ 'Estado' | t }}</th>
                 <th>{{ 'Tipo' | t }}</th>
                 <th>{{ 'Cód.' | t }}</th>
-                <th class="num">{{ 'Investimento US$' | t }}</th>
+                <th class="num">{{ 'Investimento' | t }}</th>
                 <th><span class="sr-only">{{ 'Acções' | t }}</span></th>
               </tr>
             </thead>
@@ -41,7 +41,9 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
                       —
                     }
                   </td>
-                  <td class="num">{{ project.details.investmentUsd | usd }}</td>
+                  <td class="num">
+                    {{ project.details.investmentAmount | money: project.details.investmentCurrency }}
+                  </td>
                   <td>
                     @if (project.status === 'draft') {
                       <a routerLink="/investimentos/submeter" [queryParams]="{ id: project.id }">
@@ -53,6 +55,12 @@ import { Loading, PageHeader, StatusBadge } from '../../shared/ui';
                       </button>
                     } @else {
                       <a [routerLink]="['/investimentos', project.id]">{{ 'Abrir' | t }}</a>
+                      @if (project.status === 'changes_requested') {
+                        ·
+                        <a routerLink="/investimentos/submeter" [queryParams]="{ id: project.id }">
+                          {{ 'Corrigir' | t }}
+                        </a>
+                      }
                     }
                   </td>
                 </tr>

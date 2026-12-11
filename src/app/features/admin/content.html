@@ -1,5 +1,6 @@
 <app-page-header icon="file" [title]="'Conteúdos' | t" />
 
+@if (showNewsAndEvents) {
 <h2 class="section-title">{{ 'Notícias' | t }}</h2>
 @if (news.value(); as list) {
   <ul class="list">
@@ -96,4 +97,116 @@
   </form>
 } @else {
   <button type="button" class="btn btn-outline btn-sm" (click)="editEvent()">{{ 'Novo evento' | t }}</button>
+}
+
+}
+
+<h2 class="section-title">{{ 'Biblioteca de documentos' | t }}</h2>
+@if (library.value(); as list) {
+  <ul class="list">
+    @for (item of list; track item.id) {
+      <li>
+        <span>
+          {{ item.title | loc }}
+          <small>{{ categoryLabel[item.category] | t }} · {{ item.year }} · {{ item.file?.name || item.url }}</small>
+        </span>
+        <button type="button" class="link-btn" (click)="editLibrary(item)">{{ 'Editar' | t }}</button>
+        <button type="button" class="link-btn" (click)="removeLibrary(item)">{{ 'Eliminar' | t }}</button>
+      </li>
+    } @empty {
+      <li class="muted">{{ 'Sem documentos.' | t }}</li>
+    }
+  </ul>
+} @else {
+  <app-loading />
+}
+
+@if (editing() === 'library') {
+  <form class="card" [formGroup]="libraryForm" (ngSubmit)="saveLibrary()" novalidate>
+    <div class="form-grid">
+      <app-field [label]="'Categoria' | t" [control]="libraryForm.controls.category">
+        <select class="input" formControlName="category">
+          @for (option of categories; track option) {
+            <option [value]="option">{{ categoryLabel[option] | t }}</option>
+          }
+        </select>
+      </app-field>
+      <app-field [label]="'Ano' | t" [control]="libraryForm.controls.year">
+        <input class="input" type="number" min="1975" formControlName="year" />
+      </app-field>
+      <app-field [label]="'Título (português)' | t" [control]="libraryForm.controls.titlePt">
+        <input class="input" formControlName="titlePt" lang="pt" />
+      </app-field>
+      <app-field [label]="'Título (inglês)' | t" [control]="libraryForm.controls.titleEn">
+        <input class="input" formControlName="titleEn" lang="en" />
+      </app-field>
+      <app-field [label]="'Descrição (português)' | t" [control]="libraryForm.controls.descriptionPt">
+        <textarea class="input" formControlName="descriptionPt" lang="pt"></textarea>
+      </app-field>
+      <app-field [label]="'Descrição (inglês)' | t" [control]="libraryForm.controls.descriptionEn">
+        <textarea class="input" formControlName="descriptionEn" lang="en"></textarea>
+      </app-field>
+      <div>
+        <span class="field-label">{{ 'Ficheiro' | t }}</span>
+        <app-file-input
+          [label]="'Ficheiro' | t"
+          [fileName]="libraryFile()?.name ?? ''"
+          (picked)="pickLibraryFile($event)"
+        />
+      </div>
+      <app-field [label]="'Ligação para a fonte oficial (opcional)' | t" [control]="libraryForm.controls.url">
+        <input class="input" type="url" formControlName="url" placeholder="https://" />
+      </app-field>
+    </div>
+    @if (libraryError()) {
+      <p class="notice error" role="alert">{{ libraryError() | t }}</p>
+    }
+    <div class="form-actions">
+      <button type="button" class="btn btn-outline" (click)="editing.set(null)">{{ 'Cancelar' | t }}</button>
+      <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ 'Guardar' | t }}</button>
+    </div>
+  </form>
+} @else {
+  <button type="button" class="btn btn-outline btn-sm" (click)="editLibrary()">{{ 'Novo documento' | t }}</button>
+}
+
+<h2 class="section-title">{{ 'Câmbios de referência' | t }}</h2>
+<p class="muted rates-note">
+  {{
+    'Usados para converter em dólares os valores declarados noutras moedas. Um valor já submetido mantém o câmbio do dia em que foi registado.'
+      | t
+  }}
+</p>
+@if (rates.value(); as list) {
+  <ul class="list">
+    @for (rate of list; track rate.currency) {
+      @if (rate.currency !== 'USD') {
+        <li>
+          <span>
+            1 USD = {{ rate.perUsd }} {{ rate.currency }}
+            <small>{{ 'Actualizado em' | t }} {{ rate.updatedAt | localDate: 'medium' }}</small>
+          </span>
+          @if (session.isSupervisor()) {
+            <input
+              #value
+              class="input rate"
+              type="number"
+              min="0"
+              step="any"
+              [value]="rate.perUsd"
+              [attr.aria-label]="rate.currency"
+            />
+            <button type="button" class="link-btn" [disabled]="busy()" (click)="saveRate(rate.currency, value.value)">
+              {{ 'Guardar' | t }}
+            </button>
+          }
+        </li>
+      }
+    }
+  </ul>
+  @if (!session.isSupervisor()) {
+    <p class="muted">{{ 'Só um supervisor pode alterar os câmbios.' | t }}</p>
+  }
+} @else {
+  <app-loading />
 }

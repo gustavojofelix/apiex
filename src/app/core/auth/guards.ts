@@ -29,3 +29,9 @@ export const staffGuard: CanActivateFn = () => {
   if (!session.user()) return router.parseUrl('/entrar');
   return session.isStaff() ? true : router.parseUrl('/painel');
 };
+
+/** Backoffice pages reserved to supervisors (performance audit). */
+export const supervisorGuard: CanActivateFn = () => {
+  const session = inject(Session);
+  return session.isSupervisor() ? true : inject(Router).parseUrl(session.homeUrl());
+};

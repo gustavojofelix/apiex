@@ -3,13 +3,17 @@
   margin-bottom: 20px;
 }
 
+.banner p {
+  margin-top: 6px;
+}
+
 form .notice {
   margin: 20px 0 0;
 }
 
 .stepper {
   display: flex;
-  max-width: 560px;
+  max-width: 640px;
   margin: 0 auto 8px;
   padding: 0;
   list-style: none;
@@ -51,10 +55,109 @@ form .notice {
   justify-content: center;
   width: 68px;
   height: 36px;
+  padding: 0;
+  border: 0;
   border-radius: 18px;
   background: #b5adac;
   color: var(--ink);
   font-size: 17px;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  min-width: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--white);
+  border-radius: 10px;
+  background: #8e24aa;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.cell {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* A field or document with an open comment from the reviewer. */
+.flagged {
+  padding: 10px;
+  border-radius: 12px;
+  outline: 2px solid #8e24aa;
+}
+
+.block {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: 760px;
+
+  > * {
+    width: 100%;
+  }
+
+  > .btn {
+    width: auto;
+  }
+}
+
+.coords {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.coords-fields {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+
+.summary {
+  max-width: 760px;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-size: 16px;
+  }
+
+  .notice {
+    margin-bottom: 12px;
+  }
+}
+
+.plain {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  app-icon {
+    vertical-align: middle;
+  }
 }
 
 .done .dot,
@@ -98,9 +201,9 @@ form .notice {
   padding: 0;
   list-style: none;
 
-  .field-label {
-    display: block;
-    margin-bottom: 6px;
+  li {
+    display: grid;
+    gap: 8px;
   }
 }
 
@@ -111,6 +214,14 @@ form .notice {
 @media (max-width: 640px) {
   .dot {
     width: 44px;
+  }
+
+  .coords {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stepper .label {
+    font-size: 10px;
   }
 
   .proponent {

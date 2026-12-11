@@ -1,5 +1,10 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { AuthRepository, EntityRepository, NotificationRepository } from '../data/repositories';
+import {
+  AuthRepository,
+  EntityRepository,
+  MessageRepository,
+  NotificationRepository,
+} from '../data/repositories';
 import { AppNotification, Entity, User } from '../models';
 
 /** The signed-in user, their entity and their notifications. */
@@ -8,12 +13,16 @@ export class Session {
   private readonly auth = inject(AuthRepository);
   private readonly entities = inject(EntityRepository);
   private readonly notificationRepo = inject(NotificationRepository);
+  private readonly messages = inject(MessageRepository);
 
   readonly user = signal<User | null>(null);
   readonly entity = signal<Entity | null>(null);
   readonly notifications = signal<AppNotification[]>([]);
+  /** Messages and review comments the user has not opened yet. */
+  readonly unreadMessages = signal(0);
 
   readonly isStaff = computed(() => this.user()?.role === 'staff');
+  readonly isSupervisor = computed(() => this.user()?.staffLevel === 'supervisor');
   readonly unread = computed(() => this.notifications().filter((n) => !n.read).length);
   /** Projects can only be submitted once APIEX has approved the entity. */
   readonly canSubmit = computed(() => this.entity()?.status === 'approved');
@@ -43,6 +52,11 @@ export class Session {
     await this.load(this.user());
   }
 
+  async refreshUnreadMessages(): Promise<void> {
+    const user = this.user();
+    this.unreadMessages.set(user ? await this.messages.unreadCount(user) : 0);
+  }
+
   async markRead(id: string): Promise<void> {
     await this.notificationRepo.markRead(id);
     this.notifications.update((list) => list.map((n) => (n.id === id ? { ...n, read: true } : n)));
@@ -56,12 +70,14 @@ export class Session {
   }
 
   private async load(user: User | null): Promise<void> {
-    const [entity, notifications] = await Promise.all([
+    const [entity, notifications, unreadMessages] = await Promise.all([
       user?.entityId ? this.entities.get(user.entityId) : null,
       user ? this.notificationRepo.list(user.id) : [],
+      user ? this.messages.unreadCount(user) : 0,
     ]);
     this.entity.set(entity);
     this.notifications.set(notifications);
+    this.unreadMessages.set(unreadMessages);
     this.user.set(user);
   }
 }

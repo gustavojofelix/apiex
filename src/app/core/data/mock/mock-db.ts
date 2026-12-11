@@ -4,8 +4,11 @@ import {
   Declaration,
   Entity,
   EventItem,
+  ExchangeRate,
   Faq,
   Fee,
+  LibraryDocument,
+  Message,
   NewsItem,
   Project,
   User,
@@ -21,14 +24,19 @@ export interface MockData {
   entities: Entity[];
   projects: Project[];
   declarations: Declaration[];
+  messages: Message[];
   news: NewsItem[];
   events: EventItem[];
   faqs: Faq[];
   fees: Fee[];
+  library: LibraryDocument[];
+  rates: ExchangeRate[];
   notifications: AppNotification[];
 }
 
-const STORAGE_KEY = 'apiex.mock.db';
+/** The suffix changes with the shape of the data, so a browser holding an older copy starts afresh. */
+const STORAGE_KEY = 'apiex.mock.db.v2';
+const OLD_STORAGE_KEYS = ['apiex.mock.db'];
 const SEED_URL = 'mock/db.json';
 /** Artificial delay so loading states are visible, as they will be with a real backend. */
 const LATENCY_MS = 180;
@@ -66,6 +74,7 @@ export class MockDb {
   }
 
   private fromStorage(): Promise<MockData> | null {
+    for (const key of OLD_STORAGE_KEYS) localStorage.removeItem(key);
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) return null;
     try {

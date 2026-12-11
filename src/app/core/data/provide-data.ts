@@ -4,6 +4,7 @@ import {
   MockContentRepository,
   MockDeclarationRepository,
   MockEntityRepository,
+  MockMessageRepository,
   MockNotificationRepository,
   MockProjectRepository,
 } from './mock/mock-repositories';
@@ -12,6 +13,7 @@ import {
   ContentRepository,
   DeclarationRepository,
   EntityRepository,
+  MessageRepository,
   NotificationRepository,
   ProjectRepository,
 } from './repositories';
@@ -27,6 +29,7 @@ export function provideData(): EnvironmentProviders {
     { provide: ProjectRepository, useClass: MockProjectRepository },
     { provide: DeclarationRepository, useClass: MockDeclarationRepository },
     { provide: ContentRepository, useClass: MockContentRepository },
+    { provide: MessageRepository, useClass: MockMessageRepository },
     { provide: NotificationRepository, useClass: MockNotificationRepository },
   ]);
 }

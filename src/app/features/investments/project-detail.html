@@ -7,131 +7,258 @@
   <p class="empty">{{ 'Projecto não encontrado.' | t }}</p>
 } @else {
   @let project = record.project;
-  @let d = project.details;
 
   <div class="head">
-    <h2>{{ d.title }}</h2>
+    <h2>{{ project.details.title }}</h2>
     <app-status [status]="project.status" />
-    @if (project.code) {
-      <span class="code">{{ project.code }}</span>
-    }
+    <span class="code">{{ project.code }}</span>
   </div>
   @if (staff) {
     <p class="muted">{{ record.entity?.name }}</p>
   }
 
-  <h3 class="section-title">{{ 'Informações do projecto' | t }}</h3>
-  <dl class="facts">
-    <div><dt>{{ 'Tipo de projecto' | t }}</dt><dd>{{ typeLabel[d.type] | t }}</dd></div>
-    <div><dt>{{ 'Sector de actividade' | t }}</dt><dd>{{ d.sector | t }}</dd></div>
-    <div><dt>{{ 'Regime' | t }}</dt><dd>{{ d.regime | t }}</dd></div>
-    <div><dt>{{ 'Valor do investimento (US$)' | t }}</dt><dd>{{ d.investmentUsd | usd }}</dd></div>
-    <div><dt>{{ 'Postos de trabalho previstos' | t }}</dt><dd>{{ d.jobs ?? '—' }}</dd></div>
-    <div>
-      <dt>{{ 'Localização' | t }}</dt>
-      <dd>{{ d.city }}, {{ d.province }}, {{ d.country | country }}</dd>
+  @if (!staff && project.status === 'changes_requested') {
+    <div class="notice">
+      <strong>{{ 'A APIEX pediu correcções a este projecto.' | t }}</strong>
+      <p>{{ 'Comentários em aberto: {n}' | t: { n: openComments() } }}</p>
     </div>
-    <div><dt>{{ 'Actividade principal' | t }}</dt><dd>{{ d.mainActivity }}</dd></div>
-    @if (d.complementaryActivities) {
-      <div><dt>{{ 'Actividades complementares' | t }}</dt><dd>{{ d.complementaryActivities }}</dd></div>
+  }
+  @if (staff && project.status === 'changes_requested') {
+    <p class="notice">{{ 'A aguardar as correcções do investidor. O tempo de espera não conta para o técnico.' | t }}</p>
+  }
+
+  <div class="toolbar">
+    @if (!staff && project.status === 'changes_requested') {
+      <a class="btn btn-primary" routerLink="/investimentos/submeter" [queryParams]="{ id: project.id }">
+        {{ 'Corrigir e reenviar' | t }}
+      </a>
     }
-    @if (d.type === 'investment') {
-      <div><dt>{{ 'Área do terreno (m²)' | t }}</dt><dd>{{ d.areaM2 ?? '—' }}</dd></div>
-      <div><dt>{{ 'Situação legal do terreno' | t }}</dt><dd>{{ d.landLegalStatus || '—' }}</dd></div>
-      @if (d.latitude !== null && d.longitude !== null) {
-        <div><dt>{{ 'Coordenadas' | t }}</dt><dd>{{ d.latitude }}, {{ d.longitude }}</dd></div>
+    <a class="btn btn-outline" routerLink="/mensagens" [queryParams]="{ p: project.id }">
+      <app-icon name="mail" [size]="18" />
+      {{ 'Mensagens' | t }}
+      @if (generalMessages(); as count) {
+        ({{ count }})
       }
-    }
-  </dl>
+    </a>
+  </div>
 
-  <h3 class="section-title">{{ 'Proponentes do projecto' | t }}</h3>
-  <ul>
-    @for (proponent of d.proponents; track $index) {
-      <li>
-        <span>
-          {{ proponent.name }}
-          <small>
-            {{ proponent.nationality | country }}
-            @if (proponent.sharePct !== null) {
-              · {{ proponent.sharePct }}%
+  @if (staff) {
+    <section class="card panel">
+      <p class="who">
+        <small>{{ 'Técnico responsável' | t }}</small>
+        {{ assigneeName() || ('Por atribuir' | t) }}
+      </p>
+      @if (session.isSupervisor() && !decided()) {
+        <label class="field">
+          <span class="field-label">{{ (project.assigneeId ? 'Reatribuir a' : 'Atribuir a') | t }}</span>
+          <select #assignee class="input">
+            <option value="">{{ 'Seleccione' | t }}</option>
+            @for (user of technicians(); track user.id) {
+              @if (user.id !== project.assigneeId) {
+                <option [value]="user.id">{{ user.name }}</option>
+              }
             }
-          </small>
-        </span>
-      </li>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="assign(assignee.value)">
+          {{ 'Atribuir' | t }}
+        </button>
+      }
+    </section>
+  }
+
+  @if (error()) {
+    <p class="notice error" role="alert">{{ error() | t }}</p>
+  }
+
+  <div class="tabs" role="tablist" [attr.aria-label]="'Detalhes do projecto' | t">
+    @for (item of tabs; track item.id) {
+      <button
+        type="button"
+        role="tab"
+        [id]="'tab-' + item.id"
+        [attr.aria-selected]="tab() === item.id"
+        [attr.aria-controls]="'panel-' + item.id"
+        [attr.tabindex]="tab() === item.id ? 0 : -1"
+        [class.active]="tab() === item.id"
+        (click)="tab.set(item.id)"
+        (keydown.arrowright)="step(1, $event)"
+        (keydown.arrowleft)="step(-1, $event)"
+      >
+        {{ item.label | t }}
+        @if (openByTab()[item.id]; as count) {
+          <span class="badge" [attr.title]="'Comentários em aberto: {n}' | t: { n: count }">{{ count }}</span>
+        }
+      </button>
     }
-  </ul>
+  </div>
 
-  <h3 class="section-title">{{ 'Representante' | t }}</h3>
-  <dl class="facts">
-    <div><dt>{{ 'Nome' | t }}</dt><dd>{{ project.representative.fullName }}</dd></div>
-    <div><dt>{{ 'Profissão' | t }}</dt><dd>{{ project.representative.profession || '—' }}</dd></div>
-    <div><dt>{{ 'E-mail' | t }}</dt><dd>{{ project.representative.email }}</dd></div>
-    <div><dt>{{ 'Telemóvel' | t }}</dt><dd>{{ project.representative.mobile }}</dd></div>
-  </dl>
+  @for (section of sections; track section.id) {
+    @if (tab() === section.id) {
+    <ul class="rows" role="tabpanel" [id]="'panel-' + section.id" [attr.aria-labelledby]="'tab-' + section.id">
+      @for (field of fieldsOf(section, project); track field.name) {
+        @let anchor = key(section, field);
+        <li class="row" [class.flagged]="isOpen('field', anchor)">
+          <div class="line">
+            <span class="name">{{ field.label | t }}</span>
+            <span class="value">{{ value(section, field, project) }}</span>
+            @if (canComment()) {
+              <button type="button" class="comment-btn" (click)="toggle('field', anchor)">
+                <app-icon name="comment" [size]="16" />{{ 'Comentar' | t }}
+              </button>
+            }
+          </div>
+          @if (shows('field', anchor)) {
+            <app-comment-thread
+              [messages]="thread('field', anchor)"
+              [canReply]="canReply()"
+              [canResolve]="canComment()"
+              [busy]="busy()"
+              (send)="comment({ kind: 'field', key: anchor }, $event)"
+              (resolve)="resolve({ kind: 'field', key: anchor }, $event)"
+            />
+          }
+        </li>
+      }
+      @if (section.id === 'details') {
+        <li class="row" [class.flagged]="isOpen('field', proponentsKey)">
+          <div class="line">
+            <span class="name">{{ 'Proponentes do projecto' | t }}</span>
+            <span class="value">
+              @for (proponent of project.details.proponents; track $index) {
+                <span>
+                  {{ proponent.name }}
+                  <small>
+                    {{ proponent.nationality | country }}
+                    @if (proponent.sharePct !== null) {
+                      · {{ proponent.sharePct }}%
+                    }
+                  </small>
+                </span>
+              }
+            </span>
+            @if (canComment()) {
+              <button type="button" class="comment-btn" (click)="toggle('field', proponentsKey)">
+                <app-icon name="comment" [size]="16" />{{ 'Comentar' | t }}
+              </button>
+            }
+          </div>
+          @if (shows('field', proponentsKey)) {
+            <app-comment-thread
+              [messages]="thread('field', proponentsKey)"
+              [canReply]="canReply()"
+              [canResolve]="canComment()"
+              [busy]="busy()"
+              (send)="comment({ kind: 'field', key: proponentsKey }, $event)"
+              (resolve)="resolve({ kind: 'field', key: proponentsKey }, $event)"
+            />
+          }
+        </li>
+      }
+    </ul>
+    }
+  }
 
-  <h3 class="section-title">{{ 'Empresa' | t }}</h3>
-  <dl class="facts">
-    <div><dt>{{ 'Nome da empresa' | t }}</dt><dd>{{ project.company.name }}</dd></div>
-    <div><dt>{{ 'NUIT ou identificação fiscal' | t }}</dt><dd>{{ project.company.taxId }}</dd></div>
-    <div><dt>{{ 'Forma jurídica' | t }}</dt><dd>{{ project.company.legalForm | t }}</dd></div>
-    <div>
-      <dt>{{ 'Endereço' | t }}</dt>
-      <dd>{{ project.company.address }}, {{ project.company.city }}, {{ project.company.country | country }}</dd>
-    </div>
-    <div><dt>{{ 'E-mail' | t }}</dt><dd>{{ project.company.email }}</dd></div>
-    <div><dt>{{ 'Telefone' | t }}</dt><dd>{{ project.company.phone }}</dd></div>
-  </dl>
-
-  <h3 class="section-title">{{ 'Documentos' | t }}</h3>
-  <ul>
+  @if (tab() === 'documents') {
+  <ul class="rows" role="tabpanel" id="panel-documents" aria-labelledby="tab-documents">
     @for (document of project.documents; track document.category) {
-      <li>
-        <app-icon name="file" />
-        <span>{{ document.file.name }}<small>{{ document.category | t }}</small></span>
+      <li class="row" [class.flagged]="isOpen('document', document.category)">
+        <div class="line">
+          <span class="name">{{ document.category | t }}</span>
+          <span class="value">
+            <app-icon name="file" [size]="16" /> {{ document.file.name }}
+            <small>{{ 'Enviado em' | t }} {{ document.file.uploadedAt | localDate: 'medium' }}</small>
+            @for (old of document.previous ?? []; track $index) {
+              <small>
+                {{ 'Versão anterior' | t }}: {{ old.name }} · {{ old.uploadedAt | localDate: 'medium' }}
+              </small>
+            }
+          </span>
+          @if (canComment()) {
+            <button type="button" class="comment-btn" (click)="toggle('document', document.category)">
+              <app-icon name="comment" [size]="16" />{{ 'Comentar' | t }}
+            </button>
+          }
+        </div>
+        @if (shows('document', document.category)) {
+          <app-comment-thread
+            [messages]="thread('document', document.category)"
+            [canReply]="canReply()"
+            [canResolve]="canComment()"
+            [busy]="busy()"
+            (send)="comment({ kind: 'document', key: document.category }, $event)"
+            (resolve)="resolve({ kind: 'document', key: document.category }, $event)"
+          />
+        }
       </li>
     } @empty {
-      <li class="muted">{{ 'Sem documentos.' | t }}</li>
+      <li class="row muted">{{ 'Sem documentos.' | t }}</li>
     }
   </ul>
+  }
 
-  <h3 class="section-title">{{ 'Histórico' | t }}</h3>
-  <ul>
-    @for (event of project.history; track event.at) {
-      <li>
-        <app-status [status]="event.status" />
-        <span>
-          {{ event.note }}
-          <small>{{ event.at | localDate }} · {{ event.actor }}</small>
-        </span>
+  @if (tab() === 'history') {
+  <ul class="rows history" role="tabpanel" id="panel-history" aria-labelledby="tab-history">
+    @for (event of project.history; track $index) {
+      <li class="row">
+        <div class="line">
+          <span class="name">{{ eventLabel[event.type] | t }}</span>
+          <span class="value">
+            @if (event.type === 'assigned') {
+              {{ 'Técnico responsável' | t }}: {{ event.note }}
+            } @else {
+              {{ event.note }}
+            }
+            <small>{{ event.at | dateTime }} · {{ event.actor }}</small>
+          </span>
+        </div>
       </li>
-    } @empty {
-      <li class="muted">{{ 'Ainda não foi submetido.' | t }}</li>
     }
   </ul>
+  }
 
-  @if (staff && open()) {
+  @if (staff && underReview()) {
     <section class="card review">
       <h2>{{ 'Decisão' | t }}</h2>
-      <label class="field">
-        <span class="field-label">{{ 'Nota para o investidor (obrigatória ao rejeitar)' | t }}</span>
-        <textarea #note class="input"></textarea>
-      </label>
-      @if (error()) {
-        <p class="notice error" role="alert">{{ error() | t }}</p>
-      }
-      <div class="buttons">
-        @if (project.status === 'pending') {
-          <button type="button" class="btn btn-outline" [disabled]="busy()" (click)="decide('in_review', note.value)">
-            {{ 'Colocar em análise' | t }}
-          </button>
+      @if (canAct()) {
+        <label class="field">
+          <span class="field-label">
+            {{ 'Nota para o investidor (obrigatória ao rejeitar)' | t }}
+          </span>
+          <textarea #note class="input"></textarea>
+        </label>
+        @if (openComments(); as count) {
+          <p class="notice">
+            {{ 'Comentários em aberto: {n}' | t: { n: count } }}.
+            {{ 'Para aprovar, marque-os como resolvidos; para os devolver ao investidor, peça correcções.' | t }}
+          </p>
         }
-        <button type="button" class="btn btn-outline" [disabled]="busy()" (click)="decide('rejected', note.value)">
-          {{ 'Rejeitar' | t }}
-        </button>
-        <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="decide('approved', note.value)">
-          {{ 'Aprovar' | t }}
-        </button>
-      </div>
+        <div class="buttons">
+          @if (project.status === 'pending') {
+            <button type="button" class="btn btn-outline" [disabled]="busy()" (click)="decide('in_review', note)">
+              {{ 'Iniciar análise' | t }}
+            </button>
+          }
+          <button type="button" class="btn btn-outline" [disabled]="busy()" (click)="decide('changes_requested', note)">
+            {{ 'Pedir correcções' | t }}
+          </button>
+          <button type="button" class="btn btn-outline" [disabled]="busy()" (click)="decide('rejected', note)">
+            {{ 'Rejeitar' | t }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="busy() || openComments() > 0"
+            (click)="decide('approved', note)"
+          >
+            {{ 'Aprovar' | t }}
+          </button>
+        </div>
+      } @else if (project.assigneeId) {
+        <p class="muted">{{ 'Só o técnico responsável ou um supervisor pode decidir este projecto.' | t }}</p>
+      } @else {
+        <p class="muted">{{ 'Este projecto aguarda atribuição por um supervisor.' | t }}</p>
+      }
     </section>
   }
 }

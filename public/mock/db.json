@@ -3,6 +3,7 @@
     {
       "id": "u-1",
       "role": "investor",
+      "staffLevel": null,
       "name": "Francisco Alencar",
       "email": "investidor@demo.apiex.mz",
       "phone": "+258 84 000 0001",
@@ -12,6 +13,7 @@
     {
       "id": "u-2",
       "role": "staff",
+      "staffLevel": "technician",
       "name": "Amélia Macuácua",
       "email": "tecnico@demo.apiex.mz",
       "phone": "+258 21 000 0100",
@@ -21,6 +23,7 @@
     {
       "id": "u-3",
       "role": "investor",
+      "staffLevel": null,
       "name": "Rui Tembe",
       "email": "geral@tdz.demo.mz",
       "phone": "+258 84 000 0009",
@@ -30,6 +33,7 @@
     {
       "id": "u-4",
       "role": "investor",
+      "staffLevel": null,
       "name": "Marta Soares",
       "email": "geral@atp.demo.mz",
       "phone": "+351 210 000 010",
@@ -39,10 +43,31 @@
     {
       "id": "u-5",
       "role": "investor",
+      "staffLevel": null,
       "name": "Joana Mabote",
       "email": "geral@mdi.demo.mz",
       "phone": "+258 84 000 0002",
       "entityId": "e-2",
+      "password": "demo1234"
+    },
+    {
+      "id": "u-6",
+      "role": "staff",
+      "staffLevel": "supervisor",
+      "name": "Carlos Nhantumbo",
+      "email": "supervisor@demo.apiex.mz",
+      "phone": "+258 21 000 0101",
+      "entityId": null,
+      "password": "demo1234"
+    },
+    {
+      "id": "u-7",
+      "role": "staff",
+      "staffLevel": "technician",
+      "name": "Helena Sitoe",
+      "email": "tecnico2@demo.apiex.mz",
+      "phone": "+258 21 000 0102",
+      "entityId": null,
       "password": "demo1234"
     }
   ],
@@ -329,12 +354,16 @@
         "country": "MZ",
         "province": "Nampula",
         "city": "Nacala",
-        "latitude": -25.9,
-        "longitude": 32.6,
+        "latitude": -14.54,
+        "longitude": 40.67,
         "landLegalStatus": "DUAT provisório",
         "areaM2": 45000,
         "mainActivity": "Processamento e comercialização",
         "complementaryActivities": "Armazenagem e distribuição",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 4200000,
+        "investmentCurrency": "USD",
         "investmentUsd": 4200000,
         "jobs": 180,
         "proponents": [
@@ -364,7 +393,7 @@
           "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
           "file": {
             "name": "documento-2.pdf",
-            "size": 317055,
+            "size": 318079,
             "type": "application/pdf",
             "uploadedAt": "2021-03-04T08:00:00.000Z"
           }
@@ -373,7 +402,7 @@
           "category": "Referências bancárias e prova de capacidade financeira",
           "file": {
             "name": "documento-3.pdf",
-            "size": 317055,
+            "size": 319103,
             "type": "application/pdf",
             "uploadedAt": "2021-03-04T08:00:00.000Z"
           }
@@ -382,7 +411,25 @@
           "category": "Contas e relatório anual do último exercício",
           "file": {
             "name": "documento-4.pdf",
-            "size": 317055,
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2021-03-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2021-03-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
             "type": "application/pdf",
             "uploadedAt": "2021-03-04T08:00:00.000Z"
           }
@@ -391,25 +438,40 @@
       "history": [
         {
           "at": "2021-03-04T08:00:00.000Z",
+          "type": "submitted",
           "status": "pending",
+          "actorId": "u-1",
           "actor": "Francisco Alencar",
           "note": ""
         },
         {
-          "at": "2021-03-15T10:00:00.000Z",
+          "at": "2021-03-06T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2021-03-15T14:00:00.000Z",
+          "type": "review_started",
           "status": "in_review",
+          "actorId": "u-2",
           "actor": "Amélia Macuácua",
           "note": ""
         },
         {
           "at": "2021-04-20T14:00:00.000Z",
+          "type": "approved",
           "status": "approved",
+          "actorId": "u-2",
           "actor": "Amélia Macuácua",
           "note": "Projecto aprovado nos termos propostos."
         }
       ],
-      "createdAt": "2021-03-04T08:00:00.000Z",
-      "updatedAt": "2021-04-20T14:00:00.000Z"
+      "createdAt": "2021-03-01T08:00:00.000Z",
+      "updatedAt": "2021-04-20T14:00:00.000Z",
+      "assigneeId": "u-2"
     },
     {
       "id": "p-2",
@@ -451,12 +513,16 @@
         "country": "MZ",
         "province": "Manica",
         "city": "Chimoio",
-        "latitude": -25.9,
-        "longitude": 32.6,
+        "latitude": -19.12,
+        "longitude": 33.48,
         "landLegalStatus": "DUAT provisório",
         "areaM2": 45000,
         "mainActivity": "Processamento e comercialização",
         "complementaryActivities": "Armazenagem e distribuição",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 2750000,
+        "investmentCurrency": "USD",
         "investmentUsd": 2750000,
         "jobs": 95,
         "proponents": [
@@ -486,7 +552,7 @@
           "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
           "file": {
             "name": "documento-2.pdf",
-            "size": 317055,
+            "size": 318079,
             "type": "application/pdf",
             "uploadedAt": "2023-05-11T08:00:00.000Z"
           }
@@ -495,7 +561,7 @@
           "category": "Referências bancárias e prova de capacidade financeira",
           "file": {
             "name": "documento-3.pdf",
-            "size": 317055,
+            "size": 319103,
             "type": "application/pdf",
             "uploadedAt": "2023-05-11T08:00:00.000Z"
           }
@@ -504,7 +570,25 @@
           "category": "Contas e relatório anual do último exercício",
           "file": {
             "name": "documento-4.pdf",
-            "size": 317055,
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2023-05-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2023-05-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
             "type": "application/pdf",
             "uploadedAt": "2023-05-11T08:00:00.000Z"
           }
@@ -513,25 +597,56 @@
       "history": [
         {
           "at": "2023-05-11T08:00:00.000Z",
+          "type": "submitted",
           "status": "pending",
+          "actorId": "u-1",
           "actor": "Francisco Alencar",
           "note": ""
         },
         {
-          "at": "2023-05-29T10:00:00.000Z",
+          "at": "2023-05-15T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2023-05-29T14:00:00.000Z",
+          "type": "review_started",
           "status": "in_review",
-          "actor": "Amélia Macuácua",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2023-06-06T14:00:00.000Z",
+          "type": "changes_requested",
+          "status": "changes_requested",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Falta detalhar a origem do financiamento."
+        },
+        {
+          "at": "2023-06-15T14:00:00.000Z",
+          "type": "resubmitted",
+          "status": "in_review",
+          "actorId": "u-1",
+          "actor": "Francisco Alencar",
           "note": ""
         },
         {
           "at": "2023-07-03T14:00:00.000Z",
+          "type": "approved",
           "status": "approved",
-          "actor": "Amélia Macuácua",
-          "note": "Aprovado. Deve entregar a declaração anual até 31 de Março de cada ano."
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Aprovado após esclarecimentos."
         }
       ],
-      "createdAt": "2023-05-11T08:00:00.000Z",
-      "updatedAt": "2023-07-03T14:00:00.000Z"
+      "createdAt": "2023-05-08T08:00:00.000Z",
+      "updatedAt": "2023-07-03T14:00:00.000Z",
+      "assigneeId": "u-7"
     },
     {
       "id": "p-3",
@@ -569,7 +684,7 @@
         "title": "Exportação de amêndoa de caju para a União Europeia",
         "type": "export",
         "sector": "Agricultura e agro-indústria",
-        "regime": "Regime geral",
+        "regime": "",
         "country": "MZ",
         "province": "Nampula",
         "city": "Nacala",
@@ -579,6 +694,10 @@
         "areaM2": null,
         "mainActivity": "Processamento e comercialização",
         "complementaryActivities": "Armazenagem e distribuição",
+        "products": "Processamento e comercialização",
+        "markets": "União Europeia",
+        "investmentAmount": 900000,
+        "investmentCurrency": "USD",
         "investmentUsd": 900000,
         "jobs": 20,
         "proponents": [
@@ -608,7 +727,7 @@
           "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
           "file": {
             "name": "documento-2.pdf",
-            "size": 317055,
+            "size": 318079,
             "type": "application/pdf",
             "uploadedAt": "2024-09-02T08:00:00.000Z"
           }
@@ -617,7 +736,7 @@
           "category": "Referências bancárias e prova de capacidade financeira",
           "file": {
             "name": "documento-3.pdf",
-            "size": 317055,
+            "size": 319103,
             "type": "application/pdf",
             "uploadedAt": "2024-09-02T08:00:00.000Z"
           }
@@ -626,7 +745,16 @@
           "category": "Contas e relatório anual do último exercício",
           "file": {
             "name": "documento-4.pdf",
-            "size": 317055,
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2024-09-02T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Catálogo ou ficha técnica dos produtos",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
             "type": "application/pdf",
             "uploadedAt": "2024-09-02T08:00:00.000Z"
           }
@@ -635,19 +763,40 @@
       "history": [
         {
           "at": "2024-09-02T08:00:00.000Z",
+          "type": "submitted",
           "status": "pending",
+          "actorId": "u-1",
           "actor": "Francisco Alencar",
           "note": ""
         },
         {
-          "at": "2024-09-20T14:00:00.000Z",
-          "status": "approved",
+          "at": "2024-09-03T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2024-09-06T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-2",
           "actor": "Amélia Macuácua",
           "note": ""
+        },
+        {
+          "at": "2024-09-20T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado."
         }
       ],
-      "createdAt": "2024-09-02T08:00:00.000Z",
-      "updatedAt": "2024-09-20T14:00:00.000Z"
+      "createdAt": "2024-08-30T08:00:00.000Z",
+      "updatedAt": "2024-09-20T14:00:00.000Z",
+      "assigneeId": "u-2"
     },
     {
       "id": "p-4",
@@ -685,7 +834,7 @@
         "title": "Aquisição de embalagens a fornecedores nacionais",
         "type": "purchase",
         "sector": "Indústria transformadora",
-        "regime": "Regime geral",
+        "regime": "",
         "country": "MZ",
         "province": "Maputo (Província)",
         "city": "Matola",
@@ -695,6 +844,10 @@
         "areaM2": null,
         "mainActivity": "Processamento e comercialização",
         "complementaryActivities": "Armazenagem e distribuição",
+        "products": "Processamento e comercialização",
+        "markets": "",
+        "investmentAmount": 150000,
+        "investmentCurrency": "USD",
         "investmentUsd": 150000,
         "jobs": 0,
         "proponents": [
@@ -724,7 +877,7 @@
           "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
           "file": {
             "name": "documento-2.pdf",
-            "size": 317055,
+            "size": 318079,
             "type": "application/pdf",
             "uploadedAt": "2025-06-16T08:00:00.000Z"
           }
@@ -733,7 +886,7 @@
           "category": "Referências bancárias e prova de capacidade financeira",
           "file": {
             "name": "documento-3.pdf",
-            "size": 317055,
+            "size": 319103,
             "type": "application/pdf",
             "uploadedAt": "2025-06-16T08:00:00.000Z"
           }
@@ -742,7 +895,7 @@
           "category": "Contas e relatório anual do último exercício",
           "file": {
             "name": "documento-4.pdf",
-            "size": 317055,
+            "size": 320127,
             "type": "application/pdf",
             "uploadedAt": "2025-06-16T08:00:00.000Z"
           }
@@ -751,19 +904,40 @@
       "history": [
         {
           "at": "2025-06-16T08:00:00.000Z",
+          "type": "submitted",
           "status": "pending",
+          "actorId": "u-1",
           "actor": "Francisco Alencar",
           "note": ""
         },
         {
+          "at": "2025-06-19T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2025-06-24T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
           "at": "2025-07-01T14:00:00.000Z",
+          "type": "rejected",
           "status": "rejected",
-          "actor": "Amélia Macuácua",
-          "note": "Faltam as referências bancárias da empresa compradora. Pode submeter novamente com a documentação completa."
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "O pedido não se enquadra nos serviços de apoio à compra: o fornecedor indicado não está registado."
         }
       ],
-      "createdAt": "2025-06-16T08:00:00.000Z",
-      "updatedAt": "2025-07-01T14:00:00.000Z"
+      "createdAt": "2025-06-13T08:00:00.000Z",
+      "updatedAt": "2025-07-01T14:00:00.000Z",
+      "assigneeId": "u-7"
     },
     {
       "id": "p-5",
@@ -805,13 +979,17 @@
         "country": "MZ",
         "province": "Gaza",
         "city": "Chókwè",
-        "latitude": -25.9,
-        "longitude": 32.6,
+        "latitude": -25.05,
+        "longitude": 33.64,
         "landLegalStatus": "DUAT provisório",
         "areaM2": 45000,
         "mainActivity": "Processamento e comercialização",
         "complementaryActivities": "Armazenagem e distribuição",
-        "investmentUsd": 1300000,
+        "products": "",
+        "markets": "",
+        "investmentAmount": 83000000,
+        "investmentCurrency": "MZN",
+        "investmentUsd": 1298905,
         "jobs": 60,
         "proponents": [
           {
@@ -840,7 +1018,7 @@
           "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
           "file": {
             "name": "documento-2.pdf",
-            "size": 317055,
+            "size": 318079,
             "type": "application/pdf",
             "uploadedAt": "2026-10-20T08:00:00.000Z"
           }
@@ -849,7 +1027,7 @@
           "category": "Referências bancárias e prova de capacidade financeira",
           "file": {
             "name": "documento-3.pdf",
-            "size": 317055,
+            "size": 319103,
             "type": "application/pdf",
             "uploadedAt": "2026-10-20T08:00:00.000Z"
           }
@@ -858,7 +1036,25 @@
           "category": "Contas e relatório anual do último exercício",
           "file": {
             "name": "documento-4.pdf",
-            "size": 317055,
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-20T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-20T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
             "type": "application/pdf",
             "uploadedAt": "2026-10-20T08:00:00.000Z"
           }
@@ -867,19 +1063,32 @@
       "history": [
         {
           "at": "2026-10-20T08:00:00.000Z",
+          "type": "submitted",
           "status": "pending",
+          "actorId": "u-1",
           "actor": "Francisco Alencar",
           "note": ""
         },
         {
-          "at": "2026-11-04T10:00:00.000Z",
+          "at": "2026-10-26T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2026-11-04T14:00:00.000Z",
+          "type": "review_started",
           "status": "in_review",
+          "actorId": "u-2",
           "actor": "Amélia Macuácua",
           "note": ""
         }
       ],
-      "createdAt": "2026-10-20T08:00:00.000Z",
-      "updatedAt": "2026-11-04T10:00:00.000Z"
+      "createdAt": "2026-10-17T08:00:00.000Z",
+      "updatedAt": "2026-11-04T14:00:00.000Z",
+      "assigneeId": "u-2"
     },
     {
       "id": "p-6",
@@ -917,7 +1126,7 @@
         "title": "Exportação de óleo de girassol para a África do Sul",
         "type": "export",
         "sector": "Agricultura e agro-indústria",
-        "regime": "Regime geral",
+        "regime": "",
         "country": "MZ",
         "province": "Manica",
         "city": "Chimoio",
@@ -927,6 +1136,10 @@
         "areaM2": null,
         "mainActivity": "Processamento e comercialização",
         "complementaryActivities": "Armazenagem e distribuição",
+        "products": "Processamento e comercialização",
+        "markets": "África do Sul",
+        "investmentAmount": 480000,
+        "investmentCurrency": "USD",
         "investmentUsd": 480000,
         "jobs": 12,
         "proponents": [
@@ -956,7 +1169,7 @@
           "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
           "file": {
             "name": "documento-2.pdf",
-            "size": 317055,
+            "size": 318079,
             "type": "application/pdf",
             "uploadedAt": "2026-11-28T08:00:00.000Z"
           }
@@ -965,7 +1178,7 @@
           "category": "Referências bancárias e prova de capacidade financeira",
           "file": {
             "name": "documento-3.pdf",
-            "size": 317055,
+            "size": 319103,
             "type": "application/pdf",
             "uploadedAt": "2026-11-28T08:00:00.000Z"
           }
@@ -974,7 +1187,16 @@
           "category": "Contas e relatório anual do último exercício",
           "file": {
             "name": "documento-4.pdf",
-            "size": 317055,
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-28T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Catálogo ou ficha técnica dos produtos",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
             "type": "application/pdf",
             "uploadedAt": "2026-11-28T08:00:00.000Z"
           }
@@ -983,13 +1205,16 @@
       "history": [
         {
           "at": "2026-11-28T08:00:00.000Z",
+          "type": "submitted",
           "status": "pending",
+          "actorId": "u-1",
           "actor": "Francisco Alencar",
           "note": ""
         }
       ],
-      "createdAt": "2026-11-28T08:00:00.000Z",
-      "updatedAt": "2026-11-28T08:00:00.000Z"
+      "createdAt": "2026-11-25T08:00:00.000Z",
+      "updatedAt": "2026-11-28T08:00:00.000Z",
+      "assigneeId": null
     },
     {
       "id": "p-7",
@@ -1031,12 +1256,16 @@
         "country": "MZ",
         "province": "Niassa",
         "city": "Lichinga",
-        "latitude": -25.9,
-        "longitude": 32.6,
+        "latitude": -13.31,
+        "longitude": 35.24,
         "landLegalStatus": "DUAT provisório",
         "areaM2": 45000,
         "mainActivity": "Processamento e comercialização",
         "complementaryActivities": "Armazenagem e distribuição",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 800000,
+        "investmentCurrency": "USD",
         "investmentUsd": 800000,
         "jobs": null,
         "proponents": [
@@ -1055,7 +1284,2912 @@
       "documents": [],
       "history": [],
       "createdAt": "2026-12-01T08:00:00.000Z",
-      "updatedAt": "2026-12-01T08:00:00.000Z"
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "assigneeId": null
+    },
+    {
+      "id": "p-8",
+      "code": "1007",
+      "entityId": "e-1",
+      "status": "changes_requested",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Francisco Alencar",
+        "profession": "Director-geral",
+        "company": "Zambeze Agro-Indústria, Lda",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro, 112",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@zai.demo.mz",
+        "phone": "+258 21 000 001",
+        "mobile": "+258 21 000 001"
+      },
+      "company": {
+        "name": "Zambeze Agro-Indústria, Lda",
+        "taxId": "400123456",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123456",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "address": "Av. 25 de Setembro, 112",
+        "email": "geral@zai.demo.mz",
+        "phone": "+258 21 000 001"
+      },
+      "details": {
+        "title": "Exportação de fruta tropical embalada",
+        "type": "export",
+        "sector": "Agricultura e agro-indústria",
+        "regime": "",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "latitude": null,
+        "longitude": null,
+        "landLegalStatus": "",
+        "areaM2": null,
+        "mainActivity": "Exportação de fruta tropical embalada",
+        "complementaryActivities": "",
+        "products": "Manga, litchi e ananás embalados",
+        "markets": "Europa",
+        "investmentAmount": 320000,
+        "investmentCurrency": "EUR",
+        "investmentUsd": 347826,
+        "jobs": 35,
+        "proponents": [
+          {
+            "name": "Zambeze Agro-Indústria, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-10T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-10T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-10T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-10T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Catálogo ou ficha técnica dos produtos",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2026-11-10T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-11-10T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "u-1",
+          "actor": "Francisco Alencar",
+          "note": ""
+        },
+        {
+          "at": "2026-11-12T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2026-11-16T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2026-11-25T14:00:00.000Z",
+          "type": "changes_requested",
+          "status": "changes_requested",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Há dois pontos a corrigir; veja os comentários."
+        }
+      ],
+      "createdAt": "2026-11-07T08:00:00.000Z",
+      "updatedAt": "2026-11-25T14:00:00.000Z"
+    },
+    {
+      "id": "p-9",
+      "code": "1008",
+      "entityId": "e-2",
+      "status": "approved",
+      "assigneeId": "u-2",
+      "step": 4,
+      "representative": {
+        "fullName": "Joana Mabote",
+        "profession": "Director-geral",
+        "company": "Madeiras do Índico, SA",
+        "country": "MZ",
+        "province": "Sofala",
+        "city": "Beira",
+        "address": "Av. 25 de Setembro, 124",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@mdi.demo.mz",
+        "phone": "+258 21 000 002",
+        "mobile": "+258 21 000 002"
+      },
+      "company": {
+        "name": "Madeiras do Índico, SA",
+        "taxId": "400123457",
+        "legalForm": "Sociedade anónima (SA)",
+        "registrationNumber": "100123457",
+        "country": "MZ",
+        "province": "Sofala",
+        "city": "Beira",
+        "address": "Av. 25 de Setembro, 124",
+        "email": "geral@mdi.demo.mz",
+        "phone": "+258 21 000 002"
+      },
+      "details": {
+        "title": "Serração e fábrica de mobiliário",
+        "type": "investment",
+        "sector": "Indústria transformadora",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Sofala",
+        "city": "Beira",
+        "latitude": -19.84,
+        "longitude": 34.84,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 20000,
+        "mainActivity": "Serração e fábrica de mobiliário",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 3600000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 3600000,
+        "jobs": 140,
+        "proponents": [
+          {
+            "name": "Madeiras do Índico, SA",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2022-02-14T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2022-02-14T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2022-02-14T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2022-02-14T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2022-02-14T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2022-02-14T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2022-02-14T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "u-5",
+          "actor": "Joana Mabote",
+          "note": ""
+        },
+        {
+          "at": "2022-02-17T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2022-02-23T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2022-03-25T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2022-02-11T08:00:00.000Z",
+      "updatedAt": "2022-03-25T14:00:00.000Z"
+    },
+    {
+      "id": "p-10",
+      "code": "1009",
+      "entityId": "e-3",
+      "status": "approved",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de CNE",
+        "profession": "Director-geral",
+        "company": "Caju Norte Exportações, Lda",
+        "country": "MZ",
+        "province": "Nampula",
+        "city": "Nacala",
+        "address": "Av. 25 de Setembro, 136",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@cne.demo.mz",
+        "phone": "+258 21 000 003",
+        "mobile": "+258 21 000 003"
+      },
+      "company": {
+        "name": "Caju Norte Exportações, Lda",
+        "taxId": "400123458",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123458",
+        "country": "MZ",
+        "province": "Nampula",
+        "city": "Nacala",
+        "address": "Av. 25 de Setembro, 136",
+        "email": "geral@cne.demo.mz",
+        "phone": "+258 21 000 003"
+      },
+      "details": {
+        "title": "Exportação de castanha de caju em bruto",
+        "type": "export",
+        "sector": "Agricultura e agro-indústria",
+        "regime": "",
+        "country": "MZ",
+        "province": "Nampula",
+        "city": "Nacala",
+        "latitude": null,
+        "longitude": null,
+        "landLegalStatus": "",
+        "areaM2": null,
+        "mainActivity": "Exportação de castanha de caju em bruto",
+        "complementaryActivities": "",
+        "products": "Exportação de castanha de caju em bruto",
+        "markets": "Índia, Vietname",
+        "investmentAmount": 1200000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 1200000,
+        "jobs": 60,
+        "proponents": [
+          {
+            "name": "Caju Norte Exportações, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2022-08-01T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2022-08-01T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2022-08-01T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2022-08-01T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Catálogo ou ficha técnica dos produtos",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2022-08-01T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2022-08-01T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-3",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2022-08-03T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2022-08-07T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2022-08-19T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2022-07-29T08:00:00.000Z",
+      "updatedAt": "2022-08-19T14:00:00.000Z"
+    },
+    {
+      "id": "p-11",
+      "code": "1010",
+      "entityId": "e-4",
+      "status": "approved",
+      "assigneeId": "u-2",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de ESL",
+        "profession": "Director-geral",
+        "company": "Energia Solar do Limpopo, SA",
+        "country": "MZ",
+        "province": "Gaza",
+        "city": "Xai-Xai",
+        "address": "Av. 25 de Setembro, 148",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@esl.demo.mz",
+        "phone": "+258 21 000 004",
+        "mobile": "+258 21 000 004"
+      },
+      "company": {
+        "name": "Energia Solar do Limpopo, SA",
+        "taxId": "400123459",
+        "legalForm": "Sociedade anónima (SA)",
+        "registrationNumber": "100123459",
+        "country": "MZ",
+        "province": "Gaza",
+        "city": "Xai-Xai",
+        "address": "Av. 25 de Setembro, 148",
+        "email": "geral@esl.demo.mz",
+        "phone": "+258 21 000 004"
+      },
+      "details": {
+        "title": "Central fotovoltaica de 20 MW",
+        "type": "investment",
+        "sector": "Energia",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Gaza",
+        "city": "Xai-Xai",
+        "latitude": -25.05,
+        "longitude": 33.64,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 420000,
+        "mainActivity": "Central fotovoltaica de 20 MW",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 21500000,
+        "investmentCurrency": "EUR",
+        "investmentUsd": 23369565,
+        "jobs": 85,
+        "proponents": [
+          {
+            "name": "Energia Solar do Limpopo, SA",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2023-01-23T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2023-01-23T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2023-01-23T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2023-01-23T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2023-01-23T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2023-01-23T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2023-01-23T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-4",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2023-01-28T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2023-02-07T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2023-02-19T14:00:00.000Z",
+          "type": "changes_requested",
+          "status": "changes_requested",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Ver comentários nos campos assinalados."
+        },
+        {
+          "at": "2023-03-12T14:00:00.000Z",
+          "type": "resubmitted",
+          "status": "in_review",
+          "actorId": "x-e-4",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2023-03-28T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado após correcções."
+        }
+      ],
+      "createdAt": "2023-01-20T08:00:00.000Z",
+      "updatedAt": "2023-03-28T14:00:00.000Z"
+    },
+    {
+      "id": "p-12",
+      "code": "1011",
+      "entityId": "e-5",
+      "status": "approved",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de PBZ",
+        "profession": "Director-geral",
+        "company": "Pescas Bazaruto, Lda",
+        "country": "MZ",
+        "province": "Inhambane",
+        "city": "Vilankulo",
+        "address": "Av. 25 de Setembro, 160",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@pbz.demo.mz",
+        "phone": "+258 21 000 005",
+        "mobile": "+258 21 000 005"
+      },
+      "company": {
+        "name": "Pescas Bazaruto, Lda",
+        "taxId": "400123460",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123460",
+        "country": "MZ",
+        "province": "Inhambane",
+        "city": "Vilankulo",
+        "address": "Av. 25 de Setembro, 160",
+        "email": "geral@pbz.demo.mz",
+        "phone": "+258 21 000 005"
+      },
+      "details": {
+        "title": "Unidade de processamento de pescado",
+        "type": "investment",
+        "sector": "Pescas e aquacultura",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Inhambane",
+        "city": "Vilankulo",
+        "latitude": -22,
+        "longitude": 35.32,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 20000,
+        "mainActivity": "Unidade de processamento de pescado",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 95000000,
+        "investmentCurrency": "MZN",
+        "investmentUsd": 1486698,
+        "jobs": 110,
+        "proponents": [
+          {
+            "name": "Pescas Bazaruto, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2023-09-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2023-09-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2023-09-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2023-09-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2023-09-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2023-09-04T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2023-09-04T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-5",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2023-09-06T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2023-09-13T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2023-10-07T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2023-09-01T08:00:00.000Z",
+      "updatedAt": "2023-10-07T14:00:00.000Z"
+    },
+    {
+      "id": "p-13",
+      "code": "1012",
+      "entityId": "e-6",
+      "status": "approved",
+      "assigneeId": "u-2",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de CMB",
+        "profession": "Director-geral",
+        "company": "Construtora Monte Binga, Lda",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "address": "Av. 25 de Setembro, 172",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@cmb.demo.mz",
+        "phone": "+258 21 000 006",
+        "mobile": "+258 21 000 006"
+      },
+      "company": {
+        "name": "Construtora Monte Binga, Lda",
+        "taxId": "400123461",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123461",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "address": "Av. 25 de Setembro, 172",
+        "email": "geral@cmb.demo.mz",
+        "phone": "+258 21 000 006"
+      },
+      "details": {
+        "title": "Fábrica de materiais de construção",
+        "type": "investment",
+        "sector": "Construção e obras públicas",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "latitude": -19.12,
+        "longitude": 33.48,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 20000,
+        "mainActivity": "Fábrica de materiais de construção",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 5400000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 5400000,
+        "jobs": 210,
+        "proponents": [
+          {
+            "name": "Construtora Monte Binga, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2024-03-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2024-03-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2024-03-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2024-03-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2024-03-11T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2024-03-11T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2024-03-11T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-6",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2024-03-15T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2024-03-24T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2024-05-04T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2024-03-08T08:00:00.000Z",
+      "updatedAt": "2024-05-04T14:00:00.000Z"
+    },
+    {
+      "id": "p-14",
+      "code": "1013",
+      "entityId": "e-7",
+      "status": "approved",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de TLN",
+        "profession": "Director-geral",
+        "company": "Turismo Lago Niassa, Lda",
+        "country": "MZ",
+        "province": "Niassa",
+        "city": "Lichinga",
+        "address": "Av. 25 de Setembro, 184",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@tln.demo.mz",
+        "phone": "+258 21 000 007",
+        "mobile": "+258 21 000 007"
+      },
+      "company": {
+        "name": "Turismo Lago Niassa, Lda",
+        "taxId": "400123462",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123462",
+        "country": "MZ",
+        "province": "Niassa",
+        "city": "Lichinga",
+        "address": "Av. 25 de Setembro, 184",
+        "email": "geral@tln.demo.mz",
+        "phone": "+258 21 000 007"
+      },
+      "details": {
+        "title": "Eco-lodge nas margens do Lago Niassa",
+        "type": "investment",
+        "sector": "Turismo e hotelaria",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Niassa",
+        "city": "Lichinga",
+        "latitude": -13.31,
+        "longitude": 35.24,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 60000,
+        "mainActivity": "Eco-lodge nas margens do Lago Niassa",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 2300000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 2300000,
+        "jobs": 75,
+        "proponents": [
+          {
+            "name": "Turismo Lago Niassa, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2024-06-17T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2024-06-17T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2024-06-17T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2024-06-17T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2024-06-17T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2024-06-17T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2024-06-17T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-7",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2024-06-20T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2024-06-26T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2024-07-04T14:00:00.000Z",
+          "type": "changes_requested",
+          "status": "changes_requested",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Ver comentários nos campos assinalados."
+        },
+        {
+          "at": "2024-07-16T14:00:00.000Z",
+          "type": "resubmitted",
+          "status": "in_review",
+          "actorId": "x-e-7",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2024-07-26T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Aprovado após correcções."
+        }
+      ],
+      "createdAt": "2024-06-14T08:00:00.000Z",
+      "updatedAt": "2024-07-26T14:00:00.000Z"
+    },
+    {
+      "id": "p-15",
+      "code": "1014",
+      "entityId": "e-8",
+      "status": "approved",
+      "assigneeId": "u-2",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de LCT",
+        "profession": "Director-geral",
+        "company": "Logística Corredor de Tete, SA",
+        "country": "MZ",
+        "province": "Tete",
+        "city": "Tete",
+        "address": "Av. 25 de Setembro, 196",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@lct.demo.mz",
+        "phone": "+258 21 000 008",
+        "mobile": "+258 21 000 008"
+      },
+      "company": {
+        "name": "Logística Corredor de Tete, SA",
+        "taxId": "400123463",
+        "legalForm": "Sociedade anónima (SA)",
+        "registrationNumber": "100123463",
+        "country": "MZ",
+        "province": "Tete",
+        "city": "Tete",
+        "address": "Av. 25 de Setembro, 196",
+        "email": "geral@lct.demo.mz",
+        "phone": "+258 21 000 008"
+      },
+      "details": {
+        "title": "Terminal logístico multimodal",
+        "type": "investment",
+        "sector": "Transportes e comunicações",
+        "regime": "Zona Económica Especial",
+        "country": "MZ",
+        "province": "Tete",
+        "city": "Tete",
+        "latitude": -16.16,
+        "longitude": 33.59,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 150000,
+        "mainActivity": "Terminal logístico multimodal",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 12800000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 12800000,
+        "jobs": 320,
+        "proponents": [
+          {
+            "name": "Logística Corredor de Tete, SA",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2024-11-05T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2024-11-05T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2024-11-05T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2024-11-05T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2024-11-05T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2024-11-05T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2024-11-05T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-8",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2024-11-11T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2024-11-23T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2025-01-14T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2024-11-02T08:00:00.000Z",
+      "updatedAt": "2025-01-14T14:00:00.000Z"
+    },
+    {
+      "id": "p-16",
+      "code": "1015",
+      "entityId": "e-2",
+      "status": "approved",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Joana Mabote",
+        "profession": "Director-geral",
+        "company": "Madeiras do Índico, SA",
+        "country": "MZ",
+        "province": "Sofala",
+        "city": "Beira",
+        "address": "Av. 25 de Setembro, 124",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@mdi.demo.mz",
+        "phone": "+258 21 000 002",
+        "mobile": "+258 21 000 002"
+      },
+      "company": {
+        "name": "Madeiras do Índico, SA",
+        "taxId": "400123457",
+        "legalForm": "Sociedade anónima (SA)",
+        "registrationNumber": "100123457",
+        "country": "MZ",
+        "province": "Sofala",
+        "city": "Beira",
+        "address": "Av. 25 de Setembro, 124",
+        "email": "geral@mdi.demo.mz",
+        "phone": "+258 21 000 002"
+      },
+      "details": {
+        "title": "Exportação de madeira processada",
+        "type": "export",
+        "sector": "Indústria transformadora",
+        "regime": "",
+        "country": "MZ",
+        "province": "Sofala",
+        "city": "Beira",
+        "latitude": null,
+        "longitude": null,
+        "landLegalStatus": "",
+        "areaM2": null,
+        "mainActivity": "Exportação de madeira processada",
+        "complementaryActivities": "",
+        "products": "Exportação de madeira processada",
+        "markets": "África do Sul",
+        "investmentAmount": 14000000,
+        "investmentCurrency": "ZAR",
+        "investmentUsd": 769231,
+        "jobs": 45,
+        "proponents": [
+          {
+            "name": "Madeiras do Índico, SA",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2025-02-10T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2025-02-10T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2025-02-10T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2025-02-10T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Catálogo ou ficha técnica dos produtos",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2025-02-10T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2025-02-10T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "u-5",
+          "actor": "Joana Mabote",
+          "note": ""
+        },
+        {
+          "at": "2025-02-11T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2025-02-14T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2025-03-01T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2025-02-07T08:00:00.000Z",
+      "updatedAt": "2025-03-01T14:00:00.000Z"
+    },
+    {
+      "id": "p-17",
+      "code": "1016",
+      "entityId": "e-4",
+      "status": "approved",
+      "assigneeId": "u-2",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de ESL",
+        "profession": "Director-geral",
+        "company": "Energia Solar do Limpopo, SA",
+        "country": "MZ",
+        "province": "Gaza",
+        "city": "Xai-Xai",
+        "address": "Av. 25 de Setembro, 148",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@esl.demo.mz",
+        "phone": "+258 21 000 004",
+        "mobile": "+258 21 000 004"
+      },
+      "company": {
+        "name": "Energia Solar do Limpopo, SA",
+        "taxId": "400123459",
+        "legalForm": "Sociedade anónima (SA)",
+        "registrationNumber": "100123459",
+        "country": "MZ",
+        "province": "Gaza",
+        "city": "Xai-Xai",
+        "address": "Av. 25 de Setembro, 148",
+        "email": "geral@esl.demo.mz",
+        "phone": "+258 21 000 004"
+      },
+      "details": {
+        "title": "Parque eólico da Namaacha",
+        "type": "investment",
+        "sector": "Energia",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Maputo (Província)",
+        "city": "Matola",
+        "latitude": -25.96,
+        "longitude": 32.46,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 900000,
+        "mainActivity": "Parque eólico da Namaacha",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 38000000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 38000000,
+        "jobs": 130,
+        "proponents": [
+          {
+            "name": "Energia Solar do Limpopo, SA",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2025-04-22T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2025-04-22T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2025-04-22T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2025-04-22T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2025-04-22T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2025-04-22T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2025-04-22T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-4",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2025-04-29T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2025-05-14T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2025-06-03T14:00:00.000Z",
+          "type": "changes_requested",
+          "status": "changes_requested",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Ver comentários nos campos assinalados."
+        },
+        {
+          "at": "2025-07-03T14:00:00.000Z",
+          "type": "resubmitted",
+          "status": "in_review",
+          "actorId": "x-e-4",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2025-07-28T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado após correcções."
+        }
+      ],
+      "createdAt": "2025-04-19T08:00:00.000Z",
+      "updatedAt": "2025-07-28T14:00:00.000Z"
+    },
+    {
+      "id": "p-18",
+      "code": "1017",
+      "entityId": "e-6",
+      "status": "approved",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de CMB",
+        "profession": "Director-geral",
+        "company": "Construtora Monte Binga, Lda",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "address": "Av. 25 de Setembro, 172",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@cmb.demo.mz",
+        "phone": "+258 21 000 006",
+        "mobile": "+258 21 000 006"
+      },
+      "company": {
+        "name": "Construtora Monte Binga, Lda",
+        "taxId": "400123461",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123461",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "address": "Av. 25 de Setembro, 172",
+        "email": "geral@cmb.demo.mz",
+        "phone": "+258 21 000 006"
+      },
+      "details": {
+        "title": "Condomínio de habitação acessível",
+        "type": "investment",
+        "sector": "Construção e obras públicas",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Maputo (Cidade)",
+        "city": "Maputo",
+        "latitude": -25.97,
+        "longitude": 32.57,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 20000,
+        "mainActivity": "Condomínio de habitação acessível",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 9700000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 9700000,
+        "jobs": 260,
+        "proponents": [
+          {
+            "name": "Construtora Monte Binga, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2025-08-18T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2025-08-18T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2025-08-18T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2025-08-18T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2025-08-18T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2025-08-18T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2025-08-18T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-6",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2025-08-20T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2025-08-25T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2025-09-22T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2025-08-15T08:00:00.000Z",
+      "updatedAt": "2025-09-22T14:00:00.000Z"
+    },
+    {
+      "id": "p-19",
+      "code": "1018",
+      "entityId": "e-5",
+      "status": "approved",
+      "assigneeId": "u-2",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de PBZ",
+        "profession": "Director-geral",
+        "company": "Pescas Bazaruto, Lda",
+        "country": "MZ",
+        "province": "Inhambane",
+        "city": "Vilankulo",
+        "address": "Av. 25 de Setembro, 160",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@pbz.demo.mz",
+        "phone": "+258 21 000 005",
+        "mobile": "+258 21 000 005"
+      },
+      "company": {
+        "name": "Pescas Bazaruto, Lda",
+        "taxId": "400123460",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123460",
+        "country": "MZ",
+        "province": "Inhambane",
+        "city": "Vilankulo",
+        "address": "Av. 25 de Setembro, 160",
+        "email": "geral@pbz.demo.mz",
+        "phone": "+258 21 000 005"
+      },
+      "details": {
+        "title": "Exportação de camarão congelado",
+        "type": "export",
+        "sector": "Pescas e aquacultura",
+        "regime": "",
+        "country": "MZ",
+        "province": "Zambézia",
+        "city": "Quelimane",
+        "latitude": null,
+        "longitude": null,
+        "landLegalStatus": "",
+        "areaM2": null,
+        "mainActivity": "Exportação de camarão congelado",
+        "complementaryActivities": "",
+        "products": "Exportação de camarão congelado",
+        "markets": "Portugal, Espanha",
+        "investmentAmount": 2100000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 2100000,
+        "jobs": 90,
+        "proponents": [
+          {
+            "name": "Pescas Bazaruto, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2025-10-06T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2025-10-06T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2025-10-06T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2025-10-06T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Catálogo ou ficha técnica dos produtos",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2025-10-06T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2025-10-06T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-5",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2025-10-09T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2025-10-15T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2025-11-04T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2025-10-03T08:00:00.000Z",
+      "updatedAt": "2025-11-04T14:00:00.000Z"
+    },
+    {
+      "id": "p-20",
+      "code": "1019",
+      "entityId": "e-7",
+      "status": "approved",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de TLN",
+        "profession": "Director-geral",
+        "company": "Turismo Lago Niassa, Lda",
+        "country": "MZ",
+        "province": "Niassa",
+        "city": "Lichinga",
+        "address": "Av. 25 de Setembro, 184",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@tln.demo.mz",
+        "phone": "+258 21 000 007",
+        "mobile": "+258 21 000 007"
+      },
+      "company": {
+        "name": "Turismo Lago Niassa, Lda",
+        "taxId": "400123462",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123462",
+        "country": "MZ",
+        "province": "Niassa",
+        "city": "Lichinga",
+        "address": "Av. 25 de Setembro, 184",
+        "email": "geral@tln.demo.mz",
+        "phone": "+258 21 000 007"
+      },
+      "details": {
+        "title": "Resort de praia em Pemba",
+        "type": "investment",
+        "sector": "Turismo e hotelaria",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Cabo Delgado",
+        "city": "Pemba",
+        "latitude": -12.97,
+        "longitude": 40.52,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 85000,
+        "mainActivity": "Resort de praia em Pemba",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 16400000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 16400000,
+        "jobs": 180,
+        "proponents": [
+          {
+            "name": "Turismo Lago Niassa, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-01-19T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2026-01-19T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2026-01-19T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-01-19T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2026-01-19T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2026-01-19T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-01-19T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-7",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2026-01-23T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2026-01-31T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2026-03-07T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2026-01-16T08:00:00.000Z",
+      "updatedAt": "2026-03-07T14:00:00.000Z"
+    },
+    {
+      "id": "p-21",
+      "code": "1020",
+      "entityId": "e-3",
+      "status": "approved",
+      "assigneeId": "u-2",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de CNE",
+        "profession": "Director-geral",
+        "company": "Caju Norte Exportações, Lda",
+        "country": "MZ",
+        "province": "Nampula",
+        "city": "Nacala",
+        "address": "Av. 25 de Setembro, 136",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@cne.demo.mz",
+        "phone": "+258 21 000 003",
+        "mobile": "+258 21 000 003"
+      },
+      "company": {
+        "name": "Caju Norte Exportações, Lda",
+        "taxId": "400123458",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123458",
+        "country": "MZ",
+        "province": "Nampula",
+        "city": "Nacala",
+        "address": "Av. 25 de Setembro, 136",
+        "email": "geral@cne.demo.mz",
+        "phone": "+258 21 000 003"
+      },
+      "details": {
+        "title": "Unidade de descasque de caju em Angoche",
+        "type": "investment",
+        "sector": "Agricultura e agro-indústria",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Nampula",
+        "city": "Nacala",
+        "latitude": -14.54,
+        "longitude": 40.67,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 20000,
+        "mainActivity": "Unidade de descasque de caju em Angoche",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 2900000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 2900000,
+        "jobs": 400,
+        "proponents": [
+          {
+            "name": "Caju Norte Exportações, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-03-09T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2026-03-09T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2026-03-09T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-03-09T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2026-03-09T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2026-03-09T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-03-09T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-3",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2026-03-11T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2026-03-16T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2026-03-23T14:00:00.000Z",
+          "type": "changes_requested",
+          "status": "changes_requested",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Ver comentários nos campos assinalados."
+        },
+        {
+          "at": "2026-04-06T14:00:00.000Z",
+          "type": "resubmitted",
+          "status": "in_review",
+          "actorId": "x-e-3",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2026-04-15T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado após correcções."
+        }
+      ],
+      "createdAt": "2026-03-06T08:00:00.000Z",
+      "updatedAt": "2026-04-15T14:00:00.000Z"
+    },
+    {
+      "id": "p-22",
+      "code": "1021",
+      "entityId": "e-8",
+      "status": "rejected",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de LCT",
+        "profession": "Director-geral",
+        "company": "Logística Corredor de Tete, SA",
+        "country": "MZ",
+        "province": "Tete",
+        "city": "Tete",
+        "address": "Av. 25 de Setembro, 196",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@lct.demo.mz",
+        "phone": "+258 21 000 008",
+        "mobile": "+258 21 000 008"
+      },
+      "company": {
+        "name": "Logística Corredor de Tete, SA",
+        "taxId": "400123463",
+        "legalForm": "Sociedade anónima (SA)",
+        "registrationNumber": "100123463",
+        "country": "MZ",
+        "province": "Tete",
+        "city": "Tete",
+        "address": "Av. 25 de Setembro, 196",
+        "email": "geral@lct.demo.mz",
+        "phone": "+258 21 000 008"
+      },
+      "details": {
+        "title": "Aquisição de serviços de manutenção de frota",
+        "type": "purchase",
+        "sector": "Transportes e comunicações",
+        "regime": "",
+        "country": "MZ",
+        "province": "Tete",
+        "city": "Tete",
+        "latitude": null,
+        "longitude": null,
+        "landLegalStatus": "",
+        "areaM2": null,
+        "mainActivity": "Aquisição de serviços de manutenção de frota",
+        "complementaryActivities": "",
+        "products": "Aquisição de serviços de manutenção de frota",
+        "markets": "",
+        "investmentAmount": 260000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 260000,
+        "jobs": 0,
+        "proponents": [
+          {
+            "name": "Logística Corredor de Tete, SA",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-05-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2026-05-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2026-05-04T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-05-04T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-05-04T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-8",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2026-05-06T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2026-05-10T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2026-05-16T14:00:00.000Z",
+          "type": "rejected",
+          "status": "rejected",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Pedido fora do âmbito do apoio à compra."
+        }
+      ],
+      "createdAt": "2026-05-01T08:00:00.000Z",
+      "updatedAt": "2026-05-16T14:00:00.000Z"
+    },
+    {
+      "id": "p-23",
+      "code": "1022",
+      "entityId": "e-2",
+      "status": "approved",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Joana Mabote",
+        "profession": "Director-geral",
+        "company": "Madeiras do Índico, SA",
+        "country": "MZ",
+        "province": "Sofala",
+        "city": "Beira",
+        "address": "Av. 25 de Setembro, 124",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@mdi.demo.mz",
+        "phone": "+258 21 000 002",
+        "mobile": "+258 21 000 002"
+      },
+      "company": {
+        "name": "Madeiras do Índico, SA",
+        "taxId": "400123457",
+        "legalForm": "Sociedade anónima (SA)",
+        "registrationNumber": "100123457",
+        "country": "MZ",
+        "province": "Sofala",
+        "city": "Beira",
+        "address": "Av. 25 de Setembro, 124",
+        "email": "geral@mdi.demo.mz",
+        "phone": "+258 21 000 002"
+      },
+      "details": {
+        "title": "Fábrica de contraplacado",
+        "type": "investment",
+        "sector": "Indústria transformadora",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Zambézia",
+        "city": "Quelimane",
+        "latitude": -17.88,
+        "longitude": 36.89,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 20000,
+        "mainActivity": "Fábrica de contraplacado",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 6100000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 6100000,
+        "jobs": 155,
+        "proponents": [
+          {
+            "name": "Madeiras do Índico, SA",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-07-13T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2026-07-13T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2026-07-13T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-07-13T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2026-07-13T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2026-07-13T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-07-13T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "u-5",
+          "actor": "Joana Mabote",
+          "note": ""
+        },
+        {
+          "at": "2026-07-16T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2026-07-21T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        },
+        {
+          "at": "2026-08-21T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2026-07-10T08:00:00.000Z",
+      "updatedAt": "2026-08-21T14:00:00.000Z"
+    },
+    {
+      "id": "p-24",
+      "code": "1023",
+      "entityId": "e-4",
+      "status": "approved",
+      "assigneeId": "u-2",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de ESL",
+        "profession": "Director-geral",
+        "company": "Energia Solar do Limpopo, SA",
+        "country": "MZ",
+        "province": "Gaza",
+        "city": "Xai-Xai",
+        "address": "Av. 25 de Setembro, 148",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@esl.demo.mz",
+        "phone": "+258 21 000 004",
+        "mobile": "+258 21 000 004"
+      },
+      "company": {
+        "name": "Energia Solar do Limpopo, SA",
+        "taxId": "400123459",
+        "legalForm": "Sociedade anónima (SA)",
+        "registrationNumber": "100123459",
+        "country": "MZ",
+        "province": "Gaza",
+        "city": "Xai-Xai",
+        "address": "Av. 25 de Setembro, 148",
+        "email": "geral@esl.demo.mz",
+        "phone": "+258 21 000 004"
+      },
+      "details": {
+        "title": "Mini-rede solar para comunidades rurais",
+        "type": "investment",
+        "sector": "Energia",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Inhambane",
+        "city": "Vilankulo",
+        "latitude": -22,
+        "longitude": 35.32,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 30000,
+        "mainActivity": "Mini-rede solar para comunidades rurais",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 1800000,
+        "investmentCurrency": "EUR",
+        "investmentUsd": 1956522,
+        "jobs": 40,
+        "proponents": [
+          {
+            "name": "Energia Solar do Limpopo, SA",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-09-01T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2026-09-01T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2026-09-01T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-09-01T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2026-09-01T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2026-09-01T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-09-01T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-4",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2026-09-06T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Amélia Macuácua"
+        },
+        {
+          "at": "2026-09-15T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": ""
+        },
+        {
+          "at": "2026-10-29T14:00:00.000Z",
+          "type": "approved",
+          "status": "approved",
+          "actorId": "u-2",
+          "actor": "Amélia Macuácua",
+          "note": "Aprovado."
+        }
+      ],
+      "createdAt": "2026-08-29T08:00:00.000Z",
+      "updatedAt": "2026-10-29T14:00:00.000Z"
+    },
+    {
+      "id": "p-25",
+      "code": "1024",
+      "entityId": "e-6",
+      "status": "in_review",
+      "assigneeId": "u-7",
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de CMB",
+        "profession": "Director-geral",
+        "company": "Construtora Monte Binga, Lda",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "address": "Av. 25 de Setembro, 172",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@cmb.demo.mz",
+        "phone": "+258 21 000 006",
+        "mobile": "+258 21 000 006"
+      },
+      "company": {
+        "name": "Construtora Monte Binga, Lda",
+        "taxId": "400123461",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123461",
+        "country": "MZ",
+        "province": "Manica",
+        "city": "Chimoio",
+        "address": "Av. 25 de Setembro, 172",
+        "email": "geral@cmb.demo.mz",
+        "phone": "+258 21 000 006"
+      },
+      "details": {
+        "title": "Pedreira e britagem de inertes",
+        "type": "investment",
+        "sector": "Construção e obras públicas",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Cabo Delgado",
+        "city": "Pemba",
+        "latitude": -12.97,
+        "longitude": 40.52,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 20000,
+        "mainActivity": "Pedreira e britagem de inertes",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 4300000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 4300000,
+        "jobs": 95,
+        "proponents": [
+          {
+            "name": "Construtora Monte Binga, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-26T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-26T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-26T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-26T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-26T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2026-10-26T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-10-26T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-6",
+          "actor": "Representante",
+          "note": ""
+        },
+        {
+          "at": "2026-10-29T10:00:00.000Z",
+          "type": "assigned",
+          "status": "pending",
+          "actorId": "u-6",
+          "actor": "Carlos Nhantumbo",
+          "note": "Helena Sitoe"
+        },
+        {
+          "at": "2026-11-04T14:00:00.000Z",
+          "type": "review_started",
+          "status": "in_review",
+          "actorId": "u-7",
+          "actor": "Helena Sitoe",
+          "note": ""
+        }
+      ],
+      "createdAt": "2026-10-23T08:00:00.000Z",
+      "updatedAt": "2026-11-04T14:00:00.000Z"
+    },
+    {
+      "id": "p-26",
+      "code": "1025",
+      "entityId": "e-5",
+      "status": "pending",
+      "assigneeId": null,
+      "step": 4,
+      "representative": {
+        "fullName": "Representante de PBZ",
+        "profession": "Director-geral",
+        "company": "Pescas Bazaruto, Lda",
+        "country": "MZ",
+        "province": "Inhambane",
+        "city": "Vilankulo",
+        "address": "Av. 25 de Setembro, 160",
+        "number": "",
+        "neighbourhood": "",
+        "email": "geral@pbz.demo.mz",
+        "phone": "+258 21 000 005",
+        "mobile": "+258 21 000 005"
+      },
+      "company": {
+        "name": "Pescas Bazaruto, Lda",
+        "taxId": "400123460",
+        "legalForm": "Sociedade por quotas (Lda)",
+        "registrationNumber": "100123460",
+        "country": "MZ",
+        "province": "Inhambane",
+        "city": "Vilankulo",
+        "address": "Av. 25 de Setembro, 160",
+        "email": "geral@pbz.demo.mz",
+        "phone": "+258 21 000 005"
+      },
+      "details": {
+        "title": "Aquacultura de tilápia",
+        "type": "investment",
+        "sector": "Pescas e aquacultura",
+        "regime": "Regime geral",
+        "country": "MZ",
+        "province": "Sofala",
+        "city": "Beira",
+        "latitude": -19.84,
+        "longitude": 34.84,
+        "landLegalStatus": "DUAT definitivo",
+        "areaM2": 20000,
+        "mainActivity": "Aquacultura de tilápia",
+        "complementaryActivities": "",
+        "products": "",
+        "markets": "",
+        "investmentAmount": 1500000,
+        "investmentCurrency": "USD",
+        "investmentUsd": 1500000,
+        "jobs": 55,
+        "proponents": [
+          {
+            "name": "Pescas Bazaruto, Lda",
+            "nationality": "MZ",
+            "sharePct": 100
+          }
+        ]
+      },
+      "documents": [
+        {
+          "category": "Documento de identificação ou passaporte de cada sócio",
+          "file": {
+            "name": "documento-1.pdf",
+            "size": 317055,
+            "type": "application/pdf",
+            "uploadedAt": "2026-12-03T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)",
+          "file": {
+            "name": "documento-2.pdf",
+            "size": 318079,
+            "type": "application/pdf",
+            "uploadedAt": "2026-12-03T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Referências bancárias e prova de capacidade financeira",
+          "file": {
+            "name": "documento-3.pdf",
+            "size": 319103,
+            "type": "application/pdf",
+            "uploadedAt": "2026-12-03T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Contas e relatório anual do último exercício",
+          "file": {
+            "name": "documento-4.pdf",
+            "size": 320127,
+            "type": "application/pdf",
+            "uploadedAt": "2026-12-03T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Estudo de viabilidade ou plano de negócios",
+          "file": {
+            "name": "documento-5.pdf",
+            "size": 321151,
+            "type": "application/pdf",
+            "uploadedAt": "2026-12-03T08:00:00.000Z"
+          }
+        },
+        {
+          "category": "Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento",
+          "file": {
+            "name": "documento-6.pdf",
+            "size": 322175,
+            "type": "application/pdf",
+            "uploadedAt": "2026-12-03T08:00:00.000Z"
+          }
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-03T08:00:00.000Z",
+          "type": "submitted",
+          "status": "pending",
+          "actorId": "x-e-5",
+          "actor": "Representante",
+          "note": ""
+        }
+      ],
+      "createdAt": "2026-11-30T08:00:00.000Z",
+      "updatedAt": "2026-12-03T08:00:00.000Z"
     }
   ],
   "declarations": [
@@ -1065,6 +4199,8 @@
       "projectId": "p-1",
       "year": 2021,
       "stage": "Em implementação",
+      "realisedAmount": 1100000,
+      "realisedCurrency": "USD",
       "realisedUsd": 1100000,
       "jobsCreated": 40,
       "notes": "",
@@ -1076,6 +4212,8 @@
       "projectId": "p-1",
       "year": 2022,
       "stage": "Em implementação",
+      "realisedAmount": 1900000,
+      "realisedCurrency": "USD",
       "realisedUsd": 1900000,
       "jobsCreated": 110,
       "notes": "",
@@ -1087,6 +4225,8 @@
       "projectId": "p-1",
       "year": 2023,
       "stage": "Em operação",
+      "realisedAmount": 900000,
+      "realisedCurrency": "USD",
       "realisedUsd": 900000,
       "jobsCreated": 170,
       "notes": "",
@@ -1098,6 +4238,8 @@
       "projectId": "p-2",
       "year": 2023,
       "stage": "Em implementação",
+      "realisedAmount": 600000,
+      "realisedCurrency": "USD",
       "realisedUsd": 600000,
       "jobsCreated": 20,
       "notes": "",
@@ -1109,6 +4251,8 @@
       "projectId": "p-2",
       "year": 2024,
       "stage": "Em implementação",
+      "realisedAmount": 1400000,
+      "realisedCurrency": "USD",
       "realisedUsd": 1400000,
       "jobsCreated": 70,
       "notes": "",
@@ -1120,6 +4264,8 @@
       "projectId": "p-2",
       "year": 2025,
       "stage": "Em operação",
+      "realisedAmount": 550000,
+      "realisedCurrency": "USD",
       "realisedUsd": 550000,
       "jobsCreated": 92,
       "notes": "",
@@ -1131,10 +4277,164 @@
       "projectId": "p-3",
       "year": 2025,
       "stage": "Em operação",
+      "realisedAmount": 620000,
+      "realisedCurrency": "USD",
       "realisedUsd": 620000,
       "jobsCreated": 18,
       "notes": "",
       "createdAt": "2026-03-10T09:00:00.000Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m-1",
+      "projectId": "p-8",
+      "authorId": "u-7",
+      "authorName": "Helena Sitoe",
+      "authorRole": "staff",
+      "body": "Indique os países de destino em vez da região: a análise de mercado é feita por país.",
+      "anchor": {
+        "kind": "field",
+        "key": "details.markets"
+      },
+      "resolved": false,
+      "readBy": [
+        "u-7"
+      ],
+      "createdAt": "2026-11-25T13:40:00.000Z"
+    },
+    {
+      "id": "m-2",
+      "projectId": "p-8",
+      "authorId": "u-7",
+      "authorName": "Helena Sitoe",
+      "authorRole": "staff",
+      "body": "O catálogo enviado é de 2023. Envie a versão actual, com as fichas técnicas dos três produtos.",
+      "anchor": {
+        "kind": "document",
+        "key": "Catálogo ou ficha técnica dos produtos"
+      },
+      "resolved": false,
+      "readBy": [
+        "u-7"
+      ],
+      "createdAt": "2026-11-25T13:48:00.000Z"
+    },
+    {
+      "id": "m-3",
+      "projectId": "p-8",
+      "authorId": "u-7",
+      "authorName": "Helena Sitoe",
+      "authorRole": "staff",
+      "body": "Bom dia. Deixei dois comentários no projecto. Depois de corrigir, reenvie e retomo a análise de imediato.",
+      "anchor": null,
+      "resolved": false,
+      "readBy": [
+        "u-7"
+      ],
+      "createdAt": "2026-11-25T14:00:00.000Z"
+    },
+    {
+      "id": "m-4",
+      "projectId": "p-5",
+      "authorId": "u-2",
+      "authorName": "Amélia Macuácua",
+      "authorRole": "staff",
+      "body": "A área indicada parece pequena para uma central de frio com esta capacidade. Pode confirmar o valor?",
+      "anchor": {
+        "kind": "field",
+        "key": "details.areaM2"
+      },
+      "resolved": false,
+      "readBy": [
+        "u-2",
+        "u-1"
+      ],
+      "createdAt": "2026-11-10T09:30:00.000Z"
+    },
+    {
+      "id": "m-5",
+      "projectId": "p-5",
+      "authorId": "u-1",
+      "authorName": "Francisco Alencar",
+      "authorRole": "investor",
+      "body": "Confirmo: são 12 000 m², a central ocupa dois pisos.",
+      "anchor": {
+        "kind": "field",
+        "key": "details.areaM2"
+      },
+      "resolved": false,
+      "readBy": [
+        "u-1",
+        "u-2"
+      ],
+      "createdAt": "2026-11-11T15:10:00.000Z"
+    },
+    {
+      "id": "m-6",
+      "projectId": "p-5",
+      "authorId": "u-1",
+      "authorName": "Francisco Alencar",
+      "authorRole": "investor",
+      "body": "Bom dia. Há previsão de data para a conclusão da análise? Temos um financiador à espera da decisão.",
+      "anchor": null,
+      "resolved": false,
+      "readBy": [
+        "u-1",
+        "u-2"
+      ],
+      "createdAt": "2026-11-12T08:20:00.000Z"
+    },
+    {
+      "id": "m-7",
+      "projectId": "p-5",
+      "authorId": "u-2",
+      "authorName": "Amélia Macuácua",
+      "authorRole": "staff",
+      "body": "Bom dia. Falta apenas o parecer sectorial; conto ter a análise concluída até ao fim do mês.",
+      "anchor": null,
+      "resolved": false,
+      "readBy": [
+        "u-2",
+        "u-1"
+      ],
+      "createdAt": "2026-11-12T11:05:00.000Z"
+    },
+    {
+      "id": "m-8",
+      "projectId": "p-2",
+      "authorId": "u-7",
+      "authorName": "Helena Sitoe",
+      "authorRole": "staff",
+      "body": "Falta detalhar a origem do financiamento (capitais próprios e empréstimo).",
+      "anchor": {
+        "kind": "field",
+        "key": "details.investmentAmount"
+      },
+      "resolved": true,
+      "readBy": [
+        "u-7",
+        "u-1"
+      ],
+      "createdAt": "2023-06-06T14:00:00.000Z"
+    },
+    {
+      "id": "m-9",
+      "projectId": "p-2",
+      "authorId": "u-1",
+      "authorName": "Francisco Alencar",
+      "authorRole": "investor",
+      "body": "60% capitais próprios e 40% empréstimo bancário; juntei a carta do banco às referências bancárias.",
+      "anchor": {
+        "kind": "field",
+        "key": "details.investmentAmount"
+      },
+      "resolved": true,
+      "readBy": [
+        "u-1",
+        "u-7"
+      ],
+      "createdAt": "2023-06-15T10:00:00.000Z"
     }
   ],
   "news": [
@@ -1342,9 +4642,168 @@
       }
     }
   ],
+  "library": [
+    {
+      "id": "lib-1",
+      "category": "law",
+      "title": {
+        "pt": "Lei n.º 8/2023 — Lei de Investimento Privado",
+        "en": "Law no. 8/2023 — Private Investment Law"
+      },
+      "description": {
+        "pt": "Quadro legal do investimento privado em Moçambique: garantias, incentivos e obrigações do investidor.",
+        "en": "Legal framework for private investment in Mozambique: guarantees, incentives and investor obligations."
+      },
+      "year": 2023,
+      "file": {
+        "name": "lib-1.pdf",
+        "size": 480000,
+        "type": "application/pdf",
+        "uploadedAt": "2026-06-01T09:00:00.000Z"
+      },
+      "url": ""
+    },
+    {
+      "id": "lib-2",
+      "category": "law",
+      "title": {
+        "pt": "Lei n.º 4/2009 — Código dos Benefícios Fiscais",
+        "en": "Law no. 4/2009 — Code of Fiscal Benefits"
+      },
+      "description": {
+        "pt": "Benefícios fiscais e aduaneiros aplicáveis aos projectos de investimento.",
+        "en": "Tax and customs benefits available to investment projects."
+      },
+      "year": 2009,
+      "file": {
+        "name": "lib-2.pdf",
+        "size": 480000,
+        "type": "application/pdf",
+        "uploadedAt": "2026-06-01T09:00:00.000Z"
+      },
+      "url": ""
+    },
+    {
+      "id": "lib-3",
+      "category": "regulation",
+      "title": {
+        "pt": "Decreto n.º 8/2024 — Regulamento da Lei de Investimento Privado",
+        "en": "Decree no. 8/2024 — Regulation of the Private Investment Law"
+      },
+      "description": {
+        "pt": "Procedimentos de registo, aprovação e acompanhamento dos projectos de investimento.",
+        "en": "Procedures for registering, approving and monitoring investment projects."
+      },
+      "year": 2024,
+      "file": {
+        "name": "lib-3.pdf",
+        "size": 480000,
+        "type": "application/pdf",
+        "uploadedAt": "2026-06-01T09:00:00.000Z"
+      },
+      "url": ""
+    },
+    {
+      "id": "lib-4",
+      "category": "guide",
+      "title": {
+        "pt": "Guia do investidor",
+        "en": "Investor guide"
+      },
+      "description": {
+        "pt": "Passos para investir em Moçambique, do registo da entidade à implementação do projecto.",
+        "en": "Steps to invest in Mozambique, from registering the entity to implementing the project."
+      },
+      "year": 2026,
+      "file": {
+        "name": "lib-4.pdf",
+        "size": 480000,
+        "type": "application/pdf",
+        "uploadedAt": "2026-06-01T09:00:00.000Z"
+      },
+      "url": ""
+    },
+    {
+      "id": "lib-5",
+      "category": "guide",
+      "title": {
+        "pt": "Guia de submissão de projectos no portal",
+        "en": "Guide to submitting projects on the portal"
+      },
+      "description": {
+        "pt": "Como preencher cada passo da submissão e que documentos preparar.",
+        "en": "How to complete each submission step and which documents to prepare."
+      },
+      "year": 2026,
+      "file": {
+        "name": "lib-5.pdf",
+        "size": 480000,
+        "type": "application/pdf",
+        "uploadedAt": "2026-06-01T09:00:00.000Z"
+      },
+      "url": ""
+    },
+    {
+      "id": "lib-6",
+      "category": "form",
+      "title": {
+        "pt": "Modelo de declaração anual de investimento",
+        "en": "Annual investment declaration template"
+      },
+      "description": {
+        "pt": "Modelo para preparar os dados da declaração anual antes de a entregar no portal.",
+        "en": "Template to prepare the annual declaration figures before filing on the portal."
+      },
+      "year": 2026,
+      "file": {
+        "name": "lib-6.pdf",
+        "size": 480000,
+        "type": "application/pdf",
+        "uploadedAt": "2026-06-01T09:00:00.000Z"
+      },
+      "url": ""
+    }
+  ],
+  "rates": [
+    {
+      "currency": "USD",
+      "perUsd": 1,
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "currency": "MZN",
+      "perUsd": 63.9,
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "currency": "EUR",
+      "perUsd": 0.92,
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "currency": "ZAR",
+      "perUsd": 18.2,
+      "updatedAt": "2026-12-01T08:00:00.000Z"
+    }
+  ],
   "notifications": [
     {
       "id": "nt-1",
+      "userId": "u-1",
+      "title": {
+        "pt": "Projecto 1007: correcções pedidas",
+        "en": "Project 1007: changes requested"
+      },
+      "body": {
+        "pt": "Há dois pontos a corrigir; veja os comentários.",
+        "en": "Há dois pontos a corrigir; veja os comentários."
+      },
+      "link": "/investimentos/p-8",
+      "read": false,
+      "createdAt": "2026-11-25T14:00:00.000Z"
+    },
+    {
+      "id": "nt-2",
       "userId": "u-1",
       "title": {
         "pt": "Projecto 1005: em análise",
@@ -1355,30 +4814,30 @@
         "en": "Central de frio e armazenagem de hortícolas"
       },
       "link": "/investimentos/p-5",
-      "read": false,
-      "createdAt": "2026-11-04T10:00:00.000Z"
-    },
-    {
-      "id": "nt-2",
-      "userId": "u-1",
-      "title": {
-        "pt": "Projecto 1004: rejeitado",
-        "en": "Project 1004: rejected"
-      },
-      "body": {
-        "pt": "Faltam as referências bancárias da empresa compradora.",
-        "en": "Bank references for the purchasing company are missing."
-      },
-      "link": "/investimentos/p-4",
       "read": true,
-      "createdAt": "2025-07-01T14:00:00.000Z"
+      "createdAt": "2026-11-04T14:00:00.000Z"
     },
     {
       "id": "nt-3",
-      "userId": "u-2",
+      "userId": "u-6",
       "title": {
-        "pt": "Novo projecto submetido",
-        "en": "New project submitted"
+        "pt": "Novo projecto por atribuir",
+        "en": "New project to assign"
+      },
+      "body": {
+        "pt": "Aquacultura de tilápia (Pescas Bazaruto, Lda)",
+        "en": "Aquacultura de tilápia (Pescas Bazaruto, Lda)"
+      },
+      "link": "/admin/projectos/p-26",
+      "read": false,
+      "createdAt": "2026-12-03T08:00:00.000Z"
+    },
+    {
+      "id": "nt-4",
+      "userId": "u-6",
+      "title": {
+        "pt": "Novo projecto por atribuir",
+        "en": "New project to assign"
       },
       "body": {
         "pt": "Exportação de óleo de girassol para a África do Sul (Zambeze Agro-Indústria, Lda)",
@@ -1389,7 +4848,22 @@
       "createdAt": "2026-11-28T08:00:00.000Z"
     },
     {
-      "id": "nt-4",
+      "id": "nt-5",
+      "userId": "u-7",
+      "title": {
+        "pt": "Projecto atribuído: 1024",
+        "en": "Project assigned: 1024"
+      },
+      "body": {
+        "pt": "Pedreira e britagem de inertes",
+        "en": "Pedreira e britagem de inertes"
+      },
+      "link": "/admin/projectos/p-25",
+      "read": false,
+      "createdAt": "2026-10-29T10:00:00.000Z"
+    },
+    {
+      "id": "nt-6",
       "userId": "u-2",
       "title": {
         "pt": "Novo registo de entidade",
@@ -1401,7 +4875,22 @@
       },
       "link": "/admin/entidades",
       "read": false,
-      "createdAt": "2026-12-05T15:10:00.000Z"
+      "createdAt": "2026-11-30T09:00:00.000Z"
+    },
+    {
+      "id": "nt-7",
+      "userId": "u-6",
+      "title": {
+        "pt": "Novo registo de entidade",
+        "en": "New entity registration"
+      },
+      "body": {
+        "pt": "Atlantic Trade Partners aguarda aprovação.",
+        "en": "Atlantic Trade Partners is awaiting approval."
+      },
+      "link": "/admin/entidades",
+      "read": false,
+      "createdAt": "2026-11-30T09:00:00.000Z"
     }
   ]
 }

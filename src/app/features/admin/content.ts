@@ -1,15 +1,18 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ContentRepository } from '../../core/data/repositories';
+import { Session } from '../../core/auth/session';
+import { LIBRARY_CATEGORIES, LIBRARY_CATEGORY_LABEL, SHOW_NEWS_AND_EVENTS } from '../../core/catalog';
+import { toFileRef } from '../../core/data/mock/mock-repositories';
+import { ContentRepository, DataError } from '../../core/data/repositories';
 import { I18N_PIPES, I18n } from '../../core/i18n/i18n';
-import { EventItem, NewsItem } from '../../core/models';
+import { Currency, EventItem, FileRef, LibraryCategory, LibraryDocument, NewsItem } from '../../core/models';
 import { load } from '../../shared/load';
-import { Field, Loading, PageHeader } from '../../shared/ui';
+import { Field, FileInput, Loading, PageHeader } from '../../shared/ui';
 
-/** News and events shown on the investor dashboard, edited in both languages. */
+/** Managed content: news and events of the dashboard, the document library and the exchange rates. */
 @Component({
   selector: 'app-admin-content',
-  imports: [ReactiveFormsModule, Field, Loading, PageHeader, ...I18N_PIPES],
+  imports: [ReactiveFormsModule, Field, FileInput, Loading, PageHeader, ...I18N_PIPES],
   templateUrl: './content.html',
   styles: `
     .list {
@@ -37,6 +40,16 @@ import { Field, Loading, PageHeader } from '../../shared/ui';
       max-width: 800px;
       margin: 8px 0 24px;
     }
+    .rate {
+      max-width: 140px;
+    }
+    .rates-note {
+      max-width: 760px;
+      margin-bottom: 8px;
+    }
+    .notice {
+      margin-top: 16px;
+    }
   `,
 })
 export class AdminContent {
@@ -44,10 +57,29 @@ export class AdminContent {
   private readonly i18n = inject(I18n);
   private readonly fb = inject(FormBuilder).nonNullable;
 
+  protected readonly showNewsAndEvents = SHOW_NEWS_AND_EVENTS;
   protected readonly news = load(() => this.repo.news());
   protected readonly events = load(() => this.repo.events());
   /** Which form is open, if any. */
-  protected readonly editing = signal<'news' | 'event' | null>(null);
+  protected readonly editing = signal<'news' | 'event' | 'library' | null>(null);
+  protected readonly session = inject(Session);
+  protected readonly library = load(() => this.repo.library());
+  protected readonly rates = load(() => this.repo.rates());
+  protected readonly categories = LIBRARY_CATEGORIES;
+  protected readonly categoryLabel = LIBRARY_CATEGORY_LABEL;
+  protected readonly libraryFile = signal<FileRef | null>(null);
+  protected readonly libraryError = signal('');
+
+  protected readonly libraryForm = this.fb.group({
+    id: [''],
+    category: ['law' as LibraryCategory, Validators.required],
+    year: [new Date().getFullYear(), [Validators.required, Validators.min(1975)]],
+    titlePt: ['', Validators.required],
+    titleEn: ['', Validators.required],
+    descriptionPt: ['', Validators.required],
+    descriptionEn: ['', Validators.required],
+    url: [''],
+  });
   protected readonly busy = signal(false);
 
   protected readonly newsForm = this.fb.group({
@@ -135,6 +167,68 @@ export class AdminContent {
     if (!this.confirmDelete(item.title.pt)) return;
     await this.repo.deleteEvent(item.id);
     await this.events.reload();
+  }
+
+  protected editLibrary(item?: LibraryDocument): void {
+    this.libraryForm.reset({
+      id: item?.id ?? '',
+      category: item?.category ?? 'law',
+      year: item?.year ?? new Date().getFullYear(),
+      titlePt: item?.title.pt ?? '',
+      titleEn: item?.title.en ?? '',
+      descriptionPt: item?.description.pt ?? '',
+      descriptionEn: item?.description.en ?? '',
+      url: item?.url ?? '',
+    });
+    this.libraryFile.set(item?.file ?? null);
+    this.libraryError.set('');
+    this.editing.set('library');
+  }
+
+  protected pickLibraryFile(file: File): void {
+    // As with project documents, the demo keeps only the file's metadata.
+    this.libraryFile.set(toFileRef(file));
+  }
+
+  protected async saveLibrary(): Promise<void> {
+    this.libraryForm.markAllAsTouched();
+    if (this.libraryForm.invalid) return;
+    const v = this.libraryForm.getRawValue();
+    if (!this.libraryFile() && !v.url.trim()) {
+      this.libraryError.set('Carregue o ficheiro ou indique a ligação para a fonte oficial.');
+      return;
+    }
+    await this.run(async () => {
+      await this.repo.saveLibraryDocument({
+        id: v.id || undefined,
+        category: v.category,
+        year: v.year,
+        title: { pt: v.titlePt, en: v.titleEn },
+        description: { pt: v.descriptionPt, en: v.descriptionEn },
+        file: this.libraryFile(),
+        url: v.url.trim(),
+      });
+      await this.library.reload();
+    });
+  }
+
+  protected async removeLibrary(item: LibraryDocument): Promise<void> {
+    if (!this.confirmDelete(item.title.pt)) return;
+    await this.repo.deleteLibraryDocument(item.id);
+    await this.library.reload();
+  }
+
+  protected async saveRate(currency: Currency, value: string): Promise<void> {
+    this.busy.set(true);
+    try {
+      await this.repo.saveRate(currency, Number(value));
+      await this.rates.reload();
+    } catch (error) {
+      if (!(error instanceof DataError)) throw error;
+      alert(this.i18n.t(error.message));
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   private confirmDelete(title: string): boolean {

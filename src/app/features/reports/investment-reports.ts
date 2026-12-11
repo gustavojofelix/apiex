@@ -154,6 +154,9 @@ export class YearChart {
   template: `
     <app-page-header icon="report" [title]="'Relatórios de investimentos' | t" back="/relatorios" />
     @if (data.value(); as d) {
+      <p class="muted note">
+        {{ 'Valores em dólares, convertidos ao câmbio de referência do dia em que foram registados.' | t }}
+      </p>
       <div class="charts">
         <app-year-chart [title]="'Total de investimento aprovado, por ano de aprovação' | t" [data]="d.approved" />
         <app-year-chart [title]="'Total de investimento realizado, por ano declarado' | t" [data]="d.realised" />
@@ -163,6 +166,11 @@ export class YearChart {
     }
   `,
   styles: `
+    .note {
+      max-width: 640px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
     .charts {
       display: grid;
       gap: 24px;
@@ -182,7 +190,7 @@ export class InvestmentReports {
       this.declarations.listByEntity(entityId),
     ]);
     const approved = projects.flatMap((project) => {
-      const approval = project.history.find((event) => event.status === 'approved');
+      const approval = project.history.find((event) => event.type === 'approved');
       return project.status === 'approved' && approval
         ? [{ year: new Date(approval.at).getFullYear(), total: project.details.investmentUsd ?? 0 }]
         : [];

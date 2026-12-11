@@ -1,4 +1,11 @@
-import { EntityStatus, ProjectStatus, ProjectType } from './models';
+import {
+  Currency,
+  EntityStatus,
+  LibraryCategory,
+  ProjectEventType,
+  ProjectStatus,
+  ProjectType,
+} from './models';
 
 /**
  * Fixed lists. Values are the Portuguese labels, which double as i18n keys
@@ -85,6 +92,7 @@ export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {
   draft: 'Rascunho',
   pending: 'Pendente',
   in_review: 'Em análise',
+  changes_requested: 'Correcções pedidas',
   approved: 'Aprovado',
   rejected: 'Rejeitado',
 };
@@ -95,13 +103,44 @@ export const ENTITY_STATUS_LABEL: Record<EntityStatus, string> = {
   rejected: 'Rejeitado',
 };
 
-/** Documents every project must include before it can be submitted. */
-export const REQUIRED_DOCUMENTS = [
-  'Documento de identificação ou passaporte de cada sócio',
-  'Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)',
-  'Referências bancárias e prova de capacidade financeira',
-  'Contas e relatório anual do último exercício',
+export const PROJECT_EVENT_LABEL: Record<ProjectEventType, string> = {
+  submitted: 'Submetido',
+  assigned: 'Atribuído',
+  review_started: 'Análise iniciada',
+  changes_requested: 'Correcções pedidas',
+  resubmitted: 'Reenviado',
+  approved: 'Aprovado',
+  rejected: 'Rejeitado',
+};
+
+/** Statuses in which APIEX still has to act or wait: the project is not yet decided. */
+export const OPEN_STATUSES: ProjectStatus[] = ['pending', 'in_review', 'changes_requested'];
+
+export const CURRENCIES: Currency[] = ['MZN', 'USD', 'EUR', 'ZAR'];
+
+export const LIBRARY_CATEGORIES: LibraryCategory[] = ['law', 'regulation', 'guide', 'form'];
+
+export const LIBRARY_CATEGORY_LABEL: Record<LibraryCategory, string> = {
+  law: 'Leis',
+  regulation: 'Regulamentos',
+  guide: 'Guias',
+  form: 'Formulários',
+};
+
+/** Documents a project must include before it can be submitted; some depend on the project type. */
+const DOCUMENTS: { category: string; types?: ProjectType[] }[] = [
+  { category: 'Documento de identificação ou passaporte de cada sócio' },
+  { category: 'Prova de existência legal de cada empresa sócia (estatutos, certidão de registo)' },
+  { category: 'Referências bancárias e prova de capacidade financeira' },
+  { category: 'Contas e relatório anual do último exercício' },
+  { category: 'Estudo de viabilidade ou plano de negócios', types: ['investment'] },
+  { category: 'Comprovativo do direito de uso da terra (DUAT) ou contrato de arrendamento', types: ['investment'] },
+  { category: 'Catálogo ou ficha técnica dos produtos', types: ['export'] },
 ];
+
+export function requiredDocuments(type: ProjectType): string[] {
+  return DOCUMENTS.filter((d) => !d.types || d.types.includes(type)).map((d) => d.category);
+}
 
 export const ACCEPTED_FILE_TYPES = '.pdf,.doc,.docx';
 export const MAX_FILE_BYTES = 30 * 1024 * 1024;
@@ -114,3 +153,9 @@ export const COUNTRY_CODES = (
   'CN JP KR IN PK BD LK VN TH MY SG ID PH AE SA QA KW OM BH IL JO LB TL ' +
   'AU NZ'
 ).split(' ');
+
+/**
+ * News and events are hidden for now, on the investor dashboard and in the
+ * backoffice content page. The code and the data stay; set to true to bring them back.
+ */
+export const SHOW_NEWS_AND_EVENTS = false;

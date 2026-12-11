@@ -173,9 +173,15 @@ export class Field {
   selector: 'app-file-input',
   imports: [TranslatePipe, Icon],
   template: `
-    <div class="box">
+    <div
+      class="box"
+      [class.over]="over()"
+      (dragover)="$event.preventDefault(); over.set(true)"
+      (dragleave)="over.set(false)"
+      (drop)="onDrop($event)"
+    >
       <span class="name" [class.muted]="!fileName()">
-        {{ fileName() || ('PDF ou Word, até 30 MB' | t) }}
+        {{ fileName() || ('Arraste o ficheiro ou carregue: PDF ou Word, até 30 MB' | t) }}
       </span>
       <label class="btn btn-blue btn-sm">
         <app-icon name="upload" [size]="16" />
@@ -204,8 +210,13 @@ export class Field {
       gap: 10px;
       min-height: 44px;
       padding: 4px 5px 4px 14px;
+      border: 2px dashed transparent;
       border-radius: 12px;
       background: var(--field);
+    }
+    .box.over {
+      border-color: var(--blue);
+      background: var(--white);
     }
     .name {
       flex: 1;
@@ -230,10 +241,22 @@ export class FileInput {
   protected readonly accept = ACCEPTED_FILE_TYPES;
   protected readonly error = signal('');
 
+  protected readonly over = signal(false);
+
   protected onChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     input.value = '';
+    this.check(file);
+  }
+
+  protected onDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.over.set(false);
+    this.check(event.dataTransfer?.files[0]);
+  }
+
+  private check(file: File | undefined): void {
     if (!file) return;
     const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
     if (!ACCEPTED_FILE_TYPES.split(',').includes(extension)) {
@@ -275,6 +298,9 @@ const STATUS_LABEL: Record<string, string> = { ...ENTITY_STATUS_LABEL, ...PROJEC
     }
     .rejected {
       color: var(--red);
+    }
+    .changes_requested {
+      color: #8e24aa;
     }
   `,
 })

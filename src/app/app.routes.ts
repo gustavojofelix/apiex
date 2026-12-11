@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard, investorGuard, staffGuard } from './core/auth/guards';
+import { authGuard, guestGuard, investorGuard, staffGuard, supervisorGuard } from './core/auth/guards';
 import { HubTile } from './features/hub';
 
 const hub = () => import('./features/hub').then((m) => m.Hub);
@@ -47,6 +47,21 @@ export const routes: Routes = [
         path: 'notificacoes',
         canActivate: [authGuard],
         loadComponent: () => import('./features/account').then((m) => m.Notifications),
+      },
+      {
+        path: 'mensagens',
+        canActivate: [authGuard],
+        loadComponent: () => import('./features/inbox').then((m) => m.Inbox),
+      },
+      {
+        path: 'mapa',
+        canActivate: [authGuard],
+        loadComponent: () => import('./features/project-map').then((m) => m.ProjectMap),
+      },
+      {
+        path: 'biblioteca',
+        canActivate: [authGuard],
+        loadComponent: () => import('./features/library').then((m) => m.Library),
       },
       {
         path: 'perfil',
@@ -151,6 +166,11 @@ export const routes: Routes = [
             data: { staff: true },
             loadComponent: () =>
               import('./features/investments/project-detail').then((m) => m.ProjectDetail),
+          },
+          {
+            path: 'desempenho',
+            canActivate: [supervisorGuard],
+            loadComponent: () => import('./features/admin/performance').then((m) => m.AdminPerformance),
           },
           {
             path: 'conteudos',

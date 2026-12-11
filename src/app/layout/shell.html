@@ -15,7 +15,7 @@
           [routerLinkActiveOptions]="{ exact: !!item.exact }"
           (click)="menuOpen.set(false)"
         >
-          <app-icon [name]="item.icon" [size]="30" />
+          <app-icon [name]="item.icon" [size]="26" />
           <span>{{ item.label | t }}</span>
         </a>
       }
@@ -64,6 +64,13 @@
       } @else {
         <span class="spacer"></span>
       }
+
+      <a class="icon-btn" routerLink="/mensagens" [attr.aria-label]="'Mensagens' | t">
+        <app-icon name="mail" />
+        @if (session.unreadMessages(); as count) {
+          <span class="count">{{ count }}</span>
+        }
+      </a>
 
       <a class="icon-btn" routerLink="/notificacoes" [attr.aria-label]="'Notificações' | t">
         <app-icon name="bell" />

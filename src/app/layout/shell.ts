@@ -19,6 +19,8 @@ const INVESTOR_NAV: NavItem[] = [
   { link: '/taxas', label: 'Taxas', icon: 'money' },
   { link: '/relatorios', label: 'Relatórios', icon: 'report' },
   { link: '/documentos', label: 'Documentos', icon: 'folder' },
+  { link: '/biblioteca', label: 'Biblioteca', icon: 'book' },
+  { link: '/mapa', label: 'Mapa', icon: 'map' },
   { link: '/ajuda', label: 'Ajuda', icon: 'help' },
 ];
 
@@ -26,7 +28,15 @@ const STAFF_NAV: NavItem[] = [
   { link: '/admin', label: 'Visão geral', icon: 'dashboard', exact: true },
   { link: '/admin/entidades', label: 'Entidades', icon: 'business' },
   { link: '/admin/projectos', label: 'Projectos', icon: 'chart' },
+  { link: '/mapa', label: 'Mapa', icon: 'map' },
   { link: '/admin/conteudos', label: 'Conteúdos', icon: 'file' },
+];
+
+/** Supervisors also get the performance audit, after the projects. */
+const SUPERVISOR_NAV: NavItem[] = [
+  ...STAFF_NAV.slice(0, 3),
+  { link: '/admin/desempenho', label: 'Desempenho', icon: 'timer' },
+  ...STAFF_NAV.slice(3),
 ];
 
 /** Frame shared by the investor portal and the backoffice: sidebar, top bar, page outlet. */
@@ -43,7 +53,10 @@ export class Shell {
   private readonly router = inject(Router);
 
   protected readonly menuOpen = signal(false);
-  protected readonly nav = computed(() => (this.session.isStaff() ? STAFF_NAV : INVESTOR_NAV));
+  protected readonly nav = computed(() => {
+    if (this.session.isSupervisor()) return SUPERVISOR_NAV;
+    return this.session.isStaff() ? STAFF_NAV : INVESTOR_NAV;
+  });
   protected readonly initials = computed(() =>
     (this.session.user()?.name ?? '')
       .split(/\s+/)

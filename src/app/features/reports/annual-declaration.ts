@@ -1,9 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Session } from '../../core/auth/session';
-import { PROJECT_STAGES } from '../../core/catalog';
+import { CURRENCIES, PROJECT_STAGES } from '../../core/catalog';
 import { DataError, DeclarationRepository, ProjectRepository } from '../../core/data/repositories';
-import { TranslatePipe, UsdPipe } from '../../core/i18n/i18n';
+import { MoneyPipe, TranslatePipe } from '../../core/i18n/i18n';
+import { Currency } from '../../core/models';
 import { load } from '../../shared/load';
 import { Field, Loading, PageHeader } from '../../shared/ui';
 
@@ -11,7 +12,7 @@ const THIS_YEAR = new Date().getFullYear();
 
 @Component({
   selector: 'app-annual-declaration',
-  imports: [ReactiveFormsModule, Field, Loading, PageHeader, TranslatePipe, UsdPipe],
+  imports: [ReactiveFormsModule, Field, Loading, PageHeader, TranslatePipe, MoneyPipe],
   template: `
     <app-page-header icon="report" [title]="'Declaração anual de investimento' | t" back="/relatorios" />
 
@@ -42,8 +43,15 @@ const THIS_YEAR = new Date().getFullYear();
                 }
               </select>
             </app-field>
-            <app-field [label]="'Investimento realizado no ano (US$)' | t" [control]="form.controls.realisedUsd">
-              <input class="input" type="number" min="0" formControlName="realisedUsd" />
+            <app-field [label]="'Investimento realizado no ano' | t" [control]="form.controls.realisedAmount">
+              <input class="input" type="number" min="0" formControlName="realisedAmount" />
+            </app-field>
+            <app-field [label]="'Moeda' | t" [control]="form.controls.realisedCurrency">
+              <select class="input" formControlName="realisedCurrency">
+                @for (currency of currencies; track currency) {
+                  <option [value]="currency">{{ currency }}</option>
+                }
+              </select>
             </app-field>
             <app-field [label]="'Postos de trabalho existentes' | t" [control]="form.controls.jobsCreated">
               <input class="input" type="number" min="0" formControlName="jobsCreated" />
@@ -79,7 +87,7 @@ const THIS_YEAR = new Date().getFullYear();
                 <th>{{ 'Ano' | t }}</th>
                 <th>{{ 'Projecto' | t }}</th>
                 <th>{{ 'Estágio' | t }}</th>
-                <th class="num">{{ 'Realizado US$' | t }}</th>
+                <th class="num">{{ 'Realizado' | t }}</th>
                 <th class="num">{{ 'Postos de trabalho' | t }}</th>
               </tr>
             </thead>
@@ -89,7 +97,7 @@ const THIS_YEAR = new Date().getFullYear();
                   <td>{{ declaration.year }}</td>
                   <td class="wrap">{{ titles().get(declaration.projectId) }}</td>
                   <td>{{ declaration.stage | t }}</td>
-                  <td class="num">{{ declaration.realisedUsd | usd }}</td>
+                  <td class="num">{{ declaration.realisedAmount | money: declaration.realisedCurrency }}</td>
                   <td class="num">{{ declaration.jobsCreated }}</td>
                 </tr>
               }
@@ -116,6 +124,7 @@ export class AnnualDeclaration {
   private readonly session = inject(Session);
 
   protected readonly stages = PROJECT_STAGES;
+  protected readonly currencies = CURRENCIES;
   protected readonly years = Array.from({ length: 6 }, (_, i) => THIS_YEAR - i);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -125,7 +134,8 @@ export class AnnualDeclaration {
     projectId: ['', Validators.required],
     year: [THIS_YEAR - 1, Validators.required],
     stage: ['', Validators.required],
-    realisedUsd: new FormControl<number | null>(null, [Validators.required, Validators.min(0)]),
+    realisedAmount: new FormControl<number | null>(null, [Validators.required, Validators.min(0)]),
+    realisedCurrency: ['USD' as Currency, Validators.required],
     jobsCreated: new FormControl<number | null>(null, [Validators.required, Validators.min(0)]),
     notes: [''],
   });
@@ -154,7 +164,7 @@ export class AnnualDeclaration {
       await this.declarations.create({
         ...value,
         entityId: this.session.entity()!.id,
-        realisedUsd: value.realisedUsd ?? 0,
+        realisedAmount: value.realisedAmount ?? 0,
         jobsCreated: value.jobsCreated ?? 0,
       });
       this.form.reset();
